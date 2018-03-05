@@ -45,7 +45,7 @@ builders {
   mixins: "fuchsia"
   dimensions: "os:Ubuntu"
   recipe {
-    properties: "target:x86-64"
+    properties: "target:x64"
     properties: "build_type:debug"
   }
 }
