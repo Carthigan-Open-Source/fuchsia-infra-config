@@ -41,7 +41,7 @@ Here's one of our builders, as an example:
 ```
 builders {
   category: "Fuchsia"
-  name: "fuchsia-x86_64-linux-debug"
+  name: "fuchsia-x64-linux-debug"
   mixins: "fuchsia"
   dimensions: "os:Ubuntu"
   recipe {
@@ -55,7 +55,11 @@ This builder has:
 
 * A **category** of similar builders that it belongs to. In this case, it builds
   all of Fuchsia, so it's part of the "Fuchsia" category.
-* A unique **name**.
+* A unique **name**. The convention for naming builders we use is:
+  * `<layer>-<arch>-<variant>-<test target>` for layer builders, e.g.
+    `garnet-x64-debug-swift_canyon` or `peridot-arm64-release-qemu_kvm`.
+  * `<tool>-<arch>-<host target>` for host tools builders, e.g.
+    `clang-x64-linux` or `rust-x64-mac`.
 * A set of **dimensions** (in this case just one) specifying what kind of
   machine can handle it.
 * Information about what **recipe** to run. A recipe is a Python script that
@@ -65,7 +69,7 @@ This builder has:
   recipes in the
   [infra/recipes repo](https://fuchsia.googlesource.com/infra/recipes). There
   are two properties here, which will be passed into the recipe when it runs.
-  One of them says that the build target is x86_64, and the other one says that
+  One of them says that the build target is x64, and the other one says that
   it's a debug build. It's up to the recipe to interpret these, and you can read
   the recipe code to understand how they get used.
 
@@ -122,7 +126,7 @@ add the following:
 
 * A builder mixin with all of the common builder parameters for your project.
 * A builder in the continuous bucket for each variation that you want to run.
-  You probably want at least one each for aarch64 and x86_64.
+  You probably want at least one each for arm64 and x64.
 * A corresponding builder in the try bucket for each variation.
 * Any other mixins you need to make the configuration code easy to manage.
   Mixins are allowed to inherit from other mixins, so you can layer them if you
