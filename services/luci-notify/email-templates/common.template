@@ -15,9 +15,9 @@ This file contains useful common templates for email notifications.
 {{- end -}}
 
 {{ define "summary" -}}
-<table style="border: 0; width: 100%">
+<table style="border: 0">
   <tr>
-    <td>Status</td>
+    <td style="text-align: right">Status:</td>
     <td><span style="color: #ffffff; background-color: {{- template "status_to_color" .Build.Status -}}; font-weight: bold">
 {{ .Build.Status }}
 </span></td>
@@ -25,25 +25,25 @@ This file contains useful common templates for email notifications.
 
   {{ if ne .OldStatus 0 -}}
   <tr>
-    <td>Previous status</td>
+    <td style="text-align: right">Previous status:</td>
     <td>{{ .OldStatus }}</td>
   </tr>
   {{ end -}}
 
   <tr>
-    <td>Completed at</td>
+    <td style="text-align: right">Completed at:</td>
     <td>{{ .Build.EndTime | time }}</td>
   </tr>
 
   {{ with .Build.GetInput.GetGitilesCommit -}}
   <tr>
-    <td>Triggered by</td>
-    <td><a href="https://{{ .Host }}/{{ .Project }}/+/{{ .Id }}">{{ .Id }}</a></td>
+    <td style="text-align: right">Triggered by:</td>
+    <td><a href="https://{{ .Host }}/{{ .Project }}/+/{{ .Id }}">{{ .Project }}/{{ .Id }}</a></td>
   </tr>
   {{ end -}}
 
   <tr>
-    <td colspan="2"><a href="https://ci.chromium.org/b/{{ .Build.Id }}">Build Results Page</a></td>
+    <td style="text-align: center" colspan="2"><a href="https://ci.chromium.org/b/{{ .Build.Id }}">Build Results Page</a></td>
   </tr>
 </table>
 {{ end -}}
