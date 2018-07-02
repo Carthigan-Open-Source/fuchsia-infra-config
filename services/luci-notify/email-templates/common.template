@@ -49,5 +49,5 @@ This file contains useful common templates for email notifications.
 {{ end -}}
 
 {{define "report_flake" -}}
-<a href="https://fuchsia.atlassian.net/secure/CreateIssueDetails!init.jspa?issuetype=10006&summary=READ%20AND%20DELETE%20THESE%20INSTRUCTIONS%3A%20If%20you%20don't%20know%20what%20project%20to%20use%2C%20use%20DNO.%20If%20you%20don't%20know%20what%20assignee%20fits%20best%2C%20use%20bgoldman%0D%0A%0D%0A%3CREPLACE%20ME%20WITH%20TEST%20NAME%3E%20is%20flaky&description=Example%20failure%3A%20https%3A%2F%2Fci.chromium.org%2Fb%2F{{ .Build.Id }}&labels=flake">Report test flake.</a>
+<a href="https://fuchsia.atlassian.net/secure/CreateIssueDetails!init.jspa?pid=11300&issuetype=10006&summary=%3CREPLACE%20ME%20WITH%20TEST%20NAME%3E%20is%20flaky&description=Example%20failure%3A%20https%3A%2F%2Fci.chromium.org%2Fb%2F{{ .Build.Id }}%0D%0A%0D%0AREAD%20AND%20DELETE%20THESE%20INSTRUCTIONS%3A%20If%20you%20don't%20know%20what%20assignee%20fits%20best%2C%20use%20bgoldman%0D%0APlease paste the relevant logs here.&labels=flake">Report test flake.</a>
 {{end -}}
