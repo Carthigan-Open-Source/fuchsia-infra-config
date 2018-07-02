@@ -18,4 +18,6 @@ Failed Steps:
 {{ end -}}
 {{ end -}}
 </ul>
+<br />
+{{ template "report_flake" . }}
 {{ end -}}
