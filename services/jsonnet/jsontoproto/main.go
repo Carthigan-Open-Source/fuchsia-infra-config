@@ -20,5 +20,5 @@ func main() {
     scanner.PrintError(os.Stderr, err)
     os.Exit(2)
   }
-  fmt.Println(proto.MarshalTextString(bcfg))
+  fmt.Println(proto.MarshalTextString(&bcfg))
 }
