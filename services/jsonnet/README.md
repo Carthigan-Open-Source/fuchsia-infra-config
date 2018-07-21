@@ -1,14 +1,14 @@
 # Jsonnet LUCI configs
 
-Usage:
+## Usage
 
 1. build jsonnet from source as described here:
 https://jsonnet.org/learning/getting_started.html
 1. build jsontoproto: `cd jsontoproto; go build -o /tmp/jsontoproto; cd ..`.
    If this fails you may need to run `go get` to get missing libraries.
-1. `jsonnet ./cr-buildbucket.jsonnet | /tmp/jsontoproto`
+1. `jsonnet cr-buildbucket.jsonnet | /tmp/jsontoproto -config_type=buildbucket`
 
-Example output:
+## Example output
 
 ```textproto
 buckets: <
@@ -62,3 +62,11 @@ acl_sets: <
 
 Note that fields that are set to the default value (as defined in the .proto
 file) are omited from the output, even if they are explicitly set in the input.
+
+## Style
+
+Using [Google JavaScript style](
+https://google.github.io/styleguide/jsguide.html), where applicable, because it
+seems to match the jsonnet standard library. Also a nice coincidence that the
+field names in the LUCI protos generally use snake_case, so there's a visual
+hint if an identifier refers to a proto field name or not.
