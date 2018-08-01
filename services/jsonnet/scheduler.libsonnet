@@ -49,7 +49,7 @@ local triggers = [
       'buildtools-roller',
       ['buildtools-roller'],
       'https://fuchsia.googlesource.com/buildtools'),
-  // TODO: or consistency we should probably change it so all roller triggers
+  // TODO: for consistency we should probably change it so all roller triggers
   // have an idPrefix that is the same as the name of the triggered builder.
   makeGitilesTrigger(
       'cr-angle',
@@ -66,8 +66,7 @@ local triggers = [
   makeGitilesTrigger(
       'flutter',
       ['dart-flutter-roller'],
-      'https://chromium.googlesource.com/external/github.com/flutter/flutter'
-  ),
+      'https://chromium.googlesource.com/external/github.com/flutter/flutter'),
   makeGitilesTrigger(
       'dart-pkg',
       ['dart-pkg-roller'],

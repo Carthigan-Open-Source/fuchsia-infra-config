@@ -8,11 +8,11 @@ local schedulerLib = import 'scheduler.libsonnet';
       name: 'default',
       acls: [
         {
-          role: 0, // READER
+          role: 'READER',
           granted_to: 'group:all',
         },
         {
-          role: 1, // OWNER
+          role: 'OWNER',
           granted_to: 'group:project-fuchsia-admins',
         },
       ],
@@ -21,7 +21,7 @@ local schedulerLib = import 'scheduler.libsonnet';
       name: 'toolchain-team',
       acls: [
         {
-          role: 1, // OWNER
+          role: 'OWNER',
           granted_to: 'group:mdb/fuchsia-toolchain-team',
         }
       ]

@@ -3,12 +3,12 @@
 package main
 
 import (
-	"encoding/json"
 	"flag"
 	"fmt"
 	"go/scanner"
 	"os"
 
+	"github.com/golang/protobuf/jsonpb"
 	"github.com/golang/protobuf/proto"
 	buildbucket "go.chromium.org/luci/buildbucket/proto/config"
 	scheduler "go.chromium.org/luci/scheduler/appengine/messages"
@@ -31,9 +31,7 @@ func main() {
 		os.Exit(2)
 	}
 
-	decoder := json.NewDecoder(os.Stdin)
-	decoder.DisallowUnknownFields()
-	if err := decoder.Decode(msgPtr); err != nil {
+	if err := jsonpb.Unmarshal(os.Stdin, msgPtr); err != nil {
 		scanner.PrintError(os.Stderr, err)
 		os.Exit(2)
 	}

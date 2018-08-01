@@ -26,9 +26,9 @@ local jobsWithoutBuilders = std.setDiff(buildersFromJobs, builderNames);
 
 // TODO: Not sure if there are valid exceptions to either of these.
 assert [] == buildersWithoutJobs :
-    "Builders without jobs: %s" % std.toString(buildersWithoutJobs);
+    'Builders without jobs: %s' % std.toString(buildersWithoutJobs);
 assert [] == jobsWithoutBuilders :
-    "Jobs without builders: %s" % std.toString(jobsWithoutBuilders);
+    'Jobs without builders: %s' % std.toString(jobsWithoutBuilders);
 
 // Arbitrary value, we just need something here besides an assertion.
 true
