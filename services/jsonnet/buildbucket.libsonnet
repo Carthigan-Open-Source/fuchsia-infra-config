@@ -1,4 +1,4 @@
-// changes properties_obj -> properties_j
+// changes propertiesObj -> properties_j
 local finalizeBuilder(b) = b {
   recipe+: {
     // Converts a JSON object into a list of '<key>:<value>' strings.
@@ -6,8 +6,8 @@ local finalizeBuilder(b) = b {
         key + ':' + std.manifestJsonEx(obj[key], '  ')
         for key in std.objectFields(obj)],
     // Hide it, its only purpose is to be transformed into properties_j.
-    properties_obj+:: {},
-    properties_j: objToPropertiesJ(self.properties_obj),
+    propertiesObj+:: {},
+    properties_j: objToPropertiesJ(self.propertiesObj),
   }
 };
 
@@ -21,7 +21,7 @@ local builderTmpl = {
   recipe: {
     cipd_package:
         'fuchsia/infra/recipe_bundles/fuchsia.googlesource.com/infra/recipes',
-    properties_obj: {
+    propertiesObj: {
       // TODO: we should probably get rid of all of these defaults.
       // They end up getting applied to many things where they don't actually
       // make sense.
@@ -38,7 +38,7 @@ local autoRollerTmpl = builderTmpl {
   dimensions+: ['os:Linux'],
   recipe+: {
     name: 'fuchsia_roller',
-    properties_obj+: {
+    propertiesObj+: {
       poll_timeout_secs: 5400,
       '$kitchen': {
         git_auth: true
@@ -54,7 +54,7 @@ local buildRoller = autoRollerTmpl {
   category: 'Build',
   name: 'build-roller',
   recipe+: {
-    properties_obj+: {
+    propertiesObj+: {
       project: 'garnet',
       remote: 'https://fuchsia.googlesource.com/garnet',
       manifest: 'manifest/minimal',
@@ -69,7 +69,7 @@ local buildtoolsRoller = autoRollerTmpl {
   category: 'Build',
   name: 'buildtools-roller',
   recipe+: {
-    properties_obj+: {
+    propertiesObj+: {
       project: 'garnet',
       remote: 'https://fuchsia.googlesource.com/garnet',
       manifest: 'manifest/minimal',
@@ -84,7 +84,7 @@ local cobaltConfigRoller = autoRollerTmpl {
   category: 'Cobalt',
   name: 'cobalt-config-roller',
   recipe+: {
-    properties_obj+: {
+    propertiesObj+: {
       project: 'garnet',
       remote: 'https://fuchsia.googlesource.com/garnet',
       manifest: 'manifest/minimal',
@@ -100,7 +100,7 @@ local makeLayerRoller(fromLayer, toLayer) = autoRollerTmpl {
   category: std.asciiUpper(fromLayer)[0] + fromLayer[1:],
   name: fromLayer + '-roller',
   recipe+: {
-    properties_obj+: {
+    propertiesObj+: {
       project: toLayer,
       remote: 'https://fuchsia.googlesource.com/' + toLayer,
       manifest: 'manifest/' + toLayer,
@@ -119,7 +119,7 @@ local scriptsRoller = autoRollerTmpl {
   category: 'Scripts',
   name: 'scripts-roller',
   recipe+: {
-    properties_obj+: {
+    propertiesObj+: {
       project: 'garnet',
       remote: 'https://fuchsia.googlesource.com/garnet',
       manifest: 'manifest/minimal',
@@ -143,7 +143,7 @@ local dartPkgRoller = autoRollerTmpl {
   category: 'Third Party',
   name: 'dart-pkg-roller',
   recipe+: {
-    properties_obj+: {
+    propertiesObj+: {
       project: 'topaz',
       remote: 'https://fuchsia.googlesource.com/topaz',
       manifest: 'manifest/minimal',
@@ -168,7 +168,7 @@ local makeGarnetThirdPartyRoller(name, import_from, roll_type=null) =
   category: 'Third Party',
   name: name,
   recipe+: {
-    properties_obj+: {
+    propertiesObj+: {
       project: 'garnet',
       remote: 'https://fuchsia.googlesource.com/garnet',
       manifest: 'manifest/minimal',
