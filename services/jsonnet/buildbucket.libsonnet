@@ -14,7 +14,7 @@ local finalizeBuilder(b) = b {
 local builderTmpl = {
   execution_timeout_secs: 60 * 60,
   dimensions: ['pool:luci.fuchsia.ci'],
-  swarming_tags+: [
+  swarming_tags: [
     'allow_milo:1',
     'vpython:native-python-wrapper',
   ],
