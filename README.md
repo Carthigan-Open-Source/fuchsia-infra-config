@@ -105,11 +105,14 @@ defaults for all of its builders:
 ```
 builder_defaults {
   swarming_tags: "allow_milo:1"
-  dimensions: "pool:Fuchsia-try"
-  dimensions: "netboot_devices:0"
+  swarming_tags: "vpython:native-python-wrapper"
+  dimensions: "pool:luci.fuchsia.ci"
   recipe {
-    repository: "https://fuchsia.googlesource.com/infra/recipes"
+    name: "fuchsia"
+    cipd_package: "fuchsia/infra/recipe_bundles/fuchsia.googlesource.com/infra/recipes"
     properties: "remote:https://fuchsia.googlesource.com/manifest"
+    properties: "manifest:fuchsia"
+    properties_j: "packages:[\"topaz/packages/buildbot\"]"
   }
 }
 ```
