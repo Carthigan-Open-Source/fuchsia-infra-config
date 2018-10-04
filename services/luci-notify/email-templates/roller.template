@@ -3,7 +3,7 @@
 {{ template "summary" . }}
 
 {{ range $step := .Build.Steps -}}
-{{ if eq $step.Name "create new change" -}}
+{{ if eq $step.Name "git push" -}}
 {{/* The summary markdown contains a link to the Gerrit change, but the markdown won't be rendered.*/}}
 <div style="font-family: monospace; width: 100%">
 {{ $step.SummaryMarkdown }}
