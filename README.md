@@ -57,7 +57,7 @@ This builder has:
   all of Fuchsia, so it's part of the "Fuchsia" category.
 * A unique **name**. The convention for naming builders we use is:
   * `<layer>-<arch>-<variant>-<test target>` for layer builders, e.g.
-    `garnet-x64-debug-swift_canyon` or `peridot-arm64-release-qemu_kvm`.
+    `peridot-arm64-release-qemu_kvm`.
   * `<tool>-<arch>-<host target>` for host tools builders, e.g.
     `clang-x64-linux` or `rust-x64-mac`.
 * A set of **dimensions** (in this case just one) specifying what kind of
