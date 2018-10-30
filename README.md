@@ -12,14 +12,19 @@ You can configure LUCI to:
 ## Getting the code
 
 The configuration repos for Fuchsia continuous integration are included in the
-`infra` Jiri manifest. To get the code:
+`infra` Jiri manifest. To get the code we suggest you create a new jiri root
+that just has the infra code:
 
 ```
+INFRA_SRC="${HOME}/infra" # put it elsewhere if you want
+mkdir -p ${INFRA_SRC}
+cd ${INFRA_SRC}
+jiri init -analytics-opt=true
 jiri import infra https://fuchsia.googlesource.com/manifest
 jiri update
 ```
 
-Your top-level Fuchsia directory will now have an `infra` directory, containing
+Your current working dir will now have a `fuchsia-infra` directory, containing
 the `config` and `recipes` repos, each of which is described in more detail
 below.
 
