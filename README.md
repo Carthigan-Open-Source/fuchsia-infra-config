@@ -61,7 +61,7 @@ This builder has:
 * A **category** of similar builders that it belongs to. In this case, it builds
   all of Fuchsia, so it's part of the "Fuchsia" category.
 * A unique **name**. The convention for naming builders we use is:
-  * `<layer>-<arch>-<variant>-<test target>` for layer builders, e.g.
+  * `<petal>-<arch>-<variant>-<test target>` for petal builders, e.g.
     `peridot-arm64-release-qemu_kvm`.
   * `<tool>-<arch>-<host target>` for host tools builders, e.g.
     `clang-x64-linux` or `rust-x64-mac`.
