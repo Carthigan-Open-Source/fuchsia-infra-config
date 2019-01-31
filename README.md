@@ -158,8 +158,8 @@ Setting up a commit queue for a repo requires three steps:
 Add a new directory to the [repositories](repositories) directory of the
 `infra/config` repo. As the name implies `repositories` contains a subdirectory
 for every repo that has CQ enabled. Your new directory should contain `refs.cfg`
-and `cq.cfg`, described in detail below. You can copy them from an existing
-directory to get started.
+and `commit-queue.cfg`, described in detail below. You can copy them from an
+existing directory to get started.
 
 ### 1a. Create `refs.cfg`
 
@@ -167,7 +167,7 @@ This is a magical workaround for legacy issues. It's basically the file that
 bootstraps the commit queue configuration. Just make sure that `config_path`
 points to your new directory.
 
-### 1b. Create `cq.cfg`
+### 1b. Create `commit-queue.cfg`
 
 This the configuration file for the Chromium Commit Queue, which is a thing that
 watches Gerrit for CLs it can build, test, and commit.
