@@ -49,6 +49,5 @@ This file contains useful common templates for email notifications.
 {{ end -}}
 
 {{define "report_flake" -}}
-<a href="https://fuchsia.atlassian.net/secure/CreateIssueDetails!init.jspa?pid=11300&issuetype=10006&priority=1&summary=%3CREPLACE%20ME%20WITH%20TEST%20NAME%3E%20is%20flaky&description=Example%20failure%3A%20https%3A%2F%2Fci.chromium.org%2Fb%2F{{ .Build.Id }}%0D%0A%0D%0AREAD%20AND%20DELETE%20THESE%20INSTRUCTIONS%3A%20%0D%0APlease%20paste%20the%20relevant%20logs%20here.%0D%0A%0D%0AAfter%20creating,%20please%20edit%20the%20issue%20and%20change%20the%20project.%0D%0AIf%20you%20don't%20know%20what%20project%20to%20use,%20leave%20it%20as%20DNO.%0D%0ASuggested%20projects%20per%20petal:%0D%0AZircon%20-%3E%20ZX
-%0D%0AGarnet%20-%3E%20US%0D%0APeridot%20-%3E%20MI4%20or%20LE%0D%0ATopaz%20-%3E%20MS%20or%20SYSUI&labels=flake">Report test flake.</a>
+<a href="https://fuchsia.atlassian.net/secure/CreateIssueDetails!init.jspa?pid=11743&issuetype=10006&priority=2&summary=%3CREPLACE%20ME%20WITH%20TEST%20NAME%3E%20is%20flaky&description=Example%20failure%3A%20https%3A%2F%2Fci.chromium.org%2Fb%2F{{ .Build.Id }}%0A%0AFor%20more%20examples%2C%20see%20https%3A%2F%2Fgoto.google.com%2Ffuchsia-test-flakes%0A%0AREAD%20AND%20DELETE%20THESE%20INSTRUCTIONS%3A%20%0APlease%20paste%20the%20relevant%20logs%20here.%0A%0A">Report test flake.</a>
 {{end -}}
