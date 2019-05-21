@@ -1,0 +1,4 @@
+[style]
+based_on_style = google
+indent_dictionary_value = true
+split_all_comma_separated_values = true
