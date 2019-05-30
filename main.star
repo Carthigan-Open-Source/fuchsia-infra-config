@@ -6559,42 +6559,6 @@ luci.builder(
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
-    name="topaz-docs-roller",
-    bucket="ci",
-    caches=[
-        swarming.cache(
-            "go",
-            name="go",
-        ),
-    ],
-    dimensions={
-        "cores": "16",
-        "os": "Linux",
-        "pool": "luci.fuchsia.ci",
-    },
-    executable=luci.recipe(name="docs_roller",
-                          ),
-    execution_timeout=90 * time.minute,
-    properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
-        "checkout.project": "integration",
-        "checkout.remote": "https://fuchsia.googlesource.com/integration",
-        "gcs_bucket": "fuchsia-build",
-        "manifest": "flower",
-        "packages": ["//topaz/bundles:buildbot"],
-        "product": "products/core.gni",
-        "project": "integration",
-        "remote": "https://fuchsia.googlesource.com/integration",
-    },
-    schedule="triggered",
-    service_account=fuchsia_infra_account("docs-roller"),
-)
-luci.builder(
     name="topaz-host-mac",
     bucket="ci",
     caches=[
@@ -16710,11 +16674,6 @@ luci.gitiles_poller(name="fuchsia-tools-gitiles-trigger",
                     repo="https://fuchsia.googlesource.com/tools",
                     triggers=["ci/tools",
                               "prod/tools"])
-luci.gitiles_poller(name="topaz-docs-trigger",
-                    bucket="ci",
-                    repo="https://fuchsia.googlesource.com/topaz",
-                    schedule="with 12h interval",
-                    triggers=["ci/topaz-docs-roller"])
 luci.gitiles_poller(name="fuchsia-topaz-gitiles-trigger",
                     bucket="ci",
                     repo="https://fuchsia.googlesource.com/topaz",
@@ -17270,12 +17229,6 @@ luci.console_view_entry(
     category="x64|dawson_canyon",
     console_view="topaz",
     short_name="perf",
-)
-luci.console_view_entry(
-    builder="ci/topaz-docs-roller",
-    category="docs",
-    console_view="topaz",
-    short_name="tdr",
 )
 luci.console_view_entry(
     builder="ci/topaz-licenses",
