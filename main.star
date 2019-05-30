@@ -240,6 +240,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -271,6 +272,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -304,6 +306,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("tools-ci-builder"),
 )
 luci.builder(
@@ -337,6 +340,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("tools-ci-builder"),
 )
 luci.builder(
@@ -369,6 +373,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("tools-ci-builder"),
 )
 luci.builder(
@@ -402,6 +407,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("infra-ci-builder"),
 )
 luci.builder(
@@ -462,6 +468,7 @@ luci.builder(
         "variants": ["asan",
                      "host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -520,6 +527,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -578,6 +586,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -638,6 +647,7 @@ luci.builder(
         "variants": ["asan",
                      "host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -696,6 +706,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -754,6 +765,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -806,6 +818,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -858,6 +871,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -1039,6 +1053,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     triggering_policy=scheduler.policy(kind=scheduler.GREEDY_BATCHING_KIND,
                                        max_concurrent_invocations=2,
                                        max_batch_size=1),
@@ -1093,6 +1108,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     triggering_policy=scheduler.policy(kind=scheduler.GREEDY_BATCHING_KIND,
                                        max_concurrent_invocations=2,
                                        max_batch_size=1),
@@ -1144,6 +1160,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -1176,6 +1193,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("garnet-ci-builder"),
 )
 luci.builder(
@@ -1212,6 +1230,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("firebase-hosting-deployer"),
 )
 luci.builder(
@@ -1244,6 +1263,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("tools-ci-builder"),
 )
 luci.builder(
@@ -1337,6 +1357,7 @@ luci.builder(
         "variants": ["asan",
                      "host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -1460,6 +1481,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -1544,6 +1566,7 @@ luci.builder(
         "repo": "fuchsia",
         "target": "arm64",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -1630,6 +1653,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -1716,6 +1740,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -1794,6 +1819,7 @@ luci.builder(
         "repo": "fuchsia",
         "target": "arm64",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -1883,6 +1909,7 @@ luci.builder(
         "test_timeout_secs": 2400,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -1981,6 +2008,7 @@ luci.builder(
             "{variant=\"asan-fuzzer\" target_type=[\"fuzzed_executable\"]}"
         ],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -2079,6 +2107,7 @@ luci.builder(
             "{variant=\"ubsan-fuzzer\" target_type=[\"fuzzed_executable\"]}"
         ],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -2165,6 +2194,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -2251,6 +2281,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["profile"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -2340,6 +2371,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["profile"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -2463,6 +2495,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -2517,6 +2550,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -2571,6 +2605,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -2626,6 +2661,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -2715,6 +2751,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -2751,6 +2788,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("docs-roller"),
 )
 luci.builder(
@@ -2804,6 +2842,7 @@ luci.builder(
         "test.test_in_shards": True,
         "test_in_shards": True,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -2837,6 +2876,7 @@ luci.builder(
         "remote": "https://fuchsia.googlesource.com/integration",
         "testbed": "bt_rf_chamber_nuc_nuc",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -2930,6 +2970,7 @@ luci.builder(
         "variants": ["asan",
                      "host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -3021,6 +3062,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -3076,6 +3118,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -3131,6 +3174,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -3215,6 +3259,7 @@ luci.builder(
         "repo": "fuchsia",
         "target": "x64",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -3301,6 +3346,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -3355,6 +3401,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -3401,6 +3448,7 @@ luci.builder(
         "repo": "fuchsia",
         "target": "x64",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -3499,6 +3547,7 @@ luci.builder(
             "{variant=\"asan-fuzzer\" target_type=[\"fuzzed_executable\"]}"
         ],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -3565,6 +3614,7 @@ luci.builder(
             "{variant=\"ubsan-fuzzer\" target_type=[\"fuzzed_executable\"]}"
         ],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -3619,6 +3669,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -3673,6 +3724,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["profile"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -3764,6 +3816,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -3818,6 +3871,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -3872,6 +3926,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -3927,6 +3982,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -4016,6 +4072,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -4105,6 +4162,7 @@ luci.builder(
         "test_timeout_secs": 1200,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("garnet-ci-builder"),
 )
 luci.builder(
@@ -4167,6 +4225,7 @@ luci.builder(
         "test_timeout_secs": 1200,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("garnet-ci-builder"),
 )
 luci.builder(
@@ -4218,6 +4277,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("tools-ci-builder"),
 )
 luci.builder(
@@ -4270,6 +4330,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("tools-ci-builder"),
 )
 luci.builder(
@@ -4304,6 +4365,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("tools-ci-builder"),
 )
 luci.builder(
@@ -4357,6 +4419,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("tools-ci-builder"),
 )
 luci.builder(
@@ -4409,6 +4472,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("tools-ci-builder"),
 )
 luci.builder(
@@ -4442,6 +4506,7 @@ luci.builder(
         "project": "infra/infra",
         "remote": "https://fuchsia.googlesource.com/infra/infra",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("infra-ci-builder"),
 )
 luci.builder(
@@ -4475,6 +4540,7 @@ luci.builder(
         "project": "jiri",
         "remote": "https://fuchsia.googlesource.com/jiri",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("tools-ci-builder"),
 )
 luci.builder(
@@ -4576,6 +4642,7 @@ luci.builder(
             1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("ledger-tests-remote-ci-builder"),
 )
 luci.builder(
@@ -4609,6 +4676,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("tools-ci-builder"),
 )
 luci.builder(
@@ -4642,6 +4710,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("tools-ci-builder"),
 )
 luci.builder(
@@ -4675,6 +4744,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("tools-ci-builder"),
 )
 luci.builder(
@@ -4740,6 +4810,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("infra-ci-builder"),
 )
 luci.builder(
@@ -4791,6 +4862,7 @@ luci.builder(
         "test_timeout_secs": 1200,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("peridot-ci-builder"),
 )
 luci.builder(
@@ -4852,6 +4924,7 @@ luci.builder(
         "test_timeout_secs": 1200,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("peridot-ci-builder"),
 )
 luci.builder(
@@ -4885,6 +4958,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("tools-ci-builder"),
 )
 luci.builder(
@@ -4918,6 +4992,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("tools-ci-builder"),
 )
 luci.builder(
@@ -4949,6 +5024,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("tools-ci-builder"),
 )
 luci.builder(
@@ -5000,6 +5076,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("tools-ci-builder"),
 )
 luci.builder(
@@ -5051,6 +5128,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("tools-ci-builder"),
 )
 luci.builder(
@@ -5096,6 +5174,7 @@ luci.builder(
         "sdk_name": "core",
         "use_old_names": False,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("infra-ci-builder"),
 )
 luci.builder(
@@ -5140,6 +5219,7 @@ luci.builder(
         "sdk_name": "core",
         "use_old_names": False,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("infra-ci-builder"),
 )
 luci.builder(
@@ -5375,6 +5455,7 @@ luci.builder(
         "sdk_name": "core",
         "use_old_names": False,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("infra-ci-builder"),
 )
 luci.builder(
@@ -5419,6 +5500,7 @@ luci.builder(
         "sdk_name": "core",
         "use_old_names": False,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("infra-ci-builder"),
 )
 luci.builder(
@@ -5569,6 +5651,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -5601,6 +5684,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -5633,6 +5717,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -5664,6 +5749,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -5709,6 +5795,7 @@ luci.builder(
         "project": "tools",
         "remote": "https://fuchsia.googlesource.com/tools",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("tools-ci-builder"),
 )
 luci.builder(
@@ -5760,6 +5847,7 @@ luci.builder(
         "variants": ["asan",
                      "host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
@@ -5844,6 +5932,7 @@ luci.builder(
         "test_in_shards": True,
         "test_timeout_secs": 1800,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
@@ -5923,6 +6012,7 @@ luci.builder(
         "repo": "topaz",
         "target": "arm64",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
@@ -5964,6 +6054,7 @@ luci.builder(
         "repo": "topaz",
         "target": "arm64",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
@@ -6014,6 +6105,7 @@ luci.builder(
         "test_in_shards": True,
         "test_timeout_secs": 1800,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
@@ -6071,6 +6163,7 @@ luci.builder(
             "{variant=\"asan-fuzzer\" target_type=[\"fuzzed_executable\"]}"
         ],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
@@ -6128,6 +6221,7 @@ luci.builder(
             "{variant=\"ubsan-fuzzer\" target_type=[\"fuzzed_executable\"]}"
         ],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
@@ -6175,6 +6269,7 @@ luci.builder(
         "test_in_shards": True,
         "test_timeout_secs": 1800,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
@@ -6223,6 +6318,7 @@ luci.builder(
         "target": "arm64",
         "test_timeout_secs": 1200,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
@@ -6271,6 +6367,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["profile"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
@@ -6322,6 +6419,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["profile"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
@@ -6406,6 +6504,7 @@ luci.builder(
         "test_in_shards": True,
         "test_timeout_secs": 1800,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
@@ -6456,6 +6555,7 @@ luci.builder(
         "test_in_shards": True,
         "test_timeout_secs": 1800,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
@@ -6491,6 +6591,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("docs-roller"),
 )
 luci.builder(
@@ -6540,6 +6641,7 @@ luci.builder(
         "test.test_in_shards": True,
         "test_in_shards": True,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
@@ -6582,6 +6684,7 @@ luci.builder(
         "test_in_shards": True,
         "test_timeout_secs": 1800,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
@@ -6633,6 +6736,7 @@ luci.builder(
         "variants": ["asan",
                      "host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
@@ -6717,6 +6821,7 @@ luci.builder(
         "test_in_shards": True,
         "test_timeout_secs": 1800,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
@@ -6796,6 +6901,7 @@ luci.builder(
         "repo": "topaz",
         "target": "x64",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
@@ -6837,6 +6943,7 @@ luci.builder(
         "repo": "topaz",
         "target": "x64",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
@@ -6894,6 +7001,7 @@ luci.builder(
             "{variant=\"asan-fuzzer\" target_type=[\"fuzzed_executable\"]}"
         ],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
@@ -6951,6 +7059,7 @@ luci.builder(
             "{variant=\"ubsan-fuzzer\" target_type=[\"fuzzed_executable\"]}"
         ],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
@@ -6998,6 +7107,7 @@ luci.builder(
         "test_in_shards": True,
         "test_timeout_secs": 1800,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
@@ -7056,6 +7166,7 @@ luci.builder(
         "target": "x64",
         "test_timeout_secs": 1200,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
@@ -7104,6 +7215,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["profile"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
@@ -7188,6 +7300,7 @@ luci.builder(
         "test_in_shards": True,
         "test_timeout_secs": 1800,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
@@ -7333,6 +7446,7 @@ luci.builder(
         "test_in_shards": True,
         "test_timeout_secs": 1800,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
@@ -7387,6 +7501,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -7441,6 +7556,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -7514,6 +7630,7 @@ luci.builder(
         "test_timeout_secs": 50400,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -7546,6 +7663,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("tools-ci-builder"),
 )
 luci.builder(
@@ -7621,6 +7739,7 @@ luci.builder(
         "variants": ["host_asan",
                      "asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -7660,6 +7779,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -7699,6 +7819,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -7775,6 +7896,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -7814,6 +7936,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -7853,6 +7976,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -7928,6 +8052,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -8004,6 +8129,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -8045,6 +8171,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -8083,6 +8210,7 @@ luci.builder(
         "variants": ["host_asan",
                      "asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -8122,6 +8250,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -8198,6 +8327,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -8237,6 +8367,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -8276,6 +8407,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -8351,6 +8483,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -8427,6 +8560,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -8465,6 +8599,7 @@ luci.builder(
         "variants": ["host_asan",
                      "lto"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -8503,6 +8638,7 @@ luci.builder(
         "variants": ["host_asan",
                      "profile"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -8544,6 +8680,7 @@ luci.builder(
         "variants": ["host_asan",
                      "profile"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -8586,6 +8723,7 @@ luci.builder(
         "variants": ["host_asan",
                      "thinlto"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -8625,6 +8763,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -8666,6 +8805,7 @@ luci.builder(
         "target": "x64",
         "variants": ["gcc"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -8741,6 +8881,7 @@ luci.builder(
         "variants": ["host_asan",
                      "asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -8780,6 +8921,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -8819,6 +8961,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -8858,6 +9001,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -8934,6 +9078,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -8973,6 +9118,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -9048,6 +9194,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -9124,6 +9271,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -9162,6 +9310,7 @@ luci.builder(
         "variants": ["host_asan",
                      "asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -9201,6 +9350,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -9277,6 +9427,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -9316,6 +9467,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -9391,6 +9543,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -9467,6 +9620,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -9505,6 +9659,7 @@ luci.builder(
         "variants": ["host_asan",
                      "lto"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -9544,6 +9699,7 @@ luci.builder(
         "variants": ["host_asan",
                      "profile"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -9582,6 +9738,7 @@ luci.builder(
         "variants": ["host_asan",
                      "profile"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -9624,6 +9781,7 @@ luci.builder(
         "variants": ["host_asan",
                      "thinlto"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
@@ -9676,6 +9834,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -9728,6 +9887,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -9779,6 +9939,7 @@ luci.builder(
         "test.test_in_shards": True,
         "test_in_shards": True,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -9831,6 +9992,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -9883,6 +10045,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -9931,6 +10094,7 @@ luci.builder(
         "test_timeout_secs": 1200,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -9973,6 +10137,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("tools-ci-builder"),
 )
 luci.builder(
@@ -10011,6 +10176,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("tools-ci-builder"),
 )
 luci.builder(
@@ -10058,6 +10224,7 @@ luci.builder(
         "test_timeout_secs": 1200,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -10101,6 +10268,7 @@ luci.builder(
         "sdk_name": "core",
         "use_old_names": False,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("infra-ci-builder"),
 )
 luci.builder(
@@ -10143,6 +10311,7 @@ luci.builder(
         "sdk_name": "core",
         "use_old_names": False,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("infra-ci-builder"),
 )
 luci.builder(
@@ -10469,6 +10638,7 @@ luci.builder(
         "test_timeout_secs": 1800,
         "variants": ["host_asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -10514,6 +10684,7 @@ luci.builder(
         "test_in_shards": True,
         "test_timeout_secs": 1800,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -10559,6 +10730,7 @@ luci.builder(
         "test_in_shards": True,
         "test_timeout_secs": 1800,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -10606,6 +10778,7 @@ luci.builder(
         "test.test_in_shards": True,
         "test_in_shards": True,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -10646,6 +10819,7 @@ luci.builder(
         "test_in_shards": True,
         "test_timeout_secs": 1800,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -10691,6 +10865,7 @@ luci.builder(
         "test_in_shards": True,
         "test_timeout_secs": 1800,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -10735,6 +10910,7 @@ luci.builder(
         "target": "x64",
         "test_timeout_secs": 1200,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -10780,6 +10956,7 @@ luci.builder(
         "test_in_shards": True,
         "test_timeout_secs": 1800,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -10920,6 +11097,7 @@ luci.builder(
         "variants": ["host_asan",
                      "asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -10957,6 +11135,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -10994,6 +11173,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -11031,6 +11211,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -11068,6 +11249,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -11104,6 +11286,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -11141,6 +11324,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -11178,6 +11362,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -11215,6 +11400,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -11252,6 +11438,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -11288,6 +11475,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -11325,6 +11513,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -11362,6 +11551,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -11401,6 +11591,7 @@ luci.builder(
         "target": "x64",
         "variants": ["gcc"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -11437,6 +11628,7 @@ luci.builder(
         "variants": ["host_asan",
                      "asan"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -11474,6 +11666,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -11511,6 +11704,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -11548,6 +11742,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -11585,6 +11780,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -11621,6 +11817,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -11658,6 +11855,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -11695,6 +11893,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -11732,6 +11931,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -11768,6 +11968,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -11805,6 +12006,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -11832,6 +12034,7 @@ luci.builder(
             "server": "https://chromium-swarm.appspot.com",
         },
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-prod-builder"),
 )
 luci.builder(
@@ -11858,6 +12061,7 @@ luci.builder(
             "server": "https://chromium-swarm.appspot.com",
         },
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-prod-builder"),
 )
 luci.builder(
@@ -11889,6 +12093,7 @@ luci.builder(
                      "clang-mac-x64"],
         "timeout": 7200,
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-prod-builder"),
 )
 luci.builder(
@@ -11917,6 +12122,7 @@ luci.builder(
         },
         "platform": "linux-arm64",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-prod-builder"),
 )
 luci.builder(
@@ -11945,6 +12151,7 @@ luci.builder(
         },
         "platform": "linux-amd64",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-prod-builder"),
 )
 luci.builder(
@@ -11973,6 +12180,7 @@ luci.builder(
         },
         "platform": "mac-amd64",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-prod-builder"),
 )
 luci.builder(
@@ -12015,6 +12223,7 @@ luci.builder(
         "project": "tools",
         "remote": "https://fuchsia.googlesource.com/tools",
     },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-prod-builder"),
 )
 luci.builder(
