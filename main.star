@@ -921,6 +921,61 @@ luci.builder(
     service_account=fuchsia_infra_account("cobalt-ci-builder"),
 )
 luci.builder(
+    name="cobalt-x64-rel-build-only",
+    bucket="ci",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "os": "Linux",
+        "pool": "luci.fuchsia.ci",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    notifies=[
+        luci.notifier(
+            name="cobalt-x64-rel-build-only-notifier",
+            on_failure=True,
+            notified_by=["ci/cobalt-x64-rel-build-only"],
+            notify_emails=["cobalt-alerts@google.com"],
+        ),
+    ],
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "build.build_type": "release",
+        "build.exclude_images": True,
+        "build.packages": ["//src/cobalt:tests", "//src/lib/cobalt:tests"],
+        "build.product": "products/core.gni",
+        "build.target": "x64",
+        "build_type": "release",
+        "checkout.manifest": "flower",
+        "checkout.project": "integration",
+        "checkout.remote": "https://fuchsia.googlesource.com/integration",
+        "checkout.repo": "fuchsia",
+        "exclude_images": True,
+        "gcs_bucket": "fuchsia-build",
+        "manifest": "flower",
+        "packages": ["//src/cobalt:tests", "//src/lib/cobalt:tests"],
+        "product": "products/core.gni",
+        "project": "integration",
+        "remote": "https://fuchsia.googlesource.com/integration",
+        "repo": "fuchsia",
+        "target": "x64",
+    },
+    schedule="triggered",
+    service_account=fuchsia_infra_account("cobalt-ci-builder"),
+)
+luci.builder(
     name="cobalt_prober-x64-debug",
     bucket="ci",
     caches=[
@@ -16723,6 +16778,7 @@ luci.gitiles_poller(name="fuchsia-fuchsia-gitiles-trigger",
                         "ci/bringup-x64-asan-qemu_kvm",
                         "ci/bringup-x64-clang-qemu_kvm",
                         "ci/bringup-x64-gcc-qemu_kvm",
+                        "ci/cobalt-x64-rel-build-only",
                         "ci/doc-checker",
                         "ci/fuchsia-arm64-asan",
                         "ci/fuchsia-arm64-debug",
@@ -17962,6 +18018,12 @@ luci.console_view_entry(
     category="connectivity|x64|dawson_canyon",
     console_view="fuchsia.fyi",
     short_name="wifi",
+)
+luci.console_view_entry(
+    builder="ci/cobalt-x64-rel-build-only",
+    category="cobalt|x64",
+    console_view="fuchsia.fyi",
+    short_name="rls",
 )
 luci.console_view_entry(
     builder="ci/ledger_e2e_sync-x64-debug",
