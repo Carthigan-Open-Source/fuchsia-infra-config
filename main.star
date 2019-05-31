@@ -163,7 +163,8 @@ luci.cq(submit_max_burst=4, submit_burst_delay=8 * time.minute)
 # Local post-submit
 luci.bucket(name="ci",
             acls=[
-                acl.entry(roles=[acl.BUILDBUCKET_TRIGGERER],
+                acl.entry(roles=[acl.BUILDBUCKET_TRIGGERER,
+                                 acl.SCHEDULER_TRIGGERER],
                           users=[
                               accounts.FUCHSIA_CI,
                               accounts.FUCHSIA_PROD,
