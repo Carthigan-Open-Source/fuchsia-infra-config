@@ -973,7 +973,7 @@ luci.builder(
         "target": "x64",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("cobalt-ci-builder"),
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
     name="cobalt_prober-x64-debug",
