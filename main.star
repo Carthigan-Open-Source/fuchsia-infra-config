@@ -16572,6 +16572,7 @@ luci.gitiles_poller(
     name="aemu-gitiles-trigger",
     bucket="prod",
     repo="https://android.googlesource.com/platform/external/qemu",
+    refs=["refs/heads/emu-master-dev"],
     triggers=[
         "ci/aemu-linux-x64",
         "ci/aemu-mac-x64",
