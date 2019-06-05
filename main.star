@@ -12620,6 +12620,58 @@ luci.builder(
     service_account=fuchsia_infra_account("cobalt-try-builder"),
 )
 luci.builder(
+    name="cobalt-x64-rel-build-only",
+    bucket="try",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "os": "Linux",
+        "pool": "luci.fuchsia.try",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    notifies=[
+        luci.notifier(
+            name="cobalt-x64-rel-build-only-notifier",
+            on_failure=True,
+            notified_by=["ci/cobalt-x64-rel-build-only"],
+            notify_emails=["cobalt-alerts@google.com"],
+        ),
+    ],
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "build.build_type": "release",
+        "build.exclude_images": True,
+        "build.packages": ["//src/cobalt:tests", "//src/lib/cobalt:tests"],
+        "build.product": "products/core.gni",
+        "build.target": "x64",
+        "build_type": "release",
+        "checkout.manifest": "flower",
+        "checkout.repo": "fuchsia",
+        "exclude_images": True,
+        "manifest": "flower",
+        "packages": ["//src/cobalt:tests", "//src/lib/cobalt:tests"],
+        "product": "products/core.gni",
+        "project": "integration",
+        "remote": "https://fuchsia.googlesource.com/integration",
+        "repo": "fuchsia",
+        "target": "x64",
+        "tryjob": True,
+    },
+    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+)
+luci.builder(
     name="doc-checker",
     bucket="try",
     caches=[
@@ -17168,6 +17220,12 @@ luci.console_view_entry(
     console_view="fuchsia",
     short_name="chkr",
 )
+luci.console_view_entry(
+    builder="ci/cobalt-x64-rel-build-only",
+    category="cobalt|x64",
+    console_view="fuchsia",
+    short_name="rls",
+)
 
 luci.console_view(
     name="experiences",
@@ -18021,12 +18079,6 @@ luci.console_view_entry(
     short_name="wifi",
 )
 luci.console_view_entry(
-    builder="ci/cobalt-x64-rel-build-only",
-    category="cobalt|x64",
-    console_view="fuchsia.fyi",
-    short_name="rls",
-)
-luci.console_view_entry(
     builder="ci/ledger_e2e_sync-x64-debug",
     category="ledger",
     console_view="fuchsia.fyi",
@@ -18716,6 +18768,10 @@ luci.cq_tryjob_verifier(
 cq_group(repos=["https://fuchsia.googlesource.com/cobalt"])
 luci.cq_tryjob_verifier(
     builder="try/cobalt-x64-linux",
+    cq_group=cq_group_name("https://fuchsia.googlesource.com/cobalt"),
+    location_regexp_exclude=[".+/[+]/.*\.md"])
+luci.cq_tryjob_verifier(
+    builder="try/cobalt-x64-rel-build-only",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/cobalt"),
     location_regexp_exclude=[".+/[+]/.*\.md"])
 cq_group(repos=["https://fuchsia.googlesource.com/topaz"])
