@@ -222,6 +222,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -287,6 +288,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -321,6 +323,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -388,6 +391,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -422,6 +426,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -483,6 +488,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -542,6 +548,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -601,6 +608,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -662,6 +670,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -721,6 +730,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -886,6 +896,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -931,6 +942,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -986,6 +998,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -1181,6 +1194,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -1230,6 +1244,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -1263,6 +1278,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -1300,6 +1316,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -1333,6 +1350,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -1427,6 +1445,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -1459,6 +1478,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -1551,6 +1571,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -1636,6 +1657,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -1889,6 +1911,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -1921,6 +1944,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -1979,6 +2003,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -2011,6 +2036,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -2078,6 +2104,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -2110,6 +2137,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -2177,6 +2205,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -2209,6 +2238,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -2264,6 +2294,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -2296,6 +2327,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -2351,6 +2383,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -2383,6 +2416,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -2441,6 +2475,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -2473,6 +2508,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -2675,6 +2711,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -2731,6 +2768,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -2766,6 +2804,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -2821,6 +2860,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -2912,6 +2952,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -2946,6 +2987,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -3040,6 +3082,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -3132,6 +3175,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -3188,6 +3232,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -3244,6 +3289,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -3329,6 +3375,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -3518,6 +3565,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -3550,6 +3598,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -3617,6 +3666,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -3684,6 +3734,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -3739,6 +3790,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -3794,6 +3846,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -3996,6 +4049,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -4052,6 +4106,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -4087,6 +4142,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -4145,6 +4201,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -4179,6 +4236,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -4232,6 +4290,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -4400,6 +4459,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -4435,6 +4495,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -4542,6 +4603,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -4576,6 +4638,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -4610,6 +4673,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -4847,6 +4911,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -4880,6 +4945,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -4932,6 +4998,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -4994,6 +5061,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -5028,6 +5096,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -5198,6 +5267,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -5289,6 +5359,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -5384,6 +5455,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -5479,6 +5551,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -5570,6 +5643,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -5618,6 +5692,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -5666,6 +5741,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -5721,6 +5797,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -5754,6 +5831,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -5819,6 +5897,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -5865,6 +5944,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -5917,6 +5997,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -6002,6 +6083,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -6124,6 +6206,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -6175,6 +6258,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -6233,6 +6317,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -6291,6 +6376,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -6339,6 +6425,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -6388,6 +6475,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -6437,6 +6525,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -6489,6 +6578,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -6577,6 +6667,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -6675,6 +6766,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -6718,6 +6810,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -6770,6 +6863,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -6855,6 +6949,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -6977,6 +7072,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -7035,6 +7131,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -7093,6 +7190,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -7141,6 +7239,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -7200,6 +7299,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -7249,6 +7349,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -7334,6 +7435,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -7381,6 +7483,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -7432,6 +7535,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -7480,6 +7584,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -7535,6 +7640,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -7590,6 +7696,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -7664,6 +7771,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -7697,6 +7805,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -7773,6 +7882,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -7813,6 +7923,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -7853,6 +7964,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -7930,6 +8042,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -7970,6 +8083,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -8010,6 +8124,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -8086,6 +8201,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -8163,6 +8279,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -8205,6 +8322,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -8244,6 +8362,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -8284,6 +8403,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -8361,6 +8481,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -8401,6 +8522,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -8441,6 +8563,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -8517,6 +8640,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -8594,6 +8718,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -8633,6 +8758,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -8672,6 +8798,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -8718,6 +8845,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -8757,6 +8885,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -8839,6 +8968,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -8915,6 +9045,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -8955,6 +9086,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -8995,6 +9127,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -9035,6 +9168,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -9112,6 +9246,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -9152,6 +9287,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -9228,6 +9364,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -9305,6 +9442,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -9344,6 +9482,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -9384,6 +9523,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -9461,6 +9601,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -9501,6 +9642,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -9577,6 +9719,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -9654,6 +9797,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -9693,6 +9837,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -9733,6 +9878,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -9776,6 +9922,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -9815,6 +9962,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -9868,6 +10016,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -9973,6 +10122,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -10026,6 +10176,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -10079,6 +10230,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -10128,6 +10280,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -10210,6 +10363,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -10258,6 +10412,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -10345,6 +10500,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -10436,6 +10592,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -10527,6 +10684,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -10573,6 +10731,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -10619,6 +10778,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -10672,6 +10832,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -10718,6 +10879,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -10812,6 +10974,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -10853,6 +11016,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -10899,6 +11063,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -10944,6 +11109,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -10990,6 +11156,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -11042,6 +11209,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -11094,6 +11262,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -11131,6 +11300,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -11169,6 +11339,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -11207,6 +11378,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -11245,6 +11417,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -11283,6 +11456,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -11320,6 +11494,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -11358,6 +11533,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -11396,6 +11572,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -11434,6 +11611,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -11472,6 +11650,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -11509,6 +11688,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -11547,6 +11727,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -11625,6 +11806,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -11662,6 +11844,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -11700,6 +11883,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -11738,6 +11922,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -11776,6 +11961,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -11814,6 +12000,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -11851,6 +12038,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -11889,6 +12077,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -11927,6 +12116,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -11965,6 +12155,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -12002,6 +12193,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
@@ -12040,6 +12232,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.prod",
     },
@@ -12095,6 +12288,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "1",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.prod",
     },
@@ -12214,6 +12408,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.prod",
     },
@@ -12257,6 +12452,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -12315,6 +12511,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -12371,6 +12568,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -12427,6 +12625,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -12485,6 +12684,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -12541,6 +12741,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -12597,6 +12798,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -12630,6 +12832,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -12682,6 +12885,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -12728,6 +12932,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -12782,6 +12987,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -12834,6 +13040,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -12923,6 +13130,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -12978,6 +13186,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -13040,6 +13249,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -13102,6 +13312,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -13205,6 +13416,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -13259,6 +13471,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -13311,6 +13524,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -13364,6 +13578,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -13417,6 +13632,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -13506,6 +13722,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -13568,6 +13785,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -13630,6 +13848,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -13682,6 +13901,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -13732,6 +13952,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -13780,6 +14001,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -13825,6 +14047,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -13859,6 +14082,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -13926,6 +14150,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -13957,6 +14182,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -13988,6 +14214,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -14037,6 +14264,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -14084,6 +14312,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -14115,6 +14344,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -14203,6 +14433,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -14297,6 +14528,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -14391,6 +14623,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -14438,6 +14671,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -14485,6 +14719,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -14537,6 +14772,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -14580,6 +14816,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -14629,6 +14866,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -14674,6 +14912,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -14753,6 +14992,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -14801,6 +15041,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -14854,6 +15095,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -14907,6 +15149,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -14953,6 +15196,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -15045,6 +15289,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -15085,6 +15330,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -15134,6 +15380,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -15179,6 +15426,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -15258,6 +15506,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -15311,6 +15560,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -15364,6 +15614,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -15408,6 +15659,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -15453,6 +15705,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -15489,6 +15742,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -15526,6 +15780,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -15563,6 +15818,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -15600,6 +15856,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -15637,6 +15894,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -15674,6 +15932,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -15710,6 +15969,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -15747,6 +16007,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -15786,6 +16047,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -15822,6 +16084,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -15859,6 +16122,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -15896,6 +16160,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -15933,6 +16198,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -15970,6 +16236,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -16006,6 +16273,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -16043,6 +16311,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -16116,6 +16385,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -16152,6 +16422,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -16189,6 +16460,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -16226,6 +16498,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -16263,6 +16536,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -16300,6 +16574,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -16337,6 +16612,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -16373,6 +16649,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -16410,6 +16687,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -16446,6 +16724,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -16483,6 +16762,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -16520,6 +16800,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -16557,6 +16838,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
@@ -16593,6 +16875,7 @@ luci.builder(
     ],
     dimensions={
         "cores": "16",
+        "cpu": "x86",
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
