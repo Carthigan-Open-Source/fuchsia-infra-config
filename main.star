@@ -3238,7 +3238,7 @@ luci.builder(
     },
     executable=luci.recipe(name="fuchsia",
                           ),
-    execution_timeout=7 * time.hour,
+    execution_timeout=19 * time.hour,
     properties={
         "$recipe_engine/isolated": {
             "server": "https://isolateserver.appspot.com",
@@ -3270,9 +3270,9 @@ luci.builder(
         "run_tests": True,
         "target": "x64",
         "test.test_in_shards": True,
-        "test.timeout_secs": 21600,
+        "test.timeout_secs": 64800,
         "test_in_shards": True,
-        "test_timeout_secs": 21600,
+        "test_timeout_secs": 64800,
         "variants": ["host_asan"],
     },
     schedule="triggered",
@@ -13584,7 +13584,7 @@ luci.builder(
     },
     executable=luci.recipe(name="fuchsia",
                           ),
-    execution_timeout=7 * time.hour,
+    execution_timeout=19 * time.hour,
     properties={
         "$recipe_engine/isolated": {
             "server": "https://isolateserver.appspot.com",
@@ -13613,9 +13613,9 @@ luci.builder(
         "run_tests": True,
         "target": "x64",
         "test.test_in_shards": True,
-        "test.timeout_secs": 21600,
+        "test.timeout_secs": 64800,
         "test_in_shards": True,
-        "test_timeout_secs": 21600,
+        "test_timeout_secs": 64800,
         "tryjob": True,
         "variants": ["host_asan"],
     },
