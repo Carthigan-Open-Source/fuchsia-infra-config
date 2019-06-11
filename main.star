@@ -1238,7 +1238,7 @@ luci.builder(
     },
     executable=luci.recipe(name="firebase_docs",
                           ),
-    execution_timeout=90 * time.minute,
+    execution_timeout=120 * time.minute,
     properties={
         "$kitchen": {
             "firebase_auth": True,
