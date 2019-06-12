@@ -7303,54 +7303,6 @@ luci.builder(
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
-    name="topaz-x64-release-host",
-    bucket="ci",
-    caches=[
-        swarming.cache(
-            "go",
-            name="go",
-        ),
-    ],
-    dimensions={
-        "cores": "16",
-        "cpu": "x86",
-        "os": "Linux",
-        "pool": "luci.fuchsia.ci",
-    },
-    executable=luci.recipe(name="fuchsia",
-                          ),
-    execution_timeout=90 * time.minute,
-    properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
-        "board": "topaz/boards/x64.gni",
-        "build.build_type": "release",
-        "build.run_tests": True,
-        "build.target": "x64",
-        "build_type": "release",
-        "checkout.project": "integration",
-        "checkout.remote": "https://fuchsia.googlesource.com/integration",
-        "gcs_bucket": "fuchsia-build",
-        "manifest": "flower",
-        "packages": ["//topaz/bundles:buildbot"],
-        "product": "products/core.gni",
-        "project": "integration",
-        "remote": "https://fuchsia.googlesource.com/integration",
-        "repo": "topaz",
-        "run_tests": True,
-        "target": "x64",
-        "test.test_in_shards": True,
-        "test.timeout_secs": 1800,
-        "test_in_shards": True,
-        "test_timeout_secs": 1800,
-    },
-    service_account=fuchsia_infra_account("topaz-ci-builder"),
-)
-luci.builder(
     name="topaz-x64-release-host_driven",
     bucket="ci",
     caches=[
