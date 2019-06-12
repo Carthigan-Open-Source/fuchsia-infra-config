@@ -441,6 +441,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "debug",
@@ -503,6 +504,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "debug",
@@ -563,6 +565,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "debug",
@@ -624,6 +627,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "debug",
@@ -686,6 +690,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "debug",
@@ -746,6 +751,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "debug",
@@ -942,6 +948,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "build.build_type": "release",
         "build.exclude_images": True,
         "build.packages": ["//src/cobalt:tests",
@@ -1001,6 +1008,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "build.build_type":
             "debug",
         "build.packages": ["//bundles/buildbot:core"],
@@ -1333,6 +1341,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "debug",
@@ -1431,6 +1440,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "debug",
@@ -1494,6 +1504,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "debug",
@@ -1575,6 +1586,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "debug",
@@ -1662,6 +1674,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "debug",
@@ -1750,6 +1763,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "debug",
@@ -1805,6 +1819,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "debug",
@@ -1887,6 +1902,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "debug",
@@ -1979,6 +1995,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board":
             "boards/arm64.gni",
         "build.board":
@@ -2080,6 +2097,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board":
             "boards/arm64.gni",
         "build.board":
@@ -2181,6 +2199,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "lto",
@@ -2270,6 +2289,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "debug",
@@ -2359,6 +2379,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "debug",
@@ -2458,6 +2479,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "release",
@@ -2513,6 +2535,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "release",
@@ -2568,6 +2591,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "release",
@@ -2624,6 +2648,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "release",
@@ -2681,6 +2706,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "release",
@@ -2774,6 +2800,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "thinlto",
@@ -2869,6 +2896,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "build.build_type": "release",
         "build.exclude_images": True,
         "build.packages": ["//bundles/buildbot:core"],
@@ -2964,6 +2992,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "debug",
@@ -3029,6 +3058,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "debug",
@@ -3085,6 +3115,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "debug",
@@ -3142,6 +3173,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "debug",
@@ -3206,6 +3238,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "debug",
@@ -3287,6 +3320,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "debug",
@@ -3342,6 +3376,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "debug",
@@ -3398,6 +3433,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "debug",
@@ -3453,6 +3489,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "debug",
@@ -3535,6 +3572,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board":
             "boards/x64.gni",
         "build.board":
@@ -3603,6 +3641,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board":
             "boards/x64.gni",
         "build.board":
@@ -3671,6 +3710,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "lto",
@@ -3727,6 +3767,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "debug",
@@ -3790,6 +3831,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "release",
@@ -3845,6 +3887,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "release",
@@ -3900,6 +3943,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "release",
@@ -3956,6 +4000,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "release",
@@ -4013,6 +4058,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "release",
@@ -4106,6 +4152,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "thinlto",
@@ -4591,6 +4638,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board":
             "boards/x64.gni",
         "build.board":
@@ -5622,6 +5670,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "release",
@@ -5825,6 +5874,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/arm64.gni",
         "build.build_type": "debug",
         "build.run_tests": True,
@@ -5885,6 +5935,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/arm64.gni",
         "build.build_type": "debug",
         "build.run_tests": True,
@@ -5941,6 +5992,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/arm64.gni",
         "build.build_type": "debug",
         "build.target": "arm64",
@@ -5985,6 +6037,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/arm64.gni",
         "build.build_type": "debug",
         "build.environment_tags": ["flaky"],
@@ -6033,6 +6086,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/arm64.gni",
         "build.build_type": "debug",
         "build.target": "arm64",
@@ -6077,6 +6131,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/arm64.gni",
         "build.build_type": "debug",
         "build.run_tests": True,
@@ -6129,6 +6184,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board":
             "topaz/boards/arm64.gni",
         "build.build_type":
@@ -6188,6 +6244,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board":
             "topaz/boards/arm64.gni",
         "build.build_type":
@@ -6247,6 +6304,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/arm64.gni",
         "build.build_type": "lto",
         "build.run_tests": True,
@@ -6346,6 +6404,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/arm64.gni",
         "build.build_type": "debug",
         "build.run_tests": True,
@@ -6396,6 +6455,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/arm64.gni",
         "build.build_type": "debug",
         "build.run_tests": True,
@@ -6456,6 +6516,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/arm64.gni",
         "build.build_type": "release",
         "build.run_tests": True,
@@ -6505,6 +6566,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/arm64.gni",
         "build.build_type": "release",
         "build.environment_tags": ["flaky"],
@@ -6558,6 +6620,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/arm64.gni",
         "build.build_type": "thinlto",
         "build.run_tests": True,
@@ -6608,6 +6671,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "build.build_type": "release",
         "build.exclude_images": True,
         "build.run_tests": True,
@@ -6701,6 +6765,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/x64.gni",
         "build.build_type": "debug",
         "build.run_tests": True,
@@ -6761,6 +6826,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/x64.gni",
         "build.build_type": "debug",
         "build.run_tests": True,
@@ -6817,6 +6883,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/x64.gni",
         "build.build_type": "debug",
         "build.target": "x64",
@@ -6861,6 +6928,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/x64.gni",
         "build.build_type": "debug",
         "build.environment_tags": ["flaky"],
@@ -6909,6 +6977,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/x64.gni",
         "build.build_type": "debug",
         "build.target": "x64",
@@ -6953,6 +7022,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board":
             "topaz/boards/x64.gni",
         "build.build_type":
@@ -7012,6 +7082,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board":
             "topaz/boards/x64.gni",
         "build.build_type":
@@ -7071,6 +7142,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/x64.gni",
         "build.build_type": "lto",
         "build.run_tests": True,
@@ -7175,6 +7247,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/x64.gni",
         "build.build_type": "debug",
         "build.run_tests": True,
@@ -7232,6 +7305,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/x64.gni",
         "build.build_type": "release",
         "build.run_tests": True,
@@ -7281,6 +7355,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/x64.gni",
         "build.build_type": "release",
         "build.environment_tags": ["flaky"],
@@ -7331,6 +7406,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/x64.gni",
         "build.build_type": "release",
         "build.run_tests": True,
@@ -7383,6 +7459,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/x64.gni",
         "build.build_type": "thinlto",
         "build.run_tests": True,
@@ -7432,6 +7509,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/toulouse.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "debug",
@@ -7488,6 +7566,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/toulouse.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "release",
@@ -7551,6 +7630,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "release",
@@ -9389,6 +9469,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "debug",
@@ -9443,6 +9524,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "release",
@@ -9498,6 +9580,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "build.build_type": "release",
         "build.exclude_images": True,
         "build.packages": ["//bundles/buildbot:core"],
@@ -9549,6 +9632,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "debug",
@@ -9603,6 +9687,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "release",
@@ -10205,6 +10290,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "release",
@@ -10259,6 +10345,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/arm64.gni",
         "build.build_type": "debug",
         "build.run_tests": True,
@@ -10306,6 +10393,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/arm64.gni",
         "build.build_type": "release",
         "build.run_tests": True,
@@ -10354,6 +10442,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "build.build_type": "release",
         "build.exclude_images": True,
         "build.run_tests": True,
@@ -10443,6 +10532,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/x64.gni",
         "build.build_type": "debug",
         "build.run_tests": True,
@@ -10536,6 +10626,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/x64.gni",
         "build.build_type": "release",
         "build.run_tests": True,
@@ -10583,6 +10674,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/toulouse.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "debug",
@@ -10636,6 +10728,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/toulouse.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "release",
@@ -11879,6 +11972,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "debug",
@@ -11938,6 +12032,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "debug",
@@ -11995,6 +12090,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "debug",
@@ -12053,6 +12149,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "debug",
@@ -12112,6 +12209,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "debug",
@@ -12169,6 +12267,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "debug",
@@ -12268,6 +12367,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "build.build_type": "release",
         "build.exclude_images": True,
         "build.packages": ["//src/cobalt:tests",
@@ -12362,6 +12462,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "debug",
@@ -12417,6 +12518,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "debug",
@@ -12470,6 +12572,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "debug",
@@ -12516,6 +12619,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "debug",
@@ -12568,6 +12672,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "debug",
@@ -12614,6 +12719,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "debug",
@@ -12670,6 +12776,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board":
             "boards/arm64.gni",
         "build.board":
@@ -12733,6 +12840,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board":
             "boards/arm64.gni",
         "build.board":
@@ -12796,6 +12904,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "release",
@@ -12849,6 +12958,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
         "build.build_type": "release",
@@ -12904,6 +13014,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "build.build_type": "release",
         "build.exclude_images": True,
         "build.packages": ["//bundles/buildbot:core"],
@@ -12954,6 +13065,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "debug",
@@ -13009,6 +13121,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "debug",
@@ -13062,6 +13175,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "debug",
@@ -13116,6 +13230,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "debug",
@@ -13170,6 +13285,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "debug",
@@ -13216,6 +13332,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "debug",
@@ -13268,6 +13385,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "debug",
@@ -13314,6 +13432,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board":
             "boards/x64.gni",
         "build.board":
@@ -13377,6 +13496,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board":
             "boards/x64.gni",
         "build.board":
@@ -13440,6 +13560,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "release",
@@ -13493,6 +13614,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "release",
@@ -14365,6 +14487,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "release",
@@ -14462,6 +14585,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/arm64.gni",
         "build.build_type": "debug",
         "build.run_tests": True,
@@ -14512,6 +14636,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/arm64.gni",
         "build.build_type": "debug",
         "build.run_tests": True,
@@ -14558,6 +14683,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/arm64.gni",
         "build.build_type": "debug",
         "build.target": "arm64",
@@ -14599,6 +14725,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/arm64.gni",
         "build.build_type": "debug",
         "build.environment_tags": ["flaky"],
@@ -14644,6 +14771,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/arm64.gni",
         "build.build_type": "debug",
         "build.target": "arm64",
@@ -14685,6 +14813,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/arm64.gni",
         "build.build_type": "debug",
         "build.run_tests": True,
@@ -14734,6 +14863,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board":
             "topaz/boards/arm64.gni",
         "build.build_type":
@@ -14788,6 +14918,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board":
             "topaz/boards/arm64.gni",
         "build.build_type":
@@ -14889,6 +15020,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/arm64.gni",
         "build.build_type": "release",
         "build.run_tests": True,
@@ -14935,6 +15067,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/arm64.gni",
         "build.build_type": "release",
         "build.environment_tags": ["flaky"],
@@ -14983,6 +15116,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "build.build_type": "release",
         "build.exclude_images": True,
         "build.run_tests": True,
@@ -15070,6 +15204,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/x64.gni",
         "build.build_type": "debug",
         "build.run_tests": True,
@@ -15120,6 +15255,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/x64.gni",
         "build.build_type": "debug",
         "build.run_tests": True,
@@ -15166,6 +15302,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/x64.gni",
         "build.build_type": "debug",
         "build.target": "x64",
@@ -15207,6 +15344,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/x64.gni",
         "build.build_type": "debug",
         "build.environment_tags": ["flaky"],
@@ -15252,6 +15390,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/x64.gni",
         "build.build_type": "debug",
         "build.target": "x64",
@@ -15293,6 +15432,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board":
             "topaz/boards/x64.gni",
         "build.build_type":
@@ -15347,6 +15487,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board":
             "topaz/boards/x64.gni",
         "build.build_type":
@@ -15446,6 +15587,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/x64.gni",
         "build.build_type": "release",
         "build.run_tests": True,
@@ -15492,6 +15634,7 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
         "board": "topaz/boards/x64.gni",
         "build.build_type": "release",
         "build.environment_tags": ["flaky"],
