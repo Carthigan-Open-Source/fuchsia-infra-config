@@ -16905,6 +16905,7 @@ luci.gitiles_poller(name="firebase-docs-trigger",
 luci.gitiles_poller(name="dart-sdk-gitiles-trigger",
                     bucket="ci",
                     repo="https://dart.googlesource.com/sdk",
+                    refs=["refs/heads/dev"],
                     triggers=["ci/dart-x64-linux",
                               "ci/dart-x64-mac"])
 luci.gitiles_poller(name="fuchsia-third_party-ffmpeg-gitiles-trigger",
@@ -17971,7 +17972,7 @@ luci.console_view(
     name="dart",
     header=CONSOLE_HEADER,
     repo="https://dart.googlesource.com/sdk",
-    refs=["refs/heads/master"],
+    refs=["refs/heads/dev"],
     favicon=
     "https://storage.googleapis.com/fuchsia-infra/console-favicons/dart.ico",
 )
