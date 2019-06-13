@@ -2950,11 +2950,6 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
-        "checkout.project": "integration",
-        "checkout.remote": "https://fuchsia.googlesource.com/integration",
-        "gcs_bucket": "fuchsia-build",
-        "project": "integration",
-        "remote": "https://fuchsia.googlesource.com/integration",
         "testbed": "bt_rf_chamber_nuc_nuc",
     },
     schedule="triggered",
@@ -13037,6 +13032,35 @@ luci.builder(
         "test.test_in_shards": True,
         "test_in_shards": True,
         "tryjob": True,
+    },
+    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+)
+luci.builder(
+    name="fuchsia-x64-acts-bt2-dawson_canyon",
+    bucket="try",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.try",
+    },
+    executable=luci.recipe(name="fuchsia_connectivity_hacky",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "testbed": "bt_rf_chamber_nuc_nuc",
     },
     service_account=fuchsia_infra_account("fuchsia-try-builder"),
 )
