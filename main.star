@@ -1439,7 +1439,7 @@ luci.builder(
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
-    name="fuchsia-arm64-debug-vim2",
+    name="bringup.vim2-asan",
     bucket="ci",
     caches=[
         swarming.cache(
@@ -1469,7 +1469,259 @@ luci.builder(
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
-    name="fuchsia-arm64-debug-vim2-subbuild",
+    name="bringup.vim2-asan-subbuild",
+    bucket="ci",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.ci",
+    },
+    executable=luci.recipe(name="fuchsia/build",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "checkout.project": "integration",
+        "checkout.remote": "https://fuchsia.googlesource.com/integration",
+        "gcs_bucket": "fuchsia-build",
+        "project": "integration",
+        "remote": "https://fuchsia.googlesource.com/integration",
+    },
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+)
+luci.builder(
+    name="bringup.vim2-debug",
+    bucket="ci",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.ci",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+    },
+    schedule="triggered",
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+)
+luci.builder(
+    name="bringup.vim2-debug-subbuild",
+    bucket="ci",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.ci",
+    },
+    executable=luci.recipe(name="fuchsia/build",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "checkout.project": "integration",
+        "checkout.remote": "https://fuchsia.googlesource.com/integration",
+        "gcs_bucket": "fuchsia-build",
+        "project": "integration",
+        "remote": "https://fuchsia.googlesource.com/integration",
+    },
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+)
+luci.builder(
+    name="bringup.vim2-release",
+    bucket="ci",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.ci",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+    },
+    schedule="triggered",
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+)
+luci.builder(
+    name="bringup.vim2-release-subbuild",
+    bucket="ci",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.ci",
+    },
+    executable=luci.recipe(name="fuchsia/build",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "checkout.project": "integration",
+        "checkout.remote": "https://fuchsia.googlesource.com/integration",
+        "gcs_bucket": "fuchsia-build",
+        "project": "integration",
+        "remote": "https://fuchsia.googlesource.com/integration",
+    },
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+)
+luci.builder(
+    name="core.vim2-debug",
+    bucket="ci",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.ci",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+    },
+    schedule="triggered",
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+)
+luci.builder(
+    name="core.vim2-debug-subbuild",
+    bucket="ci",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.ci",
+    },
+    executable=luci.recipe(name="fuchsia/build",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "checkout.project": "integration",
+        "checkout.remote": "https://fuchsia.googlesource.com/integration",
+        "gcs_bucket": "fuchsia-build",
+        "project": "integration",
+        "remote": "https://fuchsia.googlesource.com/integration",
+    },
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+)
+luci.builder(
+    name="core.vim2-release",
+    bucket="ci",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.ci",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+    },
+    schedule="triggered",
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+)
+luci.builder(
+    name="core.vim2-release-subbuild",
     bucket="ci",
     caches=[
         swarming.cache(
@@ -1722,69 +1974,6 @@ luci.builder(
 )
 luci.builder(
     name="fuchsia-arm64-profile-subbuild",
-    bucket="ci",
-    caches=[
-        swarming.cache(
-            "go",
-            name="go",
-        ),
-    ],
-    dimensions={
-        "cores": "16",
-        "cpu": "x86",
-        "os": "Linux",
-        "pool": "luci.fuchsia.ci",
-    },
-    executable=luci.recipe(name="fuchsia/build",
-                          ),
-    execution_timeout=2 * time.hour,
-    properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
-        "checkout.project": "integration",
-        "checkout.remote": "https://fuchsia.googlesource.com/integration",
-        "gcs_bucket": "fuchsia-build",
-        "project": "integration",
-        "remote": "https://fuchsia.googlesource.com/integration",
-    },
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
-)
-luci.builder(
-    name="fuchsia-arm64-profile-vim2",
-    bucket="ci",
-    caches=[
-        swarming.cache(
-            "go",
-            name="go",
-        ),
-    ],
-    dimensions={
-        "cores": "16",
-        "cpu": "x86",
-        "os": "Linux",
-        "pool": "luci.fuchsia.ci",
-    },
-    executable=luci.recipe(name="fuchsia",
-                          ),
-    execution_timeout=2 * time.hour,
-    properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
-        "spec_remote": "https://fuchsia.googlesource.com/integration",
-    },
-    schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
-)
-luci.builder(
-    name="fuchsia-arm64-profile-vim2-subbuild",
     bucket="ci",
     caches=[
         swarming.cache(
@@ -2907,8 +3096,6 @@ luci.builder(
         "dashboard_bots_name": "garnet-arm64-perf-vim2",
         "dashboard_masters_name": "fuchsia.ci",
         "device_type": "Khadas Vim2 Max",
-        "environment_label": "vim2",
-        "environment_tags": ["vim2"],
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
         "packages": ["//bundles/buildbot:core"],
@@ -3497,8 +3684,6 @@ luci.builder(
         "dashboard_bots_name": "peridot-arm64-perf-vim2",
         "dashboard_masters_name": "fuchsia.ci",
         "device_type": "Khadas Vim2 Max",
-        "environment_label": "vim2",
-        "environment_tags": ["vim2"],
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
         "packages": ["//bundles/buildbot:core"],
@@ -4567,36 +4752,6 @@ luci.builder(
     service_account=fuchsia_infra_account("topaz-ci-builder"),
 )
 luci.builder(
-    name="topaz-arm64-debug-vim2",
-    bucket="ci",
-    caches=[
-        swarming.cache(
-            "go",
-            name="go",
-        ),
-    ],
-    dimensions={
-        "cores": "16",
-        "cpu": "x86",
-        "os": "Linux",
-        "pool": "luci.fuchsia.ci",
-    },
-    executable=luci.recipe(name="fuchsia",
-                          ),
-    execution_timeout=90 * time.minute,
-    properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
-        "spec_remote": "https://fuchsia.googlesource.com/integration",
-    },
-    schedule="triggered",
-    service_account=fuchsia_infra_account("topaz-ci-builder"),
-)
-luci.builder(
     name="topaz-arm64-fuzz_asan",
     bucket="ci",
     caches=[
@@ -4721,8 +4876,6 @@ luci.builder(
         "dashboard_bots_name": "topaz-arm64-perf-vim2",
         "dashboard_masters_name": "fuchsia.ci",
         "device_type": "Khadas Vim2 Max",
-        "environment_label": "vim2",
-        "environment_tags": ["vim2"],
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
         "packages": ["//topaz/bundles:buildbot"],
@@ -4738,36 +4891,6 @@ luci.builder(
 )
 luci.builder(
     name="topaz-arm64-profile",
-    bucket="ci",
-    caches=[
-        swarming.cache(
-            "go",
-            name="go",
-        ),
-    ],
-    dimensions={
-        "cores": "16",
-        "cpu": "x86",
-        "os": "Linux",
-        "pool": "luci.fuchsia.ci",
-    },
-    executable=luci.recipe(name="fuchsia",
-                          ),
-    execution_timeout=2 * time.hour,
-    properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
-        "spec_remote": "https://fuchsia.googlesource.com/integration",
-    },
-    schedule="triggered",
-    service_account=fuchsia_infra_account("topaz-ci-builder"),
-)
-luci.builder(
-    name="topaz-arm64-profile-vim2",
     bucket="ci",
     caches=[
         swarming.cache(
@@ -5923,49 +6046,6 @@ luci.builder(
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
-    name="zircon-arm64-clang-vim2",
-    bucket="ci",
-    caches=[
-        swarming.cache(
-            "go",
-            name="go",
-        ),
-    ],
-    dimensions={
-        "cores": "16",
-        "cpu": "x86",
-        "os": "Linux",
-        "pool": "luci.fuchsia.ci",
-    },
-    executable=luci.recipe(name="zircon",
-                          ),
-    execution_timeout=90 * time.minute,
-    properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
-        "build.target": "arm64",
-        "checkout.project": "integration",
-        "checkout.remote": "https://fuchsia.googlesource.com/integration",
-        "device_type": "Khadas Vim2 Max",
-        "environment_label": "vim2",
-        "environment_tags": ["vim2"],
-        "gcs_bucket": "fuchsia-build",
-        "manifest": "stem",
-        "project": "integration",
-        "remote": "https://fuchsia.googlesource.com/integration",
-        "run_tests": True,
-        "target": "arm64",
-        "variants": ["host_asan",
-                     "clang"],
-    },
-    schedule="triggered",
-    service_account=fuchsia_infra_account("zircon-ci-builder"),
-)
-luci.builder(
     name="zircon-arm64-fuzz_asan",
     bucket="ci",
     caches=[
@@ -6339,49 +6419,6 @@ luci.builder(
         "build.target": "arm64",
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
-        "gcs_bucket": "fuchsia-build",
-        "manifest": "stem",
-        "project": "integration",
-        "remote": "https://fuchsia.googlesource.com/integration",
-        "run_tests": True,
-        "target": "arm64",
-        "variants": ["host_asan",
-                     "profile"],
-    },
-    schedule="triggered",
-    service_account=fuchsia_infra_account("zircon-ci-builder"),
-)
-luci.builder(
-    name="zircon-arm64-profile-vim2",
-    bucket="ci",
-    caches=[
-        swarming.cache(
-            "go",
-            name="go",
-        ),
-    ],
-    dimensions={
-        "cores": "16",
-        "cpu": "x86",
-        "os": "Linux",
-        "pool": "luci.fuchsia.ci",
-    },
-    executable=luci.recipe(name="zircon",
-                          ),
-    execution_timeout=90 * time.minute,
-    properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
-        "build.target": "arm64",
-        "checkout.project": "integration",
-        "checkout.remote": "https://fuchsia.googlesource.com/integration",
-        "device_type": "Khadas Vim2 Max",
-        "environment_label": "vim2",
-        "environment_tags": ["vim2"],
         "gcs_bucket": "fuchsia-build",
         "manifest": "stem",
         "project": "integration",
@@ -9968,7 +10005,127 @@ luci.builder(
     service_account=fuchsia_infra_account("fuchsia-try-builder"),
 )
 luci.builder(
-    name="fuchsia-arm64-debug-vim2",
+    name="bringup.vim2-asan",
+    bucket="try",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.try",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+        "tryjob": True,
+    },
+    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+)
+luci.builder(
+    name="bringup.vim2-debug",
+    bucket="try",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.try",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+        "tryjob": True,
+    },
+    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+)
+luci.builder(
+    name="bringup.vim2-release",
+    bucket="try",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.try",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+        "tryjob": True,
+    },
+    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+)
+luci.builder(
+    name="core.vim2-debug",
+    bucket="try",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.try",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+        "tryjob": True,
+    },
+    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+)
+luci.builder(
+    name="core.vim2-release",
     bucket="try",
     caches=[
         swarming.cache(
@@ -10537,8 +10694,6 @@ luci.builder(
         "dashboard_bots_name": "garnet-arm64-perf-vim2",
         "dashboard_masters_name": "fuchsia.try",
         "device_type": "Khadas Vim2 Max",
-        "environment_label": "vim2",
-        "environment_tags": ["vim2"],
         "manifest": "flower",
         "packages": ["//bundles/buildbot:core"],
         "pave": False,
@@ -10850,8 +11005,6 @@ luci.builder(
         "dashboard_bots_name": "peridot-arm64-perf-vim2",
         "dashboard_masters_name": "fuchsia.try",
         "device_type": "Khadas Vim2 Max",
-        "environment_label": "vim2",
-        "environment_tags": ["vim2"],
         "manifest": "flower",
         "packages": ["//bundles/buildbot:core"],
         "product": "products/core.gni",
@@ -11543,36 +11696,6 @@ luci.builder(
     service_account=fuchsia_infra_account("topaz-try-builder"),
 )
 luci.builder(
-    name="topaz-arm64-debug-vim2",
-    bucket="try",
-    caches=[
-        swarming.cache(
-            "go",
-            name="go",
-        ),
-    ],
-    dimensions={
-        "cores": "16",
-        "cpu": "x86",
-        "os": "Linux",
-        "pool": "luci.fuchsia.try",
-    },
-    executable=luci.recipe(name="fuchsia",
-                          ),
-    execution_timeout=90 * time.minute,
-    properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
-        "spec_remote": "https://fuchsia.googlesource.com/integration",
-        "tryjob": True,
-    },
-    service_account=fuchsia_infra_account("topaz-try-builder"),
-)
-luci.builder(
     name="topaz-arm64-fuzz_asan",
     bucket="try",
     caches=[
@@ -11665,8 +11788,6 @@ luci.builder(
         "dashboard_bots_name": "topaz-arm64-perf-vim2",
         "dashboard_masters_name": "fuchsia.try",
         "device_type": "Khadas Vim2 Max",
-        "environment_label": "vim2",
-        "environment_tags": ["vim2"],
         "manifest": "flower",
         "packages": ["//topaz/bundles:buildbot"],
         "product": "products/core.gni",
@@ -12416,46 +12537,6 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
         "run_tests": False,
-        "target": "arm64",
-        "tryjob": True,
-        "variants": ["host_asan",
-                     "clang"],
-    },
-    service_account=fuchsia_infra_account("zircon-try-builder"),
-)
-luci.builder(
-    name="zircon-arm64-clang-vim2",
-    bucket="try",
-    caches=[
-        swarming.cache(
-            "go",
-            name="go",
-        ),
-    ],
-    dimensions={
-        "cores": "16",
-        "cpu": "x86",
-        "os": "Linux",
-        "pool": "luci.fuchsia.try",
-    },
-    executable=luci.recipe(name="zircon",
-                          ),
-    execution_timeout=90 * time.minute,
-    properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
-        "build.target": "arm64",
-        "device_type": "Khadas Vim2 Max",
-        "environment_label": "vim2",
-        "environment_tags": ["vim2"],
-        "manifest": "stem",
-        "project": "integration",
-        "remote": "https://fuchsia.googlesource.com/integration",
-        "run_tests": True,
         "target": "arm64",
         "tryjob": True,
         "variants": ["host_asan",
@@ -13503,13 +13584,11 @@ luci.gitiles_poller(name="fuchsia-topaz-gitiles-trigger",
                         "ci/topaz-arm64-debug-build_default",
                         "ci/topaz-arm64-debug-flaky",
                         "ci/topaz-arm64-debug-mac-build_default",
-                        "ci/topaz-arm64-debug-vim2",
                         "ci/topaz-arm64-fuzz_asan",
                         "ci/topaz-arm64-fuzz_ubsan",
                         "ci/topaz-arm64-lto",
                         "ci/topaz-arm64-perf-vim2",
                         "ci/topaz-arm64-profile",
-                        "ci/topaz-arm64-profile-vim2",
                         "ci/topaz-arm64-release",
                         "ci/topaz-arm64-release-flaky",
                         "ci/topaz-arm64-thinlto",
@@ -13546,6 +13625,11 @@ luci.gitiles_poller(name="fuchsia-fuchsia-gitiles-trigger",
                         "ci/bringup-x64-asan-qemu_kvm",
                         "ci/bringup-x64-clang-qemu_kvm",
                         "ci/bringup-x64-gcc-qemu_kvm",
+                        "ci/bringup.vim2-asan",
+                        "ci/bringup.vim2-debug",
+                        "ci/bringup.vim2-release",
+                        "ci/core.vim2-debug",
+                        "ci/core.vim2-release",
                         "ci/cobalt-x64-rel-build-only",
                         "ci/doc-checker",
                         "ci/fuchsia-arm64-asan",
@@ -13553,12 +13637,10 @@ luci.gitiles_poller(name="fuchsia-fuchsia-gitiles-trigger",
                         "ci/fuchsia-arm64-debug-build_default",
                         "ci/fuchsia-arm64-debug-flaky",
                         "ci/fuchsia-arm64-debug-mac-build_default",
-                        "ci/fuchsia-arm64-debug-vim2",
                         "ci/fuchsia-arm64-fuzz_asan",
                         "ci/fuchsia-arm64-fuzz_ubsan",
                         "ci/fuchsia-arm64-lto",
                         "ci/fuchsia-arm64-profile",
-                        "ci/fuchsia-arm64-profile-vim2",
                         "ci/fuchsia-arm64-release",
                         "ci/fuchsia-arm64-release-flaky",
                         "ci/fuchsia-arm64-release-qemu_ssh",
@@ -13599,7 +13681,6 @@ luci.gitiles_poller(name="fuchsia-fuchsia-gitiles-trigger",
                         "ci/zircon-arm64-clang-qemu_kvm",
                         "ci/zircon-arm64-clang-enable_lock_dep",
                         "ci/zircon-arm64-clang-release-build_only",
-                        "ci/zircon-arm64-clang-vim2",
                         "ci/zircon-arm64-fuzz_asan",
                         "ci/zircon-arm64-gcc-large_tests-qemu_kvm",
                         "ci/zircon-arm64-gcc-no_opt-build_only",
@@ -13609,7 +13690,6 @@ luci.gitiles_poller(name="fuchsia-fuchsia-gitiles-trigger",
                         "ci/zircon-arm64-gcc-release-build_only",
                         "ci/zircon-arm64-lto-qemu_kvm",
                         "ci/zircon-arm64-profile-qemu_kvm",
-                        "ci/zircon-arm64-profile-vim2",
                         "ci/zircon-arm64-thinlto-qemu_kvm",
                         "ci/zircon-host-linux",
                         "ci/zircon-host-mac",
@@ -14634,18 +14714,6 @@ luci.console_view(
     "https://storage.googleapis.com/fuchsia-infra/console-favicons/zircon.ico",
 )
 luci.console_view_entry(
-    builder="ci/zircon-arm64-clang-vim2",
-    category="zircon|arm64|vim2",
-    console_view="fuchsia.fyi",
-    short_name="clg",
-)
-luci.console_view_entry(
-    builder="ci/zircon-arm64-profile-vim2",
-    category="zircon|arm64|vim2",
-    console_view="fuchsia.fyi",
-    short_name="pfl",
-)
-luci.console_view_entry(
     builder="ci/zircon-arm64-lto-qemu_kvm",
     category="zircon|arm64",
     console_view="fuchsia.fyi",
@@ -14718,16 +14786,34 @@ luci.console_view_entry(
     short_name="rls",
 )
 luci.console_view_entry(
-    builder="ci/fuchsia-arm64-debug-vim2",
-    category="fuchsia|arm64|vim2",
+    builder="ci/bringup.vim2-asan",
+    category="bringup|vim2",
+    console_view="fuchsia.fyi",
+    short_name="asan",
+)
+luci.console_view_entry(
+    builder="ci/bringup.vim2-debug",
+    category="bringup|vim2",
     console_view="fuchsia.fyi",
     short_name="dbg",
 )
 luci.console_view_entry(
-    builder="ci/fuchsia-arm64-profile-vim2",
-    category="fuchsia|arm64|vim2",
+    builder="ci/bringup.vim2-release",
+    category="bringup|vim2",
     console_view="fuchsia.fyi",
-    short_name="pfl",
+    short_name="rls",
+)
+luci.console_view_entry(
+    builder="ci/core.vim2-debug",
+    category="core|vim2",
+    console_view="fuchsia.fyi",
+    short_name="dbg",
+)
+luci.console_view_entry(
+    builder="ci/core.vim2-release",
+    category="core|vim2",
+    console_view="fuchsia.fyi",
+    short_name="rls",
 )
 luci.console_view_entry(
     builder="ci/fuchsia-arm64-lto",
@@ -14918,24 +15004,6 @@ luci.console_view_entry(
     category="arm64|flaky",
     console_view="topaz.fyi",
     short_name="rls",
-)
-luci.console_view_entry(
-    builder="ci/topaz-arm64-debug-vim2",
-    category="arm64|vim2",
-    console_view="topaz.fyi",
-    short_name="dbg",
-)
-luci.console_view_entry(
-    builder="ci/topaz-arm64-perf-vim2",
-    category="arm64|vim2",
-    console_view="topaz.fyi",
-    short_name="perf",
-)
-luci.console_view_entry(
-    builder="ci/topaz-arm64-profile-vim2",
-    category="arm64|vim2",
-    console_view="topaz.fyi",
-    short_name="pfl",
 )
 luci.console_view_entry(
     builder="ci/topaz-arm64-asan",
