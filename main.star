@@ -5692,6 +5692,36 @@ luci.builder(
     service_account=fuchsia_infra_account("tools-ci-builder"),
 )
 luci.builder(
+    name="workstation-x64-release",
+    bucket="ci",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.ci",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+    },
+    schedule="triggered",
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+)
+luci.builder(
     name="zircon-arm64-asan-qemu_kvm",
     bucket="ci",
     caches=[
@@ -8366,6 +8396,36 @@ luci.builder(
         },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+)
+luci.builder(
+    name="workstation-x64-release",
+    bucket="global.ci",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.ci",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+    },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -12243,6 +12303,36 @@ luci.builder(
     service_account=fuchsia_infra_account("topaz-try-builder"),
 )
 luci.builder(
+    name="workstation-x64-release",
+    bucket="try",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.try",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+        "tryjob": True,
+    },
+    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+)
+luci.builder(
     name="zircon-arm64-asan-qemu_kvm",
     bucket="try",
     caches=[
@@ -13513,6 +13603,7 @@ luci.gitiles_poller(
         "global.ci/topaz-x64-debug",
         "global.ci/topaz-x64-perf-dawson_canyon",
         "global.ci/topaz-x64-release",
+        "global.ci/workstation-x64-release",
         "global.ci/zircon-arm64-asan-qemu_kvm",
         "global.ci/zircon-arm64-clang-no_opt-build_only",
         "global.ci/zircon-arm64-clang-no_user_linker_gc-build_only",
@@ -13673,6 +13764,7 @@ luci.gitiles_poller(name="fuchsia-fuchsia-gitiles-trigger",
                         "ci/toulouse-x64-debug",
                         "ci/toulouse-x64-release",
                         "ci/vulkan_cts-x64-release",
+                        "ci/workstation-x64-release",
                         "ci/zircon-arm64-asan-qemu_kvm",
                         "ci/zircon-arm64-clang-large_tests-qemu_kvm",
                         "ci/zircon-arm64-clang-no_opt-build_only",
@@ -13994,6 +14086,12 @@ luci.console_view_entry(
     short_name="rls",
 )
 luci.console_view_entry(
+    builder="ci/workstation-x64-release",
+    category="workstation|x64",
+    console_view="fuchsia",
+    short_name="rls",
+)
+luci.console_view_entry(
     builder="ci/fuchsia-host-mac",
     category="fuchsia|host",
     console_view="fuchsia",
@@ -14232,6 +14330,12 @@ luci.console_view_entry(
 luci.console_view_entry(
     builder="global.ci/terminal-x64-release",
     category="terminal|x64",
+    console_view="global_ci",
+    short_name="rls",
+)
+luci.console_view_entry(
+    builder="global.ci/workstation-x64-release",
+    category="workstation|x64",
     console_view="global_ci",
     short_name="rls",
 )
