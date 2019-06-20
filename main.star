@@ -22,8 +22,6 @@
 #    recipe source.
 
 load("//lib/accounts.star", "accounts", "fuchsia_infra_account")
-load("//lib/builder_groups.star", groups_lib="builder_groups")
-load("//lib/repos.star", "repos")
 
 # Defaults
 
@@ -97,31 +95,8 @@ RETRY_CONFIG = cq.retry_config(single_quota=1,
                                failure_weight=1,
                                transient_failure_weight=1,
                                timeout_weight=2)
-
-
-LOCATION_REGEXP_MARKDOWN = r".+/[+]/.*\.md"
-LOCATION_REGEXP_GARNET = r".+/[+]/garnet/.+"
-LOCATION_REGEXP_PERIDOT = r".+/[+]/peridot/.+"
-LOCATION_REGEXP_DOCS = r".+/[+].*/docs/.+"
-LOCATION_REGEXP_EXCLUDE_ZIRCON = [
-    LOCATION_REGEXP_MARKDOWN,
-    LOCATION_REGEXP_GARNET,
-    LOCATION_REGEXP_PERIDOT,
-    LOCATION_REGEXP_DOCS,
-]
-
 SWARMING_HOST = "chromium-swarm.appspot.com"
-SWARMING_CACHE_GO = swarming.cache("go", name="go")
-BOARD_ARM64 = "arm64"
-BOARD_X64 = "x64"
-ISOLATED_URL = "https://isolateserver.appspot.com"
-PROPERTY_RECIPE_ENGINE_ISOLATED = {
-    "server": ISOLATED_URL,
-}
-PROPERTY_RECIPE_ENGINE_SWARMING = {
-    "server": "https://" + SWARMING_HOST,
-}
-RECIPE_FUCHSIA = luci.recipe(name="fuchsia")
+
 
 # Helper functions
 def _repo_url_to_luci_object_name(repo_url):
@@ -151,80 +126,6 @@ def cq_group(repos, tree_status_host=None):
                   tree_status_host=tree_status_host,
                   watch=[cq.refset(repo,
                                    refs=CQ_REFS) for repo in repos])
-
-
-def bringup_builders(name,
-                     builder_groups,
-                     console_short_name=None,
-                     console_subcategory=None,
-                     cq=True,
-                     execution_timeout=time.hour):
-    """For each bucket creates a builder view entry and trigger.
-
-    Args:
-        name (str): Builder name
-        builder_groups (seq(struct from builder_groups.star)): settings
-        console_short_name (str): Passed to luci.console_view_entry()
-        console_subcategory (str): Used as the suffix of
-            luci.console_view_entry(category=...)
-        cq (bool): Whether or not to add a cq_tryjob_verifier for .try buckets.
-        execution_timeout (duration): Execution timeout expressed in duration.
-    """
-    for builder_group in builder_groups:
-        absolute_name = builder_group.bucket + "/" + name
-        is_try_bucket = builder_group.bucket.endswith("try")
-        properties = {
-            "$recipe_engine/isolated": PROPERTY_RECIPE_ENGINE_ISOLATED,
-            "$recipe_engine/swarming": PROPERTY_RECIPE_ENGINE_SWARMING,
-            "spec_remote": repos.INTEGRATION,
-        }
-
-        if is_try_bucket:
-            properties["tryjob"] = True
-
-        final_dimensions = {
-            "os": "Linux",
-            "pool": builder_group.pool,
-            "cores": "16",
-            "cpu": "x86",
-        }
-
-        luci.builder(
-            name=name,
-            bucket=builder_group.bucket,
-            caches=[SWARMING_CACHE_GO],
-            dimensions=final_dimensions,
-            executable=RECIPE_FUCHSIA,
-            execution_timeout=execution_timeout,
-            priority=builder_group.priority,
-            properties=properties,
-            service_account=builder_group.account,
-        )
-
-        if not is_try_bucket and console_short_name != None:
-            product_dot_board = name.split("-")[0]
-            board = product_dot_board.split(".")[1]
-            category = ("bringup|" + board)
-            if console_subcategory != None:
-                category += "|" + console_subcategory
-            luci.console_view_entry(
-                builder=absolute_name,
-                category=category,
-                console_view=builder_group.view,
-                short_name=console_short_name,
-            )
-        if builder_group.triggering_repo != None:
-            if is_try_bucket and cq:
-                luci.cq_tryjob_verifier(
-                    builder=absolute_name,
-                    cq_group=cq_group_name(builder_group.triggering_repo),
-                    location_regexp_exclude=LOCATION_REGEXP_EXCLUDE_ZIRCON)
-            elif not is_try_bucket:
-                luci.gitiles_poller(name="fuchsia-fuchsia-gitiles-trigger",
-                                    bucket=builder_group.bucket,
-                                    refs=builder_group.triggering_refs,
-                                    repo=builder_group.triggering_repo,
-                                    triggers=[absolute_name])
 
 
 # End helpers and constants. Below we actually generate the config.
@@ -514,6 +415,186 @@ luci.builder(
     },
     schedule="triggered",
     service_account=fuchsia_infra_account("infra-ci-builder"),
+)
+luci.builder(
+    name="bringup-arm64-asan-qemu_kvm",
+    bucket="ci",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.ci",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+    },
+    schedule="triggered",
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+)
+luci.builder(
+    name="bringup-arm64-clang-qemu_kvm",
+    bucket="ci",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.ci",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration"
+    },
+    schedule="triggered",
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+)
+luci.builder(
+    name="bringup-arm64-gcc-qemu_kvm",
+    bucket="ci",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.ci",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+    },
+    schedule="triggered",
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+)
+luci.builder(
+    name="bringup-x64-asan-qemu_kvm",
+    bucket="ci",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.ci",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+    },
+    schedule="triggered",
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+)
+luci.builder(
+    name="bringup-x64-clang-qemu_kvm",
+    bucket="ci",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.ci",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+    },
+    schedule="triggered",
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+)
+luci.builder(
+    name="bringup-x64-gcc-qemu_kvm",
+    bucket="ci",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.ci",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+    },
+    schedule="triggered",
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
     name="clang-x64-linux",
@@ -1358,6 +1439,36 @@ luci.builder(
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
+    name="bringup.vim2-asan",
+    bucket="ci",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.ci",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+    },
+    schedule="triggered",
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+)
+luci.builder(
     name="bringup.vim2-asan-subbuild",
     bucket="ci",
     caches=[
@@ -1391,6 +1502,36 @@ luci.builder(
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
+    name="bringup.vim2-debug",
+    bucket="ci",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.ci",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+    },
+    schedule="triggered",
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+)
+luci.builder(
     name="bringup.vim2-debug-subbuild",
     bucket="ci",
     caches=[
@@ -1421,6 +1562,36 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+)
+luci.builder(
+    name="bringup.vim2-release",
+    bucket="ci",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.ci",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+    },
+    schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
@@ -9448,6 +9619,186 @@ luci.builder(
     service_account=fuchsia_infra_account("fuchsia-prod-builder"),
 )
 luci.builder(
+    name="bringup-arm64-asan-qemu_kvm",
+    bucket="try",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.try",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+        "tryjob": True,
+    },
+    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+)
+luci.builder(
+    name="bringup-arm64-clang-qemu_kvm",
+    bucket="try",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.try",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+        "tryjob": True,
+    },
+    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+)
+luci.builder(
+    name="bringup-arm64-gcc-qemu_kvm",
+    bucket="try",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.try",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+        "tryjob": True,
+    },
+    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+)
+luci.builder(
+    name="bringup-x64-asan-qemu_kvm",
+    bucket="try",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.try",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+        "tryjob": True,
+    },
+    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+)
+luci.builder(
+    name="bringup-x64-clang-qemu_kvm",
+    bucket="try",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.try",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+        "tryjob": True,
+    },
+    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+)
+luci.builder(
+    name="bringup-x64-gcc-qemu_kvm",
+    bucket="try",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.try",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+        "tryjob": True,
+    },
+    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+)
+luci.builder(
     name="cobalt-x64-linux",
     bucket="try",
     caches=[
@@ -9696,6 +10047,96 @@ luci.builder(
     ],
     dimensions={
         "os": "Mac",
+        "pool": "luci.fuchsia.try",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+        "tryjob": True,
+    },
+    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+)
+luci.builder(
+    name="bringup.vim2-asan",
+    bucket="try",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.try",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+        "tryjob": True,
+    },
+    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+)
+luci.builder(
+    name="bringup.vim2-debug",
+    bucket="try",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.try",
+    },
+    executable=luci.recipe(name="fuchsia",
+                          ),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "spec_remote": "https://fuchsia.googlesource.com/integration",
+        "tryjob": True,
+    },
+    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+)
+luci.builder(
+    name="bringup.vim2-release",
+    bucket="try",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
     executable=luci.recipe(name="fuchsia",
@@ -13060,114 +13501,6 @@ luci.builder(
     service_account=fuchsia_infra_account("zircon-try-builder"),
 )
 
-def bringup():
-    settings = [groups_lib.fuchsia_ci, groups_lib.fuchsia_try]
-    fyi_settings = [groups_lib.fuchsia_ci_fyi, groups_lib.fuchsia_try]
-    # Builders that run on both target CPUs.
-    for board in (BOARD_ARM64, BOARD_X64):
-        bringup_builders(
-            "bringup." + board + "-asan-qemu_kvm",
-            settings,
-            console_short_name="asn",
-            console_subcategory="qemu_kvm",
-            cq=True,
-            execution_timeout=90*time.minute,
-        )
-        bringup_builders(
-            "bringup." + board + "-debug-no_opt-build_only",
-            settings,
-            console_short_name="dbg",
-            console_subcategory="no_opt",
-            cq=False,
-        )
-        bringup_builders(
-            "bringup." + board + "-debug-qemu_kvm",
-            settings,
-            console_short_name="dbg",
-            console_subcategory="qemu_kvm",
-            cq=True,
-        )
-        bringup_builders(
-            "bringup." + board + "-gcc-no_opt-build_only",
-            settings,
-            console_short_name="gcc",
-            console_subcategory="no_opt",
-            cq=False,
-        )
-        bringup_builders(
-            "bringup." + board + "-gcc-qemu_kvm",
-            settings,
-            console_short_name="gcc",
-            console_subcategory="qemu_kvm",
-            cq=True,
-        )
-        bringup_builders(
-            "bringup." + board + "-fuzz_asan-build_only",
-            settings,
-            cq=False,
-        )
-
-        # Doesn't use the same category convention as most bringup builders,
-        # so we define the console view entry outside of bringup_builders().
-        luci.console_view_entry(
-            builder=(groups_lib.fuchsia_ci.bucket + "/bringup." + board +
-                     "-fuzz_asan-build_only"),
-            category="bringup|asan|" + board,
-            console_view="fuchsia.fuzz",
-            short_name="dbg",
-          )
-    bringup_builders(
-        "bringup.x64-debug-dawson_canyon",
-        settings,
-        console_short_name="debug",
-        console_subcategory="dawson_canyon",
-        cq=False,
-    )
-    bringup_builders(
-        "bringup.x64-gcc-dawson_canyon",
-        settings,
-        console_short_name="gcc",
-        console_subcategory="dawson_canyon",
-        cq=False,
-    )
-    bringup_builders(
-        "bringup.arm64-gcc-qemu",
-        settings,
-        console_short_name="gcc",
-        console_subcategory="qemu",
-        cq=False,
-    )
-    bringup_builders(
-        "bringup.arm64-debug-qemu",
-        settings,
-        console_short_name="dbg",
-        console_subcategory="qemu",
-        cq=False,
-    )
-    bringup_builders(
-        "bringup.vim2-asan",
-        fyi_settings,
-        console_short_name="asn",
-        cq=False,
-        execution_timeout=90*time.minute,
-    )
-    bringup_builders(
-        "bringup.vim2-debug",
-        fyi_settings,
-        console_short_name="dbg",
-        cq=False,
-        execution_timeout=90*time.minute,
-    )
-    bringup_builders(
-        "bringup.vim2-release",
-        fyi_settings,
-        console_short_name="rls",
-        cq=False,
-        execution_timeout=90*time.minute,
-    )
-
-
-bringup()
 luci.gitiles_poller(
     name="aemu-gitiles-trigger",
     bucket="prod",
@@ -13377,6 +13710,15 @@ luci.gitiles_poller(name="fuchsia-fuchsia-gitiles-trigger",
                     bucket="ci",
                     repo="https://fuchsia.googlesource.com/fuchsia",
                     triggers=[
+                        "ci/bringup-arm64-asan-qemu_kvm",
+                        "ci/bringup-arm64-clang-qemu_kvm",
+                        "ci/bringup-arm64-gcc-qemu_kvm",
+                        "ci/bringup-x64-asan-qemu_kvm",
+                        "ci/bringup-x64-clang-qemu_kvm",
+                        "ci/bringup-x64-gcc-qemu_kvm",
+                        "ci/bringup.vim2-asan",
+                        "ci/bringup.vim2-debug",
+                        "ci/bringup.vim2-release",
                         "ci/core.vim2-debug",
                         "ci/core.vim2-release",
                         "ci/cobalt-x64-rel-build-only",
@@ -13490,6 +13832,42 @@ luci.console_view_entry(
     category="roller",
     console_view="fuchsia",
     short_name="gi",
+)
+luci.console_view_entry(
+    builder="ci/bringup-arm64-asan-qemu_kvm",
+    category="bringup|arm64",
+    console_view="fuchsia",
+    short_name="asan",
+)
+luci.console_view_entry(
+    builder="ci/bringup-arm64-clang-qemu_kvm",
+    category="bringup|arm64",
+    console_view="fuchsia",
+    short_name="clg",
+)
+luci.console_view_entry(
+    builder="ci/bringup-arm64-gcc-qemu_kvm",
+    category="bringup|arm64",
+    console_view="fuchsia",
+    short_name="gcc",
+)
+luci.console_view_entry(
+    builder="ci/bringup-x64-asan-qemu_kvm",
+    category="bringup|x64",
+    console_view="fuchsia",
+    short_name="asan",
+)
+luci.console_view_entry(
+    builder="ci/bringup-x64-clang-qemu_kvm",
+    category="bringup|x64",
+    console_view="fuchsia",
+    short_name="clg",
+)
+luci.console_view_entry(
+    builder="ci/bringup-x64-gcc-qemu_kvm",
+    category="bringup|x64",
+    console_view="fuchsia",
+    short_name="gcc",
 )
 luci.console_view_entry(
     builder="ci/zircon-arm64-clang-qemu_kvm",
@@ -14512,6 +14890,24 @@ luci.console_view_entry(
     short_name="rls",
 )
 luci.console_view_entry(
+    builder="ci/bringup.vim2-asan",
+    category="bringup|vim2",
+    console_view="fuchsia.fyi",
+    short_name="asan",
+)
+luci.console_view_entry(
+    builder="ci/bringup.vim2-debug",
+    category="bringup|vim2",
+    console_view="fuchsia.fyi",
+    short_name="dbg",
+)
+luci.console_view_entry(
+    builder="ci/bringup.vim2-release",
+    category="bringup|vim2",
+    console_view="fuchsia.fyi",
+    short_name="rls",
+)
+luci.console_view_entry(
     builder="ci/core.vim2-debug",
     category="core|vim2",
     console_view="fuchsia.fyi",
@@ -14645,6 +15041,18 @@ luci.console_view_entry(
     short_name="qssh",
 )
 luci.console_view_entry(
+    builder="ci/bringup-arm64-asan-qemu_kvm",
+    category="bringup|arm64",
+    console_view="fuchsia.fyi",
+    short_name="asan",
+)
+luci.console_view_entry(
+    builder="ci/bringup-x64-asan-qemu_kvm",
+    category="bringup|x64",
+    console_view="fuchsia.fyi",
+    short_name="asan",
+)
+luci.console_view_entry(
     builder="ci/fuchsia-arm64-debug-subbuild",
     category="subbuild|arm64",
     console_view="fuchsia.fyi",
@@ -14769,6 +15177,60 @@ luci.cq_tryjob_verifier(
     location_regexp_exclude=[".+/[+]/.*\.md"])
 cq_group(repos=["https://fuchsia.googlesource.com/fuchsia"],
          tree_status_host="fuchsia-stem-status.appspot.com")
+luci.cq_tryjob_verifier(
+    builder="try/bringup-arm64-asan-qemu_kvm",
+    cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
+    location_regexp_exclude=[
+        ".+/[+]/.*\.md",
+        ".+/[+]/garnet/.+",
+        ".+/[+]/peridot/.+",
+        ".+/[+].*/docs/.+"
+    ])
+luci.cq_tryjob_verifier(
+    builder="try/bringup-arm64-clang-qemu_kvm",
+    cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
+    location_regexp_exclude=[
+        ".+/[+]/.*\.md",
+        ".+/[+]/garnet/.+",
+        ".+/[+]/peridot/.+",
+        ".+/[+].*/docs/.+"
+    ])
+luci.cq_tryjob_verifier(
+    builder="try/bringup-arm64-gcc-qemu_kvm",
+    cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
+    location_regexp_exclude=[
+        ".+/[+]/.*\.md",
+        ".+/[+]/garnet/.+",
+        ".+/[+]/peridot/.+",
+        ".+/[+].*/docs/.+"
+    ])
+luci.cq_tryjob_verifier(
+    builder="try/bringup-x64-asan-qemu_kvm",
+    cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
+    location_regexp_exclude=[
+        ".+/[+]/.*\.md",
+        ".+/[+]/garnet/.+",
+        ".+/[+]/peridot/.+",
+        ".+/[+].*/docs/.+"
+    ])
+luci.cq_tryjob_verifier(
+    builder="try/bringup-x64-clang-qemu_kvm",
+    cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
+    location_regexp_exclude=[
+        ".+/[+]/.*\.md",
+        ".+/[+]/garnet/.+",
+        ".+/[+]/peridot/.+",
+        ".+/[+].*/docs/.+"
+    ])
+luci.cq_tryjob_verifier(
+    builder="try/bringup-x64-gcc-qemu_kvm",
+    cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
+    location_regexp_exclude=[
+        ".+/[+]/.*\.md",
+        ".+/[+]/garnet/.+",
+        ".+/[+]/peridot/.+",
+        ".+/[+].*/docs/.+"
+    ])
 luci.cq_tryjob_verifier(
     builder="try/doc-checker",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
