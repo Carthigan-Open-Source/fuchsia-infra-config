@@ -13434,6 +13434,20 @@ def bringup():
             execution_timeout=90*time.minute,
         )
         bringup_builders(
+            "bringup." + board + "-debug-enable_lock_dep",
+            settings,
+            console_short_name="dbg",
+            console_subcategory="lock_dep",
+            cq=False,
+        )
+        bringup_builders(
+            "bringup." + board + "-debug-no_assert-build_only",
+            settings,
+            console_short_name="dbg",
+            console_subcategory="no_assert",
+            cq=False,
+        )
+        bringup_builders(
             "bringup." + board + "-debug-no_opt-build_only",
             settings,
             console_short_name="dbg",
@@ -13445,6 +13459,20 @@ def bringup():
             settings,
             console_short_name="dbg",
             console_subcategory="qemu_kvm",
+            cq=False,
+        )
+        bringup_builders(
+            "bringup." + board + "-debug-qemu_kvm-large_tests",
+            settings,
+            console_short_name="dbg",
+            console_subcategory="qemu_kvm|large_tests",
+            cq=False,
+        )
+        bringup_builders(
+            "bringup." + board + "-gcc-no_assert-build_only",
+            settings,
+            console_short_name="gcc",
+            console_subcategory="no_assert",
             cq=False,
         )
         bringup_builders(
@@ -13462,8 +13490,29 @@ def bringup():
             cq=False,
         )
         bringup_builders(
+            "bringup." + board + "-gcc-qemu_kvm-large_tests",
+            settings,
+            console_short_name="gcc",
+            console_subcategory="qemu_kvm|large_tests",
+            cq=False,
+        )
+        bringup_builders(
             "bringup." + board + "-fuzz_asan-build_only",
             settings,
+            cq=False,
+        )
+        bringup_builders(
+            "bringup." + board + "-profile-qemu_kvm",
+            fyi_settings,
+            console_short_name="pfl",
+            console_subcategory="qemu_kvm",
+            cq=False,
+        )
+        bringup_builders(
+            "bringup." + board + "-thinlto-qemu_kvm",
+            fyi_settings,
+            console_short_name="thn",
+            console_subcategory="qemu_kvm",
             cq=False,
         )
 
@@ -13491,17 +13540,10 @@ def bringup():
         cq=False,
     )
     bringup_builders(
-        "bringup.arm64-gcc-qemu",
-        settings,
-        console_short_name="gcc",
-        console_subcategory="qemu",
-        cq=False,
-    )
-    bringup_builders(
-        "bringup.arm64-debug-qemu",
-        settings,
-        console_short_name="dbg",
-        console_subcategory="qemu",
+        "bringup.x64-profile-dawson_canyon",
+        fyi_settings,
+        console_short_name="pfl",
+        console_subcategory="qemu_kvm",
         cq=False,
     )
     bringup_builders(
