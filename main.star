@@ -13434,10 +13434,10 @@ def bringup():
             execution_timeout=90*time.minute,
         )
         bringup_builders(
-            "bringup." + board + "-debug-enable_lock_dep",
+            "bringup." + board + "-debug-enable_lock_dep-qemu_kvm",
             settings,
             console_short_name="dbg",
-            console_subcategory="lock_dep",
+            console_subcategory="qemu_kvm|lock_dep",
             cq=False,
         )
         bringup_builders(
