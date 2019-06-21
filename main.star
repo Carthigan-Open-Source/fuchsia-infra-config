@@ -13543,7 +13543,7 @@ def bringup():
         "bringup.x64-profile-dawson_canyon",
         fyi_settings,
         console_short_name="pfl",
-        console_subcategory="qemu_kvm",
+        console_subcategory="dawson_canyon",
         cq=False,
     )
     bringup_builders(
