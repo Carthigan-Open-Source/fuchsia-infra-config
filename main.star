@@ -13430,7 +13430,7 @@ def bringup():
             settings,
             console_short_name="asn",
             console_subcategory="qemu_kvm",
-            cq=False,
+            cq=True,
             execution_timeout=90*time.minute,
         )
         bringup_builders(
@@ -13445,7 +13445,7 @@ def bringup():
             settings,
             console_short_name="dbg",
             console_subcategory="no_assert",
-            cq=False,
+            cq=True,
         )
         bringup_builders(
             "bringup." + board + "-debug-no_opt-build_only",
@@ -13459,7 +13459,7 @@ def bringup():
             settings,
             console_short_name="dbg",
             console_subcategory="qemu_kvm",
-            cq=False,
+            cq=True,
         )
         bringup_builders(
             "bringup." + board + "-debug-qemu_kvm-large_tests",
@@ -13473,21 +13473,21 @@ def bringup():
             settings,
             console_short_name="gcc",
             console_subcategory="no_assert",
-            cq=False,
+            cq=True,
         )
         bringup_builders(
             "bringup." + board + "-gcc-no_opt-build_only",
             settings,
             console_short_name="gcc",
             console_subcategory="no_opt",
-            cq=False,
+            cq=True,
         )
         bringup_builders(
             "bringup." + board + "-gcc-qemu_kvm",
             settings,
             console_short_name="gcc",
             console_subcategory="qemu_kvm",
-            cq=False,
+            cq=True
         )
         bringup_builders(
             "bringup." + board + "-gcc-qemu_kvm-large_tests",
@@ -13537,14 +13537,14 @@ def bringup():
         settings,
         console_short_name="debug",
         console_subcategory="dawson_canyon",
-        cq=False,
+        cq=True,
     )
     bringup_builders(
         "bringup.x64-gcc-dawson_canyon",
         settings,
         console_short_name="gcc",
         console_subcategory="dawson_canyon",
-        cq=False,
+        cq=True,
     )
     bringup_builders(
         "bringup.x64-profile-dawson_canyon",
