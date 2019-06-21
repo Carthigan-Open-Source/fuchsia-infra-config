@@ -13435,7 +13435,7 @@ def bringup():
         )
         bringup_builders(
             "bringup." + board + "-debug-enable_lock_dep-qemu_kvm",
-            settings,
+            fyi_settings,
             console_short_name="dbg",
             console_subcategory="qemu_kvm|lock_dep",
             cq=False,
@@ -13499,6 +13499,13 @@ def bringup():
         bringup_builders(
             "bringup." + board + "-fuzz_asan-build_only",
             settings,
+            cq=False,
+        )
+        bringup_builders(
+            "bringup." + board + "-lto-qemu_kvm",
+            fyi_settings,
+            console_short_name="lto",
+            console_subcategory="qemu_kvm",
             cq=False,
         )
         bringup_builders(
