@@ -27,10 +27,6 @@ load("//lib/repos.star", "repos")
 
 # Defaults
 
-# https://groups.google.com/a/google.com/d/topic/luci-eng/7A3qTsDTHKw/discussion
-luci.builder.defaults.swarming_tags.set([
-    "allow_milo:1", # TODO(garymm): Remove, this is a no-op.
-    "vpython:native-python-wrapper"])
 luci.recipe.defaults.cipd_package.set(
     "fuchsia/infra/recipe_bundles/fuchsia.googlesource.com/infra/recipes")
 luci.recipe.defaults.cipd_version.set("refs/heads/master")
