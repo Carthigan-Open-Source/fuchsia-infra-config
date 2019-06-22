@@ -3795,7 +3795,6 @@ luci.builder(
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "cipd_root": "fuchsia",
-        "embedded_images": True,
         "gcs_bucket": "fuchsia",
         "manifest": "flower",
         "ninja_targets": [
@@ -3840,7 +3839,6 @@ luci.builder(
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "cipd_root": "fuchsia",
-        "embedded_images": True,
         "gcs_bucket": "fuchsia",
         "manifest": "flower",
         "ninja_targets": [
@@ -3889,7 +3887,6 @@ luci.builder(
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "cipd_root": "fuchsia",
-        "embedded_images": True,
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
         "ninja_targets": [
@@ -3936,7 +3933,6 @@ luci.builder(
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "cipd_root": "fuchsia",
-        "embedded_images": True,
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
         "ninja_targets": [
@@ -3985,7 +3981,6 @@ luci.builder(
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "cipd_root": "fuchsia",
-        "embedded_images": True,
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
         "ninja_targets": [
@@ -4032,7 +4027,6 @@ luci.builder(
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "cipd_root": "fuchsia",
-        "embedded_images": True,
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
         "ninja_targets": [
@@ -4079,7 +4073,6 @@ luci.builder(
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "cipd_root": "fuchsia",
-        "embedded_images": True,
         "gcs_bucket": "fuchsia",
         "manifest": "flower",
         "ninja_targets": [
@@ -4124,7 +4117,6 @@ luci.builder(
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "cipd_root": "fuchsia",
-        "embedded_images": True,
         "gcs_bucket": "fuchsia",
         "manifest": "flower",
         "ninja_targets": [
@@ -4141,104 +4133,6 @@ luci.builder(
         "use_old_names": False,
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("infra-ci-builder"),
-)
-luci.builder(
-    name="sdk-images-arm64",
-    bucket="ci",
-    caches=[
-        swarming.cache(
-            "go",
-            name="go",
-        ),
-    ],
-    dimensions={
-        "cores": "16",
-        "cpu": "x86",
-        "os": "Linux",
-        "pool": "luci.fuchsia.ci",
-    },
-    executable=luci.recipe(name="sdk_subbuild",
-                          ),
-    execution_timeout=90 * time.minute,
-    priority=20,
-    properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
-        "build.target": "arm64",
-        "checkout.project": "integration",
-        "checkout.remote": "https://fuchsia.googlesource.com/integration",
-        "cipd_root": "fuchsia",
-        "embedded_images": True,
-        "gcs_bucket": "fuchsia-build",
-        "manifest": "flower",
-        "ninja_targets": [
-            "sdk/archive/core.tar.gz",
-            "sdk/archive/fuchsia_dart.tar.gz",
-            "sdk/archive/modular_testing.tar.gz"
-        ],
-        "packages": ["//topaz/packages/sdk:topaz"],
-        "product": "products/core.gni",
-        "project": "integration",
-        "remote": "https://fuchsia.googlesource.com/integration",
-        "repo": "topaz",
-        "sdk_name": "core",
-        "target": "arm64",
-        "use_old_names": False,
-    },
-    service_account=fuchsia_infra_account("infra-ci-builder"),
-)
-luci.builder(
-    name="sdk-images-x64",
-    bucket="ci",
-    caches=[
-        swarming.cache(
-            "go",
-            name="go",
-        ),
-    ],
-    dimensions={
-        "cores": "16",
-        "cpu": "x86",
-        "os": "Linux",
-        "pool": "luci.fuchsia.ci",
-    },
-    executable=luci.recipe(name="sdk_subbuild",
-                          ),
-    execution_timeout=90 * time.minute,
-    priority=20,
-    properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
-        "build.target": "x64",
-        "checkout.project": "integration",
-        "checkout.remote": "https://fuchsia.googlesource.com/integration",
-        "cipd_root": "fuchsia",
-        "embedded_images": True,
-        "gcs_bucket": "fuchsia-build",
-        "manifest": "flower",
-        "ninja_targets": [
-            "sdk/archive/core.tar.gz",
-            "sdk/archive/fuchsia_dart.tar.gz",
-            "sdk/archive/modular_testing.tar.gz"
-        ],
-        "packages": ["//topaz/packages/sdk:topaz"],
-        "product": "products/core.gni",
-        "project": "integration",
-        "remote": "https://fuchsia.googlesource.com/integration",
-        "repo": "topaz",
-        "sdk_name": "core",
-        "target": "x64",
-        "use_old_names": False,
-    },
     service_account=fuchsia_infra_account("infra-ci-builder"),
 )
 luci.builder(
@@ -7560,7 +7454,6 @@ luci.builder(
             "server": "https://chromium-swarm.appspot.com",
         },
         "cipd_root": "fuchsia",
-        "embedded_images": True,
         "gcs_bucket": "fuchsia",
         "manifest": "flower",
         "ninja_targets": [
@@ -7603,7 +7496,6 @@ luci.builder(
             "server": "https://chromium-swarm.appspot.com",
         },
         "cipd_root": "fuchsia",
-        "embedded_images": True,
         "gcs_bucket": "fuchsia",
         "manifest": "flower",
         "ninja_targets": [
@@ -7650,7 +7542,6 @@ luci.builder(
         },
         "build.target": "arm64",
         "cipd_root": "fuchsia",
-        "embedded_images": True,
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
         "ninja_targets": [
@@ -7695,7 +7586,6 @@ luci.builder(
         },
         "build.target": "arm64",
         "cipd_root": "fuchsia",
-        "embedded_images": True,
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
         "ninja_targets": [
@@ -7742,7 +7632,6 @@ luci.builder(
         },
         "build.target": "x64",
         "cipd_root": "fuchsia",
-        "embedded_images": True,
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
         "ninja_targets": [
@@ -7787,101 +7676,6 @@ luci.builder(
         },
         "build.target": "x64",
         "cipd_root": "fuchsia",
-        "embedded_images": True,
-        "gcs_bucket": "fuchsia-build",
-        "manifest": "flower",
-        "ninja_targets": [
-            "sdk/archive/core.tar.gz",
-            "sdk/archive/fuchsia_dart.tar.gz",
-            "sdk/archive/modular_testing.tar.gz"
-        ],
-        "packages": ["//topaz/packages/sdk:topaz"],
-        "product": "products/core.gni",
-        "project": "integration",
-        "remote": "https://fuchsia.googlesource.com/integration",
-        "repo": "topaz",
-        "sdk_name": "core",
-        "target": "x64",
-        "use_old_names": False,
-    },
-    service_account=fuchsia_infra_account("infra-ci-builder"),
-)
-luci.builder(
-    name="sdk-images-arm64",
-    bucket="global.ci",
-    caches=[
-        swarming.cache(
-            "go",
-            name="go",
-        ),
-    ],
-    dimensions={
-        "cores": "16",
-        "cpu": "x86",
-        "os": "Linux",
-        "pool": "luci.fuchsia.ci",
-    },
-    executable=luci.recipe(name="sdk_subbuild",
-                          ),
-    execution_timeout=90 * time.minute,
-    priority=20,
-    properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
-        "build.target": "arm64",
-        "cipd_root": "fuchsia",
-        "embedded_images": True,
-        "gcs_bucket": "fuchsia-build",
-        "manifest": "flower",
-        "ninja_targets": [
-            "sdk/archive/core.tar.gz",
-            "sdk/archive/fuchsia_dart.tar.gz",
-            "sdk/archive/modular_testing.tar.gz"
-        ],
-        "packages": ["//topaz/packages/sdk:topaz"],
-        "product": "products/core.gni",
-        "project": "integration",
-        "remote": "https://fuchsia.googlesource.com/integration",
-        "repo": "topaz",
-        "sdk_name": "core",
-        "target": "arm64",
-        "use_old_names": False,
-    },
-    service_account=fuchsia_infra_account("infra-ci-builder"),
-)
-luci.builder(
-    name="sdk-images-x64",
-    bucket="global.ci",
-    caches=[
-        swarming.cache(
-            "go",
-            name="go",
-        ),
-    ],
-    dimensions={
-        "cores": "16",
-        "cpu": "x86",
-        "os": "Linux",
-        "pool": "luci.fuchsia.ci",
-    },
-    executable=luci.recipe(name="sdk_subbuild",
-                          ),
-    execution_timeout=90 * time.minute,
-    priority=20,
-    properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
-        "build.target": "x64",
-        "cipd_root": "fuchsia",
-        "embedded_images": True,
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
         "ninja_targets": [
@@ -10743,7 +10537,6 @@ luci.builder(
             "server": "https://chromium-swarm.appspot.com",
         },
         "cipd_root": "fuchsia",
-        "embedded_images": True,
         "gcs_bucket": "fuchsia",
         "manifest": "flower",
         "ninja_targets": [
@@ -10787,7 +10580,6 @@ luci.builder(
             "server": "https://chromium-swarm.appspot.com",
         },
         "cipd_root": "fuchsia",
-        "embedded_images": True,
         "gcs_bucket": "fuchsia",
         "manifest": "flower",
         "ninja_targets": [
@@ -10834,7 +10626,6 @@ luci.builder(
         },
         "build.target": "arm64",
         "cipd_root": "fuchsia",
-        "embedded_images": True,
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
         "ninja_targets": [
@@ -10881,7 +10672,6 @@ luci.builder(
         },
         "build.target": "arm64",
         "cipd_root": "fuchsia",
-        "embedded_images": True,
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
         "ninja_targets": [
@@ -10929,7 +10719,6 @@ luci.builder(
         },
         "build.target": "x64",
         "cipd_root": "fuchsia",
-        "embedded_images": True,
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
         "ninja_targets": [
@@ -10976,103 +10765,6 @@ luci.builder(
         },
         "build.target": "x64",
         "cipd_root": "fuchsia",
-        "embedded_images": True,
-        "gcs_bucket": "fuchsia-build",
-        "manifest": "flower",
-        "ninja_targets": [
-            "sdk/archive/core.tar.gz",
-            "sdk/archive/fuchsia_dart.tar.gz",
-            "sdk/archive/modular_testing.tar.gz"
-        ],
-        "packages": ["//topaz/packages/sdk:topaz"],
-        "product": "products/core.gni",
-        "project": "integration",
-        "remote": "https://fuchsia.googlesource.com/integration",
-        "repo": "topaz",
-        "sdk_name": "core",
-        "target": "x64",
-        "tryjob": True,
-        "use_old_names": False,
-    },
-    service_account=fuchsia_infra_account("infra-try-builder"),
-)
-luci.builder(
-    name="sdk-images-arm64",
-    bucket="try",
-    caches=[
-        swarming.cache(
-            "go",
-            name="go",
-        ),
-    ],
-    dimensions={
-        "cores": "16",
-        "cpu": "x86",
-        "os": "Linux",
-        "pool": "luci.fuchsia.try",
-    },
-    executable=luci.recipe(name="sdk_subbuild",
-                          ),
-    execution_timeout=90 * time.minute,
-    priority=20,
-    properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
-        "build.target": "arm64",
-        "cipd_root": "fuchsia",
-        "embedded_images": True,
-        "gcs_bucket": "fuchsia-build",
-        "manifest": "flower",
-        "ninja_targets": [
-            "sdk/archive/core.tar.gz",
-            "sdk/archive/fuchsia_dart.tar.gz",
-            "sdk/archive/modular_testing.tar.gz"
-        ],
-        "packages": ["//topaz/packages/sdk:topaz"],
-        "product": "products/core.gni",
-        "project": "integration",
-        "remote": "https://fuchsia.googlesource.com/integration",
-        "repo": "topaz",
-        "sdk_name": "core",
-        "target": "arm64",
-        "tryjob": True,
-        "use_old_names": False,
-    },
-    service_account=fuchsia_infra_account("infra-try-builder"),
-)
-luci.builder(
-    name="sdk-images-x64",
-    bucket="try",
-    caches=[
-        swarming.cache(
-            "go",
-            name="go",
-        ),
-    ],
-    dimensions={
-        "cores": "16",
-        "cpu": "x86",
-        "os": "Linux",
-        "pool": "luci.fuchsia.try",
-    },
-    executable=luci.recipe(name="sdk_subbuild",
-                          ),
-    execution_timeout=90 * time.minute,
-    priority=20,
-    properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
-        "build.target": "x64",
-        "cipd_root": "fuchsia",
-        "embedded_images": True,
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
         "ninja_targets": [
