@@ -9923,7 +9923,6 @@ luci.builder(
         "$recipe_engine/swarming": {
             "server": "https://chromium-swarm.appspot.com",
         },
-        "benchmarks_package": "garnet_benchmarks",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "release",
