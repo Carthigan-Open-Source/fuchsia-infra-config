@@ -98,7 +98,6 @@ RETRY_CONFIG = cq.retry_config(single_quota=1,
                                transient_failure_weight=1,
                                timeout_weight=2)
 
-
 LOCATION_REGEXP_MARKDOWN = r".+/[+]/.*\.md"
 LOCATION_REGEXP_GARNET = r".+/[+]/garnet/.+"
 LOCATION_REGEXP_PERIDOT = r".+/[+]/peridot/.+"
@@ -122,6 +121,7 @@ PROPERTY_RECIPE_ENGINE_SWARMING = {
     "server": "https://" + SWARMING_HOST,
 }
 RECIPE_FUCHSIA = luci.recipe(name="fuchsia")
+
 
 # Helper functions
 def _repo_url_to_luci_object_name(repo_url):
@@ -12752,6 +12752,7 @@ luci.builder(
     service_account=fuchsia_infra_account("zircon-try-builder"),
 )
 
+
 def bringup():
     settings = [groups_lib.fuchsia_ci, groups_lib.fuchsia_try]
     fyi_settings = [groups_lib.fuchsia_ci_fyi, groups_lib.fuchsia_try]
@@ -12763,7 +12764,7 @@ def bringup():
             console_short_name="asn",
             console_subcategory="qemu_kvm",
             cq=True,
-            execution_timeout=90*time.minute,
+            execution_timeout=90 * time.minute,
         )
         bringup_builders(
             "bringup." + board + "-debug-enable_lock_dep-qemu_kvm",
@@ -12814,13 +12815,11 @@ def bringup():
             console_subcategory="no_opt",
             cq=True,
         )
-        bringup_builders(
-            "bringup." + board + "-gcc-qemu_kvm",
-            settings,
-            console_short_name="gcc",
-            console_subcategory="qemu_kvm",
-            cq=True
-        )
+        bringup_builders("bringup." + board + "-gcc-qemu_kvm",
+                         settings,
+                         console_short_name="gcc",
+                         console_subcategory="qemu_kvm",
+                         cq=True)
         bringup_builders(
             "bringup." + board + "-gcc-qemu_kvm-large_tests",
             settings,
@@ -12863,7 +12862,7 @@ def bringup():
             category="bringup|asan|" + board,
             console_view="fuchsia.fuzz",
             short_name="dbg",
-          )
+        )
     bringup_builders(
         "bringup.x64-debug-dawson_canyon",
         settings,
@@ -12890,21 +12889,21 @@ def bringup():
         fyi_settings,
         console_short_name="asn",
         cq=False,
-        execution_timeout=90*time.minute,
+        execution_timeout=90 * time.minute,
     )
     bringup_builders(
         "bringup.vim2-debug",
         fyi_settings,
         console_short_name="dbg",
         cq=False,
-        execution_timeout=90*time.minute,
+        execution_timeout=90 * time.minute,
     )
     bringup_builders(
         "bringup.vim2-release",
         fyi_settings,
         console_short_name="rls",
         cq=False,
-        execution_timeout=90*time.minute,
+        execution_timeout=90 * time.minute,
     )
 
 
