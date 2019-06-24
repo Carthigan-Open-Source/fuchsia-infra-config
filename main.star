@@ -326,8 +326,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="aemu",
-                          ),
+    executable=luci.recipe(name="aemu"),
     execution_timeout=1 * time.hour,
     properties={
         "$recipe_engine/isolated": {
@@ -358,8 +357,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="aemu",
-                          ),
+    executable=luci.recipe(name="aemu"),
     execution_timeout=1 * time.hour,
     properties={
         "$recipe_engine/isolated": {
@@ -392,8 +390,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="bloaty",
-                          ),
+    executable=luci.recipe(name="bloaty"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -427,8 +424,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="bloaty",
-                          ),
+    executable=luci.recipe(name="bloaty"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -460,8 +456,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="bloaty",
-                          ),
+    executable=luci.recipe(name="bloaty"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -495,8 +490,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="breakpad_tools",
-                          ),
+    executable=luci.recipe(name="breakpad_tools"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -529,8 +523,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="clang_toolchain",
-                          ),
+    executable=luci.recipe(name="clang_toolchain"),
     execution_timeout=5 * time.hour,
     notifies=[
         luci.notifier(
@@ -570,8 +563,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="clang_toolchain",
-                          ),
+    executable=luci.recipe(name="clang_toolchain"),
     execution_timeout=5 * time.hour,
     notifies=[
         luci.notifier(
@@ -612,8 +604,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="cobalt",
-                          ),
+    executable=luci.recipe(name="cobalt"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -658,8 +649,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -695,8 +685,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -733,8 +722,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="dart_toolchain",
-                          ),
+    executable=luci.recipe(name="dart_toolchain"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -776,8 +764,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="dart_toolchain",
-                          ),
+    executable=luci.recipe(name="dart_toolchain"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -820,8 +807,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="doc_checker",
-                          ),
+    executable=luci.recipe(name="doc_checker"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -870,8 +856,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="ffmpeg",
-                          ),
+    executable=luci.recipe(name="ffmpeg"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -904,8 +889,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="firebase_docs",
-                          ),
+    executable=luci.recipe(name="firebase_docs"),
     execution_timeout=120 * time.minute,
     properties={
         "$kitchen": {
@@ -948,8 +932,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fonts",
-                          ),
+    executable=luci.recipe(name="fonts"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -982,8 +965,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -1019,8 +1001,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia/build",
-                          ),
+    executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -1052,8 +1033,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -1089,8 +1069,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -1126,8 +1105,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia/build",
-                          ),
+    executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -1158,8 +1136,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -1187,8 +1164,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia/build",
-                          ),
+    executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -1219,8 +1195,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -1248,8 +1223,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia/build",
-                          ),
+    executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -1281,8 +1255,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -1309,8 +1282,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=2 * time.hour,
     properties={
         "$recipe_engine/isolated": {
@@ -1339,8 +1311,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia/build",
-                          ),
+    executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -1372,8 +1343,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia/build",
-                          ),
+    executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -1405,8 +1375,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia/build",
-                          ),
+    executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -1438,8 +1407,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia/build",
-                          ),
+    executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -1471,8 +1439,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -1501,8 +1468,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia/build",
-                          ),
+    executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -1534,8 +1500,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -1564,8 +1529,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia/build",
-                          ),
+    executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -1597,8 +1561,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -1627,8 +1590,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia/build",
-                          ),
+    executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -1660,8 +1622,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -1690,8 +1651,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia/build",
-                          ),
+    executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -1723,8 +1683,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -1753,8 +1712,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia/build",
-                          ),
+    executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -1786,8 +1744,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=2 * time.hour,
     properties={
         "$recipe_engine/isolated": {
@@ -1816,8 +1773,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia/build",
-                          ),
+    executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=2 * time.hour,
     properties={
         "$recipe_engine/isolated": {
@@ -1849,8 +1805,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -1885,8 +1840,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -1914,8 +1868,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -1944,8 +1897,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -1974,8 +1926,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -2005,8 +1956,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia/build",
-                          ),
+    executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -2041,8 +1991,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -2071,8 +2020,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="docs_roller",
-                          ),
+    executable=luci.recipe(name="docs_roller"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -2107,8 +2055,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$infra/goma": {
@@ -2140,8 +2087,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia_connectivity_hacky",
-                          ),
+    executable=luci.recipe(name="fuchsia_connectivity_hacky"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -2170,8 +2116,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -2207,8 +2152,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -2244,8 +2188,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -2274,8 +2217,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=19 * time.hour,
     properties={
         "$recipe_engine/isolated": {
@@ -2304,8 +2246,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -2341,8 +2282,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia/build",
-                          ),
+    executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -2373,8 +2313,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -2402,8 +2341,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -2432,8 +2370,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -2460,8 +2397,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=2 * time.hour,
     properties={
         "$recipe_engine/isolated": {
@@ -2490,8 +2426,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia/build",
-                          ),
+    executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -2523,8 +2458,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -2553,8 +2487,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -2583,8 +2516,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -2613,8 +2545,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=2 * time.hour,
     properties={
         "$recipe_engine/isolated": {
@@ -2643,8 +2574,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -2679,8 +2609,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -2708,8 +2637,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -2738,8 +2666,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -2768,8 +2695,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -2799,8 +2725,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia/build",
-                          ),
+    executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -2835,8 +2760,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -2868,8 +2792,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia/build",
-                          ),
+    executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -2903,8 +2826,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia_perf",
-                          ),
+    executable=luci.recipe(name="fuchsia_perf"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -2955,8 +2877,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia_perf",
-                          ),
+    executable=luci.recipe(name="fuchsia_perf"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -3013,8 +2934,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="gcc_toolchain",
-                          ),
+    executable=luci.recipe(name="gcc_toolchain"),
     execution_timeout=5 * time.hour,
     notifies=[
         luci.notifier(
@@ -3054,8 +2974,7 @@ luci.builder(
         "pool": "luci.fuchsia.ci",
         "zone": "us-corp",
     },
-    executable=luci.recipe(name="gcc_toolchain",
-                          ),
+    executable=luci.recipe(name="gcc_toolchain"),
     execution_timeout=5 * time.hour,
     notifies=[
         luci.notifier(
@@ -3095,8 +3014,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="go_toolchain",
-                          ),
+    executable=luci.recipe(name="go_toolchain"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -3131,8 +3049,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="go_toolchain",
-                          ),
+    executable=luci.recipe(name="go_toolchain"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -3172,8 +3089,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="go_toolchain",
-                          ),
+    executable=luci.recipe(name="go_toolchain"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -3215,8 +3131,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="infra",
-                          ),
+    executable=luci.recipe(name="infra"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -3250,8 +3165,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="jiri",
-                          ),
+    executable=luci.recipe(name="jiri"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -3285,8 +3199,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -3321,8 +3234,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="llvm",
-                          ),
+    executable=luci.recipe(name="llvm"),
     execution_timeout=5 * time.hour,
     properties={
         "$recipe_engine/isolated": {
@@ -3355,8 +3267,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="llvm",
-                          ),
+    executable=luci.recipe(name="llvm"),
     execution_timeout=5 * time.hour,
     properties={
         "$recipe_engine/isolated": {
@@ -3389,8 +3300,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="llvm",
-                          ),
+    executable=luci.recipe(name="llvm"),
     execution_timeout=5 * time.hour,
     properties={
         "$recipe_engine/isolated": {
@@ -3423,8 +3333,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="llvm_test_suite",
-                          ),
+    executable=luci.recipe(name="llvm_test_suite"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -3457,8 +3366,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="ovmf",
-                          ),
+    executable=luci.recipe(name="ovmf"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -3491,8 +3399,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia_perf",
-                          ),
+    executable=luci.recipe(name="fuchsia_perf"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -3542,8 +3449,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia_perf",
-                          ),
+    executable=luci.recipe(name="fuchsia_perf"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -3600,8 +3506,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="qemu",
-                          ),
+    executable=luci.recipe(name="qemu"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -3635,8 +3540,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="qemu",
-                          ),
+    executable=luci.recipe(name="qemu"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -3668,8 +3572,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="qemu",
-                          ),
+    executable=luci.recipe(name="qemu"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -3701,8 +3604,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="rust_toolchain",
-                          ),
+    executable=luci.recipe(name="rust_toolchain"),
     execution_timeout=5 * time.hour,
     notifies=[
         luci.notifier(
@@ -3741,8 +3643,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="rust_toolchain",
-                          ),
+    executable=luci.recipe(name="rust_toolchain"),
     execution_timeout=5 * time.hour,
     notifies=[
         luci.notifier(
@@ -3782,8 +3683,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="sdk",
-                          ),
+    executable=luci.recipe(name="sdk"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -3826,8 +3726,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="sdk",
-                          ),
+    executable=luci.recipe(name="sdk"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -3872,8 +3771,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="sdk_subbuild",
-                          ),
+    executable=luci.recipe(name="sdk_subbuild"),
     execution_timeout=90 * time.minute,
     priority=20,
     properties={
@@ -3918,8 +3816,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="sdk_subbuild",
-                          ),
+    executable=luci.recipe(name="sdk_subbuild"),
     execution_timeout=90 * time.minute,
     priority=20,
     properties={
@@ -3966,8 +3863,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="sdk_subbuild",
-                          ),
+    executable=luci.recipe(name="sdk_subbuild"),
     execution_timeout=90 * time.minute,
     priority=20,
     properties={
@@ -4012,8 +3908,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="sdk_subbuild",
-                          ),
+    executable=luci.recipe(name="sdk_subbuild"),
     execution_timeout=90 * time.minute,
     priority=20,
     properties={
@@ -4060,8 +3955,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="sdk",
-                          ),
+    executable=luci.recipe(name="sdk"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -4104,8 +3998,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="sdk",
-                          ),
+    executable=luci.recipe(name="sdk"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -4150,8 +4043,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -4180,8 +4072,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="third_party_rust_licenses",
-                          ),
+    executable=luci.recipe(name="third_party_rust_licenses"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -4214,8 +4105,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="third_party",
-                          ),
+    executable=luci.recipe(name="third_party"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -4246,8 +4136,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="third_party",
-                          ),
+    executable=luci.recipe(name="third_party"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -4280,8 +4169,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="tools",
-                          ),
+    executable=luci.recipe(name="tools"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -4327,8 +4215,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -4357,8 +4244,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -4394,8 +4280,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -4431,8 +4316,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -4459,8 +4343,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=2 * time.hour,
     properties={
         "$recipe_engine/isolated": {
@@ -4489,8 +4372,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -4519,8 +4401,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -4549,8 +4430,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=2 * time.hour,
     properties={
         "$recipe_engine/isolated": {
@@ -4579,8 +4459,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia_perf",
-                          ),
+    executable=luci.recipe(name="fuchsia_perf"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -4627,8 +4506,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=2 * time.hour,
     properties={
         "$recipe_engine/isolated": {
@@ -4657,8 +4535,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -4694,8 +4571,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -4727,8 +4603,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=2 * time.hour,
     properties={
         "$recipe_engine/isolated": {
@@ -4755,8 +4630,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$infra/goma": {
@@ -4788,8 +4662,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="licenses",
-                          ),
+    executable=luci.recipe(name="licenses"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -4832,8 +4705,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -4862,8 +4734,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -4899,8 +4770,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -4936,8 +4806,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -4964,8 +4833,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=2 * time.hour,
     properties={
         "$recipe_engine/isolated": {
@@ -4994,8 +4862,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -5024,8 +4891,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -5054,8 +4920,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=2 * time.hour,
     properties={
         "$recipe_engine/isolated": {
@@ -5084,8 +4949,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia_perf",
-                          ),
+    executable=luci.recipe(name="fuchsia_perf"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -5139,8 +5003,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=2 * time.hour,
     properties={
         "$recipe_engine/isolated": {
@@ -5169,8 +5032,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -5206,8 +5068,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -5236,8 +5097,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -5268,8 +5128,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=2 * time.hour,
     properties={
         "$recipe_engine/isolated": {
@@ -5298,8 +5157,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -5328,8 +5186,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -5358,8 +5215,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=15 * time.hour,
     notifies=[
         luci.notifier(
@@ -5395,8 +5251,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="vulkan_sdk",
-                          ),
+    executable=luci.recipe(name="vulkan_sdk"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -5429,8 +5284,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -5459,8 +5313,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -5506,8 +5359,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -5547,8 +5399,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -5588,8 +5439,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -5636,8 +5486,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -5677,8 +5526,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -5718,8 +5566,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -5765,8 +5612,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -5813,8 +5659,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -5853,8 +5698,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -5894,8 +5738,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -5942,8 +5785,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -5983,8 +5825,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -6024,8 +5865,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -6071,8 +5911,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -6119,8 +5958,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -6159,8 +5997,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -6203,8 +6040,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -6243,8 +6079,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -6283,8 +6118,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$infra/goma": {
@@ -6326,8 +6160,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -6373,8 +6206,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -6414,8 +6246,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -6455,8 +6286,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -6496,8 +6326,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -6544,8 +6373,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -6585,8 +6413,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -6632,8 +6459,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -6680,8 +6506,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -6720,8 +6545,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -6761,8 +6585,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -6809,8 +6632,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -6850,8 +6672,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -6897,8 +6718,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -6945,8 +6765,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -6985,8 +6804,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -7026,8 +6844,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -7070,8 +6887,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -7110,8 +6926,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -7140,8 +6955,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -7168,8 +6982,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$infra/goma": {
@@ -7201,8 +7014,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -7231,8 +7043,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -7261,8 +7072,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia_perf",
-                          ),
+    executable=luci.recipe(name="fuchsia_perf"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -7311,8 +7121,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="prebuilt_host_tool",
-                          ),
+    executable=luci.recipe(name="prebuilt_host_tool"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -7353,8 +7162,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="prebuilt_host_tool",
-                          ),
+    executable=luci.recipe(name="prebuilt_host_tool"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -7394,8 +7202,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia_perf",
-                          ),
+    executable=luci.recipe(name="fuchsia_perf"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -7443,8 +7250,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="sdk",
-                          ),
+    executable=luci.recipe(name="sdk"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -7485,8 +7291,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="sdk",
-                          ),
+    executable=luci.recipe(name="sdk"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -7529,8 +7334,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="sdk_subbuild",
-                          ),
+    executable=luci.recipe(name="sdk_subbuild"),
     execution_timeout=90 * time.minute,
     priority=20,
     properties={
@@ -7573,8 +7377,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="sdk_subbuild",
-                          ),
+    executable=luci.recipe(name="sdk_subbuild"),
     execution_timeout=90 * time.minute,
     priority=20,
     properties={
@@ -7619,8 +7422,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="sdk_subbuild",
-                          ),
+    executable=luci.recipe(name="sdk_subbuild"),
     execution_timeout=90 * time.minute,
     priority=20,
     properties={
@@ -7663,8 +7465,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="sdk_subbuild",
-                          ),
+    executable=luci.recipe(name="sdk_subbuild"),
     execution_timeout=90 * time.minute,
     priority=20,
     properties={
@@ -7709,8 +7510,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -7739,8 +7539,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -7769,8 +7568,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -7797,8 +7595,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$infra/goma": {
@@ -7830,8 +7627,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="licenses",
-                          ),
+    executable=luci.recipe(name="licenses"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -7872,8 +7668,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -7902,8 +7697,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia_perf",
-                          ),
+    executable=luci.recipe(name="fuchsia_perf"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -7948,8 +7742,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -7978,8 +7771,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -8007,8 +7799,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -8036,8 +7827,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -8066,8 +7856,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -8104,8 +7893,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -8143,8 +7931,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -8182,8 +7969,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -8221,8 +8007,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -8260,8 +8045,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -8298,8 +8082,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -8337,8 +8120,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -8376,8 +8158,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -8415,8 +8196,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -8454,8 +8234,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -8492,8 +8271,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -8531,8 +8309,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -8569,8 +8346,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$infra/goma": {
@@ -8610,8 +8386,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -8648,8 +8423,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -8687,8 +8461,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -8726,8 +8499,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -8765,8 +8537,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -8804,8 +8575,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -8842,8 +8612,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -8881,8 +8650,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -8920,8 +8688,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -8959,8 +8726,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -8997,8 +8763,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.ci",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -9036,8 +8801,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.prod",
     },
-    executable=luci.recipe(name="aemu",
-                          ),
+    executable=luci.recipe(name="aemu"),
     execution_timeout=1 * time.hour,
     properties={
         "$recipe_engine/isolated": {
@@ -9063,8 +8827,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.prod",
     },
-    executable=luci.recipe(name="aemu",
-                          ),
+    executable=luci.recipe(name="aemu"),
     execution_timeout=1 * time.hour,
     properties={
         "$recipe_engine/isolated": {
@@ -9092,8 +8855,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.prod",
     },
-    executable=luci.recipe(name="buildbucket_trigger",
-                          ),
+    executable=luci.recipe(name="buildbucket_trigger"),
     execution_timeout=5 * time.hour,
     properties={
         "$recipe_engine/isolated": {
@@ -9124,8 +8886,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.prod",
     },
-    executable=luci.recipe(name="clang_toolchain",
-                          ),
+    executable=luci.recipe(name="clang_toolchain"),
     execution_timeout=5 * time.hour,
     properties={
         "$recipe_engine/isolated": {
@@ -9153,8 +8914,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.prod",
     },
-    executable=luci.recipe(name="clang_toolchain",
-                          ),
+    executable=luci.recipe(name="clang_toolchain"),
     execution_timeout=5 * time.hour,
     properties={
         "$recipe_engine/isolated": {
@@ -9182,8 +8942,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.prod",
     },
-    executable=luci.recipe(name="clang_toolchain",
-                          ),
+    executable=luci.recipe(name="clang_toolchain"),
     execution_timeout=5 * time.hour,
     properties={
         "$recipe_engine/isolated": {
@@ -9212,8 +8971,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.prod",
     },
-    executable=luci.recipe(name="tools",
-                          ),
+    executable=luci.recipe(name="tools"),
     execution_timeout=30 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -9256,8 +9014,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="cobalt",
-                          ),
+    executable=luci.recipe(name="cobalt"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -9290,8 +9047,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     notifies=[
         luci.notifier(
@@ -9327,8 +9083,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="doc_checker",
-                          ),
+    executable=luci.recipe(name="doc_checker"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -9374,8 +9129,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -9404,8 +9158,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -9434,8 +9187,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -9464,8 +9216,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -9492,8 +9243,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -9522,8 +9272,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -9552,8 +9301,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -9582,8 +9330,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -9612,8 +9359,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -9642,8 +9388,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -9672,8 +9417,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -9700,8 +9444,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -9730,8 +9473,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia_connectivity_hacky",
-                          ),
+    executable=luci.recipe(name="fuchsia_connectivity_hacky"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -9759,8 +9501,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -9789,8 +9530,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -9819,8 +9559,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -9849,8 +9588,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=19 * time.hour,
     properties={
         "$recipe_engine/isolated": {
@@ -9879,8 +9617,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -9909,8 +9646,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -9937,8 +9673,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -9967,8 +9702,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -9997,8 +9731,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -10027,8 +9760,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -10057,8 +9789,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -10087,8 +9818,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia_perf",
-                          ),
+    executable=luci.recipe(name="fuchsia_perf"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -10136,8 +9866,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia_perf",
-                          ),
+    executable=luci.recipe(name="fuchsia_perf"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -10185,8 +9914,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia_perfcompare",
-                          ),
+    executable=luci.recipe(name="fuchsia_perfcompare"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -10231,8 +9959,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="go_toolchain",
-                          ),
+    executable=luci.recipe(name="go_toolchain"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -10266,8 +9993,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="go_toolchain",
-                          ),
+    executable=luci.recipe(name="go_toolchain"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -10299,8 +10025,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="go_toolchain",
-                          ),
+    executable=luci.recipe(name="go_toolchain"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -10334,8 +10059,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="infra",
-                          ),
+    executable=luci.recipe(name="infra"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -10366,8 +10090,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="jiri",
-                          ),
+    executable=luci.recipe(name="jiri"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -10398,8 +10121,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia_perf",
-                          ),
+    executable=luci.recipe(name="fuchsia_perf"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -10446,8 +10168,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia_perf",
-                          ),
+    executable=luci.recipe(name="fuchsia_perf"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -10494,8 +10215,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="recipes",
-                          ),
+    executable=luci.recipe(name="recipes"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -10526,8 +10246,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="sdk",
-                          ),
+    executable=luci.recipe(name="sdk"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -10569,8 +10288,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="sdk",
-                          ),
+    executable=luci.recipe(name="sdk"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -10613,8 +10331,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="sdk_subbuild",
-                          ),
+    executable=luci.recipe(name="sdk_subbuild"),
     execution_timeout=90 * time.minute,
     priority=20,
     properties={
@@ -10659,8 +10376,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="sdk_subbuild",
-                          ),
+    executable=luci.recipe(name="sdk_subbuild"),
     execution_timeout=90 * time.minute,
     priority=20,
     properties={
@@ -10706,8 +10422,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="sdk_subbuild",
-                          ),
+    executable=luci.recipe(name="sdk_subbuild"),
     execution_timeout=90 * time.minute,
     priority=20,
     properties={
@@ -10752,8 +10467,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="sdk_subbuild",
-                          ),
+    executable=luci.recipe(name="sdk_subbuild"),
     execution_timeout=90 * time.minute,
     priority=20,
     properties={
@@ -10799,8 +10513,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -10829,8 +10542,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="tools",
-                          ),
+    executable=luci.recipe(name="tools"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -10873,8 +10585,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -10903,8 +10614,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -10933,8 +10643,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -10963,8 +10672,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -10991,8 +10699,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11021,8 +10728,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11051,8 +10757,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11081,8 +10786,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia_perf",
-                          ),
+    executable=luci.recipe(name="fuchsia_perf"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11126,8 +10830,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11156,8 +10859,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11184,8 +10886,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11214,8 +10915,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="licenses",
-                          ),
+    executable=luci.recipe(name="licenses"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11255,8 +10955,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11285,8 +10984,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11315,8 +11013,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11345,8 +11042,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11373,8 +11069,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11403,8 +11098,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11433,8 +11127,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11463,8 +11156,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia_perf",
-                          ),
+    executable=luci.recipe(name="fuchsia_perf"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11508,8 +11200,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11538,8 +11229,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11568,8 +11258,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="fuchsia",
-                          ),
+    executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11598,8 +11287,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11635,8 +11323,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11673,8 +11360,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11711,8 +11397,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11749,8 +11434,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11787,8 +11471,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11825,8 +11508,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11862,8 +11544,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11900,8 +11581,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11937,8 +11617,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -11975,8 +11654,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -12013,8 +11691,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -12051,8 +11728,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -12089,8 +11765,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -12126,8 +11801,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -12164,8 +11838,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -12201,8 +11874,7 @@ luci.builder(
         "os": "Mac",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -12238,8 +11910,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -12275,8 +11946,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -12313,8 +11983,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -12351,8 +12020,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -12389,8 +12057,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -12427,8 +12094,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -12465,8 +12131,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -12502,8 +12167,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -12540,8 +12204,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -12577,8 +12240,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -12615,8 +12277,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -12653,8 +12314,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -12691,8 +12351,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
@@ -12728,8 +12387,7 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.fuchsia.try",
     },
-    executable=luci.recipe(name="zircon",
-                          ),
+    executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
         "$recipe_engine/isolated": {
