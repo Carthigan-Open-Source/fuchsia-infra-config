@@ -92,7 +92,7 @@ RETRY_CONFIG = cq.retry_config(single_quota=1,
                                global_quota=2,
                                failure_weight=1,
                                transient_failure_weight=1,
-                               timeout_weight=2)
+                               timeout_weight=1)
 
 LOCATION_REGEXP_MARKDOWN = r".+/[+]/.*\.md"
 LOCATION_REGEXP_GARNET = r".+/[+]/garnet/.+"
