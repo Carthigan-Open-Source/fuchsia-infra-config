@@ -5278,53 +5278,7 @@ luci.builder(
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
-    name="zircon-arm64-asan-qemu_kvm",
-    bucket="ci",
-    caches=[
-        swarming.cache(
-            "go",
-            name="go",
-        ),
-    ],
-    dimensions={
-        "cores": "16",
-        "cpu": "x86",
-        "os": "Linux",
-        "pool": "luci.fuchsia.ci",
-    },
-    executable=luci.recipe(name="zircon"),
-    execution_timeout=90 * time.minute,
-    notifies=[
-        luci.notifier(
-            name="fuchsia-ci-notifier",
-            on_failure=True,
-            notify_emails=["fuchsia-builder-status@google.com"],
-        ),
-    ],
-    properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
-        "build.target": "arm64",
-        "checkout.project": "integration",
-        "checkout.remote": "https://fuchsia.googlesource.com/integration",
-        "gcs_bucket": "fuchsia-build",
-        "manifest": "flower",
-        "project": "integration",
-        "remote": "https://fuchsia.googlesource.com/integration",
-        "run_tests": True,
-        "target": "arm64",
-        "variants": ["host_asan",
-                     "asan"],
-    },
-    schedule="triggered",
-    service_account=fuchsia_infra_account("zircon-ci-builder"),
-)
-luci.builder(
-    name="zircon-arm64-clang-qemu_kvm",
+    name="core_tests-arm64",
     bucket="ci",
     caches=[
         swarming.cache(
@@ -5370,7 +5324,53 @@ luci.builder(
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
-    name="zircon-arm64-gcc-qemu_kvm",
+    name="core_tests-arm64-asan",
+    bucket="ci",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.ci",
+    },
+    executable=luci.recipe(name="zircon"),
+    execution_timeout=90 * time.minute,
+    notifies=[
+        luci.notifier(
+            name="fuchsia-ci-notifier",
+            on_failure=True,
+            notify_emails=["fuchsia-builder-status@google.com"],
+        ),
+    ],
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "build.target": "arm64",
+        "checkout.project": "integration",
+        "checkout.remote": "https://fuchsia.googlesource.com/integration",
+        "gcs_bucket": "fuchsia-build",
+        "manifest": "flower",
+        "project": "integration",
+        "remote": "https://fuchsia.googlesource.com/integration",
+        "run_tests": True,
+        "target": "arm64",
+        "variants": ["host_asan",
+                     "asan"],
+    },
+    schedule="triggered",
+    service_account=fuchsia_infra_account("zircon-ci-builder"),
+)
+luci.builder(
+    name="core_tests-arm64-gcc",
     bucket="ci",
     caches=[
         swarming.cache(
@@ -5497,53 +5497,7 @@ luci.builder(
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
-    name="zircon-x64-asan-qemu_kvm",
-    bucket="ci",
-    caches=[
-        swarming.cache(
-            "go",
-            name="go",
-        ),
-    ],
-    dimensions={
-        "cores": "16",
-        "cpu": "x86",
-        "os": "Linux",
-        "pool": "luci.fuchsia.ci",
-    },
-    executable=luci.recipe(name="zircon"),
-    execution_timeout=90 * time.minute,
-    notifies=[
-        luci.notifier(
-            name="fuchsia-ci-notifier",
-            on_failure=True,
-            notify_emails=["fuchsia-builder-status@google.com"],
-        ),
-    ],
-    properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
-        "build.target": "x64",
-        "checkout.project": "integration",
-        "checkout.remote": "https://fuchsia.googlesource.com/integration",
-        "gcs_bucket": "fuchsia-build",
-        "manifest": "flower",
-        "project": "integration",
-        "remote": "https://fuchsia.googlesource.com/integration",
-        "run_tests": True,
-        "target": "x64",
-        "variants": ["host_asan",
-                     "asan"],
-    },
-    schedule="triggered",
-    service_account=fuchsia_infra_account("zircon-ci-builder"),
-)
-luci.builder(
-    name="zircon-x64-clang-qemu_kvm",
+    name="core_tests-x64",
     bucket="ci",
     caches=[
         swarming.cache(
@@ -5589,7 +5543,53 @@ luci.builder(
     service_account=fuchsia_infra_account("zircon-ci-builder"),
 )
 luci.builder(
-    name="zircon-x64-gcc-qemu_kvm",
+    name="core_tests-x64-asan",
+    bucket="ci",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.ci",
+    },
+    executable=luci.recipe(name="zircon"),
+    execution_timeout=90 * time.minute,
+    notifies=[
+        luci.notifier(
+            name="fuchsia-ci-notifier",
+            on_failure=True,
+            notify_emails=["fuchsia-builder-status@google.com"],
+        ),
+    ],
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "build.target": "x64",
+        "checkout.project": "integration",
+        "checkout.remote": "https://fuchsia.googlesource.com/integration",
+        "gcs_bucket": "fuchsia-build",
+        "manifest": "flower",
+        "project": "integration",
+        "remote": "https://fuchsia.googlesource.com/integration",
+        "run_tests": True,
+        "target": "x64",
+        "variants": ["host_asan",
+                     "asan"],
+    },
+    schedule="triggered",
+    service_account=fuchsia_infra_account("zircon-ci-builder"),
+)
+luci.builder(
+    name="core_tests-x64-gcc",
     bucket="ci",
     caches=[
         swarming.cache(
@@ -6555,44 +6555,7 @@ luci.builder(
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
-    name="zircon-arm64-asan-qemu_kvm",
-    bucket="global.ci",
-    caches=[
-        swarming.cache(
-            "go",
-            name="go",
-        ),
-    ],
-    dimensions={
-        "cores": "16",
-        "cpu": "x86",
-        "os": "Linux",
-        "pool": "luci.fuchsia.ci",
-    },
-    executable=luci.recipe(name="zircon"),
-    execution_timeout=90 * time.minute,
-    properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
-        "build.target": "arm64",
-        "gcs_bucket": "fuchsia-build",
-        "manifest": "flower",
-        "project": "integration",
-        "remote": "https://fuchsia.googlesource.com/integration",
-        "run_tests": True,
-        "target": "arm64",
-        "variants": ["host_asan",
-                     "asan"],
-    },
-    schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
-)
-luci.builder(
-    name="zircon-arm64-clang-qemu_kvm",
+    name="core_tests-arm64",
     bucket="global.ci",
     caches=[
         swarming.cache(
@@ -6629,7 +6592,44 @@ luci.builder(
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
-    name="zircon-arm64-gcc-qemu_kvm",
+    name="core_tests-arm64-asan",
+    bucket="global.ci",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.ci",
+    },
+    executable=luci.recipe(name="zircon"),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "build.target": "arm64",
+        "gcs_bucket": "fuchsia-build",
+        "manifest": "flower",
+        "project": "integration",
+        "remote": "https://fuchsia.googlesource.com/integration",
+        "run_tests": True,
+        "target": "arm64",
+        "variants": ["host_asan",
+                     "asan"],
+    },
+    schedule="triggered",
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+)
+luci.builder(
+    name="core_tests-arm64-gcc",
     bucket="global.ci",
     caches=[
         swarming.cache(
@@ -6743,44 +6743,7 @@ luci.builder(
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
-    name="zircon-x64-asan-qemu_kvm",
-    bucket="global.ci",
-    caches=[
-        swarming.cache(
-            "go",
-            name="go",
-        ),
-    ],
-    dimensions={
-        "cores": "16",
-        "cpu": "x86",
-        "os": "Linux",
-        "pool": "luci.fuchsia.ci",
-    },
-    executable=luci.recipe(name="zircon"),
-    execution_timeout=90 * time.minute,
-    properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
-        "build.target": "x64",
-        "gcs_bucket": "fuchsia-build",
-        "manifest": "flower",
-        "project": "integration",
-        "remote": "https://fuchsia.googlesource.com/integration",
-        "run_tests": True,
-        "target": "x64",
-        "variants": ["host_asan",
-                     "asan"],
-    },
-    schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
-)
-luci.builder(
-    name="zircon-x64-clang-qemu_kvm",
+    name="core_tests-x64",
     bucket="global.ci",
     caches=[
         swarming.cache(
@@ -6817,7 +6780,44 @@ luci.builder(
     service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
-    name="zircon-x64-gcc-qemu_kvm",
+    name="core_tests-x64-asan",
+    bucket="global.ci",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.ci",
+    },
+    executable=luci.recipe(name="zircon"),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "build.target": "x64",
+        "gcs_bucket": "fuchsia-build",
+        "manifest": "flower",
+        "project": "integration",
+        "remote": "https://fuchsia.googlesource.com/integration",
+        "run_tests": True,
+        "target": "x64",
+        "variants": ["host_asan",
+                     "asan"],
+    },
+    schedule="triggered",
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+)
+luci.builder(
+    name="core_tests-x64-gcc",
     bucket="global.ci",
     caches=[
         swarming.cache(
@@ -9323,43 +9323,7 @@ luci.builder(
     service_account=fuchsia_infra_account("fuchsia-try-builder"),
 )
 luci.builder(
-    name="zircon-arm64-asan-qemu_kvm",
-    bucket="try",
-    caches=[
-        swarming.cache(
-            "go",
-            name="go",
-        ),
-    ],
-    dimensions={
-        "cores": "16",
-        "cpu": "x86",
-        "os": "Linux",
-        "pool": "luci.fuchsia.try",
-    },
-    executable=luci.recipe(name="zircon"),
-    execution_timeout=90 * time.minute,
-    properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
-        "build.target": "arm64",
-        "manifest": "flower",
-        "project": "integration",
-        "remote": "https://fuchsia.googlesource.com/integration",
-        "run_tests": True,
-        "target": "arm64",
-        "tryjob": True,
-        "variants": ["host_asan",
-                     "asan"],
-    },
-    service_account=fuchsia_infra_account("zircon-try-builder"),
-)
-luci.builder(
-    name="zircon-arm64-clang-qemu_kvm",
+    name="core_tests-arm64",
     bucket="try",
     caches=[
         swarming.cache(
@@ -9395,7 +9359,43 @@ luci.builder(
     service_account=fuchsia_infra_account("zircon-try-builder"),
 )
 luci.builder(
-    name="zircon-arm64-gcc-qemu_kvm",
+    name="core_tests-arm64-asan",
+    bucket="try",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.try",
+    },
+    executable=luci.recipe(name="zircon"),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "build.target": "arm64",
+        "manifest": "flower",
+        "project": "integration",
+        "remote": "https://fuchsia.googlesource.com/integration",
+        "run_tests": True,
+        "target": "arm64",
+        "tryjob": True,
+        "variants": ["host_asan",
+                     "asan"],
+    },
+    service_account=fuchsia_infra_account("zircon-try-builder"),
+)
+luci.builder(
+    name="core_tests-arm64-gcc",
     bucket="try",
     caches=[
         swarming.cache(
@@ -9503,43 +9503,7 @@ luci.builder(
     service_account=fuchsia_infra_account("zircon-try-builder"),
 )
 luci.builder(
-    name="zircon-x64-asan-qemu_kvm",
-    bucket="try",
-    caches=[
-        swarming.cache(
-            "go",
-            name="go",
-        ),
-    ],
-    dimensions={
-        "cores": "16",
-        "cpu": "x86",
-        "os": "Linux",
-        "pool": "luci.fuchsia.try",
-    },
-    executable=luci.recipe(name="zircon"),
-    execution_timeout=90 * time.minute,
-    properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
-        "build.target": "x64",
-        "manifest": "flower",
-        "project": "integration",
-        "remote": "https://fuchsia.googlesource.com/integration",
-        "run_tests": True,
-        "target": "x64",
-        "tryjob": True,
-        "variants": ["host_asan",
-                     "asan"],
-    },
-    service_account=fuchsia_infra_account("zircon-try-builder"),
-)
-luci.builder(
-    name="zircon-x64-clang-qemu_kvm",
+    name="core_tests-x64",
     bucket="try",
     caches=[
         swarming.cache(
@@ -9575,7 +9539,43 @@ luci.builder(
     service_account=fuchsia_infra_account("zircon-try-builder"),
 )
 luci.builder(
-    name="zircon-x64-gcc-qemu_kvm",
+    name="core_tests-x64-asan",
+    bucket="try",
+    caches=[
+        swarming.cache(
+            "go",
+            name="go",
+        ),
+    ],
+    dimensions={
+        "cores": "16",
+        "cpu": "x86",
+        "os": "Linux",
+        "pool": "luci.fuchsia.try",
+    },
+    executable=luci.recipe(name="zircon"),
+    execution_timeout=90 * time.minute,
+    properties={
+        "$recipe_engine/isolated": {
+            "server": "https://isolateserver.appspot.com",
+        },
+        "$recipe_engine/swarming": {
+            "server": "https://chromium-swarm.appspot.com",
+        },
+        "build.target": "x64",
+        "manifest": "flower",
+        "project": "integration",
+        "remote": "https://fuchsia.googlesource.com/integration",
+        "run_tests": True,
+        "target": "x64",
+        "tryjob": True,
+        "variants": ["host_asan",
+                     "asan"],
+    },
+    service_account=fuchsia_infra_account("zircon-try-builder"),
+)
+luci.builder(
+    name="core_tests-x64-gcc",
     bucket="try",
     caches=[
         swarming.cache(
@@ -9869,14 +9869,14 @@ luci.gitiles_poller(
         "global.ci/topaz-x64-perf-dawson_canyon",
         "global.ci/topaz-x64-release",
         "global.ci/workstation-x64-release",
-        "global.ci/zircon-arm64-asan-qemu_kvm",
-        "global.ci/zircon-arm64-clang-qemu_kvm",
-        "global.ci/zircon-arm64-gcc-qemu_kvm",
+        "global.ci/core_tests-arm64",
+        "global.ci/core_tests-arm64-asan",
+        "global.ci/core_tests-arm64-gcc",
         "global.ci/zircon-host-linux",
         "global.ci/zircon-host-mac",
-        "global.ci/zircon-x64-asan-qemu_kvm",
-        "global.ci/zircon-x64-clang-qemu_kvm",
-        "global.ci/zircon-x64-gcc-qemu_kvm",
+        "global.ci/core_tests-x64",
+        "global.ci/core_tests-x64-asan",
+        "global.ci/core_tests-x64-gcc",
     ])
 luci.gitiles_poller(name="fuchsia-jiri-gitiles-trigger",
                     bucket="ci",
@@ -10007,14 +10007,14 @@ luci.gitiles_poller(name="fuchsia-fuchsia-gitiles-trigger",
                         "ci/toulouse-x64-release",
                         "ci/vulkan_cts-x64-release",
                         "ci/workstation-x64-release",
-                        "ci/zircon-arm64-asan-qemu_kvm",
-                        "ci/zircon-arm64-clang-qemu_kvm",
-                        "ci/zircon-arm64-gcc-qemu_kvm",
+                        "ci/core_tests-arm64",
+                        "ci/core_tests-arm64-asan",
+                        "ci/core_tests-arm64-gcc",
                         "ci/zircon-host-linux",
                         "ci/zircon-host-mac",
-                        "ci/zircon-x64-asan-qemu_kvm",
-                        "ci/zircon-x64-clang-qemu_kvm",
-                        "ci/zircon-x64-gcc-qemu_kvm",
+                        "ci/core_tests-x64",
+                        "ci/core_tests-x64-asan",
+                        "ci/core_tests-x64-gcc",
                     ])
 luci.gitiles_poller(name="experiences-gitiles-trigger",
                     bucket="ci",
@@ -10051,38 +10051,36 @@ luci.console_view_entry(
 bringup()
 
 luci.console_view_entry(
-    builder="ci/zircon-arm64-asan-qemu_kvm",
-    category="zircon|arm64|qemu_kvm",
+    builder="ci/core_tests-arm64",
+    category="core|arm64",
+    console_view="fuchsia",
+)
+luci.console_view_entry(
+    builder="ci/core_tests-arm64-asan",
+    category="core|arm64",
     console_view="fuchsia",
     short_name="asn",
 )
 luci.console_view_entry(
-    builder="ci/zircon-arm64-clang-qemu_kvm",
-    category="zircon|arm64|qemu_kvm",
-    console_view="fuchsia",
-    short_name="clg",
-)
-luci.console_view_entry(
-    builder="ci/zircon-arm64-gcc-qemu_kvm",
-    category="zircon|arm64|qemu_kvm",
+    builder="ci/core_tests-arm64-gcc",
+    category="core|arm64",
     console_view="fuchsia",
     short_name="gcc",
 )
 luci.console_view_entry(
-    builder="ci/zircon-x64-asan-qemu_kvm",
-    category="zircon|x64|qemu_kvm",
+    builder="ci/core_tests-x64",
+    category="core|x64",
+    console_view="fuchsia",
+)
+luci.console_view_entry(
+    builder="ci/core_tests-x64-asan",
+    category="core|x64",
     console_view="fuchsia",
     short_name="asn",
 )
 luci.console_view_entry(
-    builder="ci/zircon-x64-clang-qemu_kvm",
-    category="zircon|x64|qemu_kvm",
-    console_view="fuchsia",
-    short_name="clg",
-)
-luci.console_view_entry(
-    builder="ci/zircon-x64-gcc-qemu_kvm",
-    category="zircon|x64|qemu_kvm",
+    builder="ci/core_tests-x64-gcc",
+    category="core|x64",
     console_view="fuchsia",
     short_name="gcc",
 )
@@ -10449,20 +10447,19 @@ luci.console_view_entry(
     short_name="rls",
 )
 luci.console_view_entry(
-    builder="global.ci/zircon-arm64-asan-qemu_kvm",
-    category="zircon|arm64|qemu_kvm",
+    builder="global.ci/core_tests-arm64",
+    category="core|arm64",
+    console_view="global_ci",
+)
+luci.console_view_entry(
+    builder="global.ci/core_tests-arm64-asan",
+    category="core|arm64",
     console_view="global_ci",
     short_name="asn",
 )
 luci.console_view_entry(
-    builder="global.ci/zircon-arm64-clang-qemu_kvm",
-    category="zircon|arm64|qemu_kvm",
-    console_view="global_ci",
-    short_name="clg",
-)
-luci.console_view_entry(
-    builder="global.ci/zircon-arm64-gcc-qemu_kvm",
-    category="zircon|arm64|qemu_kvm",
+    builder="global.ci/core_tests-arm64-gcc",
+    category="core|arm64",
     console_view="global_ci",
     short_name="gcc",
 )
@@ -10479,20 +10476,19 @@ luci.console_view_entry(
     short_name="mac",
 )
 luci.console_view_entry(
-    builder="global.ci/zircon-x64-asan-qemu_kvm",
-    category="zircon|x64|qemu_kvm",
+    builder="global.ci/core_tests-x64",
+    category="core|x64",
+    console_view="global_ci",
+)
+luci.console_view_entry(
+    builder="global.ci/core_tests-x64-asan",
+    category="core|x64",
     console_view="global_ci",
     short_name="asn",
 )
 luci.console_view_entry(
-    builder="global.ci/zircon-x64-clang-qemu_kvm",
-    category="zircon|x64|qemu_kvm",
-    console_view="global_ci",
-    short_name="clg",
-)
-luci.console_view_entry(
-    builder="global.ci/zircon-x64-gcc-qemu_kvm",
-    category="zircon|x64|qemu_kvm",
+    builder="global.ci/core_tests-x64-gcc",
+    category="core|x64",
     console_view="global_ci",
     short_name="gcc",
 )
@@ -11113,16 +11109,7 @@ luci.cq_tryjob_verifier(
     location_regexp_exclude=[".+/[+]/.*\.md",
                              ".+/[+].*/docs/.+"])
 luci.cq_tryjob_verifier(
-     builder="try/zircon-arm64-asan-qemu_kvm",
-     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
-     location_regexp_exclude=[
-         ".+/[+]/.*\.md",
-         ".+/[+]/garnet/.+",
-         ".+/[+]/peridot/.+",
-         ".+/[+].*/docs/.+"
-     ])
-luci.cq_tryjob_verifier(
-    builder="try/zircon-arm64-clang-qemu_kvm",
+    builder="try/core_tests-arm64",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
     location_regexp_exclude=[
         ".+/[+]/.*\.md",
@@ -11131,7 +11118,16 @@ luci.cq_tryjob_verifier(
         ".+/[+].*/docs/.+"
     ])
 luci.cq_tryjob_verifier(
-    builder="try/zircon-arm64-gcc-qemu_kvm",
+    builder="try/core_tests-arm64-asan",
+    cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
+    location_regexp_exclude=[
+        ".+/[+]/.*\.md",
+        ".+/[+]/garnet/.+",
+        ".+/[+]/peridot/.+",
+        ".+/[+].*/docs/.+"
+    ])
+luci.cq_tryjob_verifier(
+    builder="try/core_tests-arm64-gcc",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
     location_regexp_exclude=[
         ".+/[+]/.*\.md",
@@ -11158,7 +11154,7 @@ luci.cq_tryjob_verifier(
         ".+/[+].*/docs/.+"
     ])
 luci.cq_tryjob_verifier(
-    builder="try/zircon-x64-asan-qemu_kvm",
+    builder="try/core_tests-x64",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
     location_regexp_exclude=[
         ".+/[+]/.*\.md",
@@ -11167,7 +11163,7 @@ luci.cq_tryjob_verifier(
         ".+/[+].*/docs/.+"
     ])
 luci.cq_tryjob_verifier(
-    builder="try/zircon-x64-clang-qemu_kvm",
+    builder="try/core_tests-x64-asan",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
     location_regexp_exclude=[
         ".+/[+]/.*\.md",
@@ -11176,7 +11172,7 @@ luci.cq_tryjob_verifier(
         ".+/[+].*/docs/.+"
     ])
 luci.cq_tryjob_verifier(
-    builder="try/zircon-x64-gcc-qemu_kvm",
+    builder="try/core_tests-x64-gcc",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
     location_regexp_exclude=[
         ".+/[+]/.*\.md",
