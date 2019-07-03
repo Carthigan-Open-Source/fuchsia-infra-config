@@ -11113,6 +11113,15 @@ luci.cq_tryjob_verifier(
     location_regexp_exclude=[".+/[+]/.*\.md",
                              ".+/[+].*/docs/.+"])
 luci.cq_tryjob_verifier(
+     builder="try/zircon-arm64-asan-qemu_kvm",
+     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
+     location_regexp_exclude=[
+         ".+/[+]/.*\.md",
+         ".+/[+]/garnet/.+",
+         ".+/[+]/peridot/.+",
+         ".+/[+].*/docs/.+"
+     ])
+luci.cq_tryjob_verifier(
     builder="try/zircon-arm64-clang-qemu_kvm",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
     location_regexp_exclude=[
@@ -11141,6 +11150,15 @@ luci.cq_tryjob_verifier(
     ])
 luci.cq_tryjob_verifier(
     builder="try/zircon-host-mac",
+    cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
+    location_regexp_exclude=[
+        ".+/[+]/.*\.md",
+        ".+/[+]/garnet/.+",
+        ".+/[+]/peridot/.+",
+        ".+/[+].*/docs/.+"
+    ])
+luci.cq_tryjob_verifier(
+    builder="try/zircon-x64-asan-qemu_kvm",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
     location_regexp_exclude=[
         ".+/[+]/.*\.md",
