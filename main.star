@@ -5321,7 +5321,7 @@ luci.builder(
                      "clang"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("zircon-ci-builder"),
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
     name="core_tests-arm64-asan",
@@ -5367,7 +5367,7 @@ luci.builder(
                      "asan"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("zircon-ci-builder"),
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
     name="core_tests-arm64-gcc",
@@ -5413,7 +5413,7 @@ luci.builder(
                      "gcc"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("zircon-ci-builder"),
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
     name="zircon-host-linux",
@@ -5453,7 +5453,7 @@ luci.builder(
                      "gcc"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("zircon-ci-builder"),
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
     name="zircon-host-mac",
@@ -5494,7 +5494,7 @@ luci.builder(
         "variants": ["gcc"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("zircon-ci-builder"),
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
     name="core_tests-x64",
@@ -5540,7 +5540,7 @@ luci.builder(
                      "clang"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("zircon-ci-builder"),
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
     name="core_tests-x64-asan",
@@ -5586,7 +5586,7 @@ luci.builder(
                      "asan"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("zircon-ci-builder"),
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
     name="core_tests-x64-gcc",
@@ -5632,7 +5632,7 @@ luci.builder(
                      "gcc"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("zircon-ci-builder"),
+    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
 )
 luci.builder(
     name="fuchsia-arm64-debug",
@@ -9356,7 +9356,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
-    service_account=fuchsia_infra_account("zircon-try-builder"),
+    service_account=fuchsia_infra_account("fuchsia-try-builder"),
 )
 luci.builder(
     name="core_tests-arm64-asan",
@@ -9392,7 +9392,7 @@ luci.builder(
         "variants": ["host_asan",
                      "asan"],
     },
-    service_account=fuchsia_infra_account("zircon-try-builder"),
+    service_account=fuchsia_infra_account("fuchsia-try-builder"),
 )
 luci.builder(
     name="core_tests-arm64-gcc",
@@ -9428,7 +9428,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
-    service_account=fuchsia_infra_account("zircon-try-builder"),
+    service_account=fuchsia_infra_account("fuchsia-try-builder"),
 )
 luci.builder(
     name="zircon-host-linux",
@@ -9465,7 +9465,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
-    service_account=fuchsia_infra_account("zircon-try-builder"),
+    service_account=fuchsia_infra_account("fuchsia-try-builder"),
 )
 luci.builder(
     name="zircon-host-mac",
@@ -9500,7 +9500,7 @@ luci.builder(
         "tryjob": True,
         "variants": ["gcc"],
     },
-    service_account=fuchsia_infra_account("zircon-try-builder"),
+    service_account=fuchsia_infra_account("fuchsia-try-builder"),
 )
 luci.builder(
     name="core_tests-x64",
@@ -9536,7 +9536,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
-    service_account=fuchsia_infra_account("zircon-try-builder"),
+    service_account=fuchsia_infra_account("fuchsia-try-builder"),
 )
 luci.builder(
     name="core_tests-x64-asan",
@@ -9572,7 +9572,7 @@ luci.builder(
         "variants": ["host_asan",
                      "asan"],
     },
-    service_account=fuchsia_infra_account("zircon-try-builder"),
+    service_account=fuchsia_infra_account("fuchsia-try-builder"),
 )
 luci.builder(
     name="core_tests-x64-gcc",
@@ -9608,7 +9608,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
-    service_account=fuchsia_infra_account("zircon-try-builder"),
+    service_account=fuchsia_infra_account("fuchsia-try-builder"),
 )
 
 
