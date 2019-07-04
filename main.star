@@ -10052,35 +10052,37 @@ bringup()
 
 luci.console_view_entry(
     builder="ci/core_tests-arm64",
-    category="core|arm64",
+    category="core_tests|arm64",
     console_view="fuchsia",
+    short_name="clg",
 )
 luci.console_view_entry(
     builder="ci/core_tests-arm64-asan",
-    category="core|arm64",
+    category="core_tests|arm64",
     console_view="fuchsia",
     short_name="asn",
 )
 luci.console_view_entry(
     builder="ci/core_tests-arm64-gcc",
-    category="core|arm64",
+    category="core_tests|arm64",
     console_view="fuchsia",
     short_name="gcc",
 )
 luci.console_view_entry(
     builder="ci/core_tests-x64",
-    category="core|x64",
+    category="core_tests|x64",
     console_view="fuchsia",
+    short_name="clg",
 )
 luci.console_view_entry(
     builder="ci/core_tests-x64-asan",
-    category="core|x64",
+    category="core_tests|x64",
     console_view="fuchsia",
     short_name="asn",
 )
 luci.console_view_entry(
     builder="ci/core_tests-x64-gcc",
-    category="core|x64",
+    category="core_tests|x64",
     console_view="fuchsia",
     short_name="gcc",
 )
@@ -10448,18 +10450,19 @@ luci.console_view_entry(
 )
 luci.console_view_entry(
     builder="global.ci/core_tests-arm64",
-    category="core|arm64",
+    category="core_tests|arm64",
     console_view="global_ci",
+    short_name="clg",
 )
 luci.console_view_entry(
     builder="global.ci/core_tests-arm64-asan",
-    category="core|arm64",
+    category="core_tests|arm64",
     console_view="global_ci",
     short_name="asn",
 )
 luci.console_view_entry(
     builder="global.ci/core_tests-arm64-gcc",
-    category="core|arm64",
+    category="core_tests|arm64",
     console_view="global_ci",
     short_name="gcc",
 )
@@ -10477,18 +10480,19 @@ luci.console_view_entry(
 )
 luci.console_view_entry(
     builder="global.ci/core_tests-x64",
-    category="core|x64",
+    category="core_tests|x64",
     console_view="global_ci",
+    short_name="clg",
 )
 luci.console_view_entry(
     builder="global.ci/core_tests-x64-asan",
-    category="core|x64",
+    category="core_tests|x64",
     console_view="global_ci",
     short_name="asn",
 )
 luci.console_view_entry(
     builder="global.ci/core_tests-x64-gcc",
-    category="core|x64",
+    category="core_tests|x64",
     console_view="global_ci",
     short_name="gcc",
 )
