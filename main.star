@@ -338,7 +338,7 @@ luci.builder(
         "remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="aemu-mac-x64",
@@ -369,7 +369,7 @@ luci.builder(
         "remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="bloaty-arm64-linux",
@@ -543,7 +543,7 @@ luci.builder(
         "remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="clang-x64-mac",
@@ -583,7 +583,7 @@ luci.builder(
         "remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="cobalt-x64-linux",
@@ -664,7 +664,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="cobalt_prober-x64-debug",
@@ -702,7 +702,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="with 10m interval",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="dart-x64-linux",
@@ -833,7 +833,7 @@ luci.builder(
         "variants": ["host_asan"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="ffmpeg",
@@ -978,7 +978,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration"
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-asan-subbuild",
@@ -1010,7 +1010,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-debug",
@@ -1046,7 +1046,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-debug-build_default",
@@ -1082,7 +1082,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-debug-build_default-subbuild",
@@ -1114,7 +1114,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-debug-clang_ci",
@@ -1142,7 +1142,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-debug-clang_ci-subbuild",
@@ -1173,7 +1173,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-debug-clang_prod",
@@ -1201,7 +1201,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration"
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-debug-clang_prod-subbuild",
@@ -1232,7 +1232,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-debug-flaky",
@@ -1261,7 +1261,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-debug-mac-build_default",
@@ -1288,7 +1288,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-debug-subbuild",
@@ -1320,7 +1320,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="bringup.vim2-asan-subbuild",
@@ -1352,7 +1352,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="bringup.vim2-debug-subbuild",
@@ -1384,7 +1384,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="bringup.vim2-release-subbuild",
@@ -1416,7 +1416,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="core.vim2-debug",
@@ -1445,7 +1445,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="core.vim2-debug-subbuild",
@@ -1477,7 +1477,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="core.vim2-release",
@@ -1506,7 +1506,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="core.vim2-release-subbuild",
@@ -1538,7 +1538,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-fuzz_asan",
@@ -1567,7 +1567,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-fuzz_asan-subbuild",
@@ -1599,7 +1599,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-fuzz_ubsan",
@@ -1628,7 +1628,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-fuzz_ubsan-subbuild",
@@ -1660,7 +1660,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-lto",
@@ -1689,7 +1689,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-lto-subbuild",
@@ -1721,7 +1721,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-profile",
@@ -1750,7 +1750,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-profile-subbuild",
@@ -1782,7 +1782,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-release",
@@ -1818,7 +1818,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-release-clang_ci",
@@ -1846,7 +1846,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-release-clang_prod",
@@ -1874,7 +1874,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-release-flaky",
@@ -1903,7 +1903,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-release-qemu_ssh",
@@ -1933,7 +1933,7 @@ luci.builder(
         "experimental.ssh_into_qemu": True,
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-release-subbuild",
@@ -1965,7 +1965,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-thinlto",
@@ -1997,7 +1997,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-docs-roller",
@@ -2064,7 +2064,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-x64-acts-bt2-dawson_canyon",
@@ -2093,7 +2093,7 @@ luci.builder(
         "testbed": "bt_rf_chamber_nuc_nuc",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-x64-asan",
@@ -2129,7 +2129,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-x64-debug",
@@ -2165,7 +2165,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-x64-debug-acts-bt1-dawson_canyon",
@@ -2194,7 +2194,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-x64-debug-acts-wifi-dawson_canyon",
@@ -2223,7 +2223,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-x64-debug-build_default",
@@ -2259,7 +2259,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-x64-debug-build_default-subbuild",
@@ -2291,7 +2291,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-x64-debug-clang_ci",
@@ -2319,7 +2319,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-x64-debug-clang_prod",
@@ -2347,7 +2347,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-x64-debug-flaky",
@@ -2376,7 +2376,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-x64-debug-mac-build_default",
@@ -2403,7 +2403,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-x64-debug-subbuild",
@@ -2435,7 +2435,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-x64-fuzz_asan",
@@ -2464,7 +2464,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-x64-fuzz_ubsan",
@@ -2493,7 +2493,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-x64-lto",
@@ -2522,7 +2522,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-x64-profile",
@@ -2551,7 +2551,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-x64-release",
@@ -2587,7 +2587,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-x64-release-clang_ci",
@@ -2615,7 +2615,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-x64-release-clang_prod",
@@ -2643,7 +2643,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-x64-release-flaky",
@@ -2672,7 +2672,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-x64-release-qemu_ssh",
@@ -2702,7 +2702,7 @@ luci.builder(
         "experimental.ssh_into_qemu": True,
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-x64-release-subbuild",
@@ -2734,7 +2734,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-x64-thinlto",
@@ -2766,7 +2766,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-x64-thinlto-subbuild",
@@ -2803,7 +2803,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="garnet-arm64-perf-vim2",
@@ -3341,7 +3341,7 @@ luci.builder(
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
     },
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="ovmf-x64",
@@ -4037,7 +4037,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="third-party-rust-licenses",
@@ -4070,7 +4070,7 @@ luci.builder(
         "remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="third_party-linux-x64",
@@ -4103,7 +4103,7 @@ luci.builder(
         "remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="third_party-mac-x64",
@@ -4134,7 +4134,7 @@ luci.builder(
         "remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="tools",
@@ -5148,7 +5148,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="toulouse-x64-release",
@@ -5177,7 +5177,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="vulkan_cts-x64-release",
@@ -5213,7 +5213,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="vulkan_sdk",
@@ -5275,7 +5275,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="core_tests-arm64",
@@ -5321,7 +5321,7 @@ luci.builder(
                      "clang"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="core_tests-arm64-asan",
@@ -5367,7 +5367,7 @@ luci.builder(
                      "asan"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="core_tests-arm64-gcc",
@@ -5413,7 +5413,7 @@ luci.builder(
                      "gcc"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="zircon-host-linux",
@@ -5453,7 +5453,7 @@ luci.builder(
                      "gcc"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="zircon-host-mac",
@@ -5494,7 +5494,7 @@ luci.builder(
         "variants": ["gcc"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="core_tests-x64",
@@ -5540,7 +5540,7 @@ luci.builder(
                      "clang"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="core_tests-x64-asan",
@@ -5586,7 +5586,7 @@ luci.builder(
                      "asan"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="core_tests-x64-gcc",
@@ -5632,7 +5632,7 @@ luci.builder(
                      "gcc"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-debug",
@@ -5661,7 +5661,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-arm64-release",
@@ -5690,7 +5690,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-host-mac",
@@ -5720,7 +5720,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-x64-debug",
@@ -5749,7 +5749,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="fuchsia-x64-release",
@@ -5778,7 +5778,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="garnet-x64-perf-dawson_canyon",
@@ -5826,7 +5826,7 @@ luci.builder(
         "variants": ["host_asan"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="host_prebuilts-x64-linux",
@@ -5954,7 +5954,7 @@ luci.builder(
         "variants": ["host_asan"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="sdk-core-linux",
@@ -6237,7 +6237,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="topaz-arm64-debug",
@@ -6266,7 +6266,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="topaz-arm64-release",
@@ -6295,7 +6295,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="topaz-host-mac",
@@ -6325,7 +6325,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="topaz-licenses",
@@ -6365,7 +6365,7 @@ luci.builder(
         "test_timeout_secs": 1800,
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="topaz-x64-debug",
@@ -6394,7 +6394,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="topaz-x64-perf-dawson_canyon",
@@ -6438,7 +6438,7 @@ luci.builder(
         "test_timeout_secs": 1200,
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="topaz-x64-release",
@@ -6467,7 +6467,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="toulouse-x64-debug",
@@ -6495,7 +6495,7 @@ luci.builder(
         },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="toulouse-x64-release",
@@ -6523,7 +6523,7 @@ luci.builder(
         },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="workstation-x64-release",
@@ -6552,7 +6552,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="core_tests-arm64",
@@ -6589,7 +6589,7 @@ luci.builder(
                      "clang"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="core_tests-arm64-asan",
@@ -6626,7 +6626,7 @@ luci.builder(
                      "asan"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="core_tests-arm64-gcc",
@@ -6663,7 +6663,7 @@ luci.builder(
                      "gcc"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="zircon-host-linux",
@@ -6701,7 +6701,7 @@ luci.builder(
                      "gcc"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="zircon-host-mac",
@@ -6740,7 +6740,7 @@ luci.builder(
         "variants": ["gcc"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="core_tests-x64",
@@ -6777,7 +6777,7 @@ luci.builder(
                      "clang"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="core_tests-x64-asan",
@@ -6814,7 +6814,7 @@ luci.builder(
                      "asan"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="core_tests-x64-gcc",
@@ -6851,7 +6851,7 @@ luci.builder(
                      "gcc"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("fuchsia-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="aemu-linux-x64",
@@ -7133,7 +7133,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="doc-checker",
@@ -7177,7 +7177,7 @@ luci.builder(
         "tryjob": True,
         "variants": ["host_asan"],
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="fuchsia-arm64-asan",
@@ -7206,7 +7206,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="fuchsia-arm64-debug",
@@ -7235,7 +7235,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="fuchsia-arm64-debug-build_default",
@@ -7264,7 +7264,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="fuchsia-arm64-debug-flaky",
@@ -7293,7 +7293,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="fuchsia-arm64-debug-mac-build_default",
@@ -7320,7 +7320,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="core.vim2-debug",
@@ -7349,7 +7349,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="core.vim2-release",
@@ -7378,7 +7378,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="fuchsia-arm64-fuzz_asan",
@@ -7407,7 +7407,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="fuchsia-arm64-fuzz_ubsan",
@@ -7436,7 +7436,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="fuchsia-arm64-release",
@@ -7465,7 +7465,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="fuchsia-arm64-release-flaky",
@@ -7494,7 +7494,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="fuchsia-host-mac",
@@ -7521,7 +7521,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="fuchsia-x64-acts-bt2-dawson_canyon",
@@ -7549,7 +7549,7 @@ luci.builder(
         },
         "testbed": "bt_rf_chamber_nuc_nuc",
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="fuchsia-x64-asan",
@@ -7578,7 +7578,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="fuchsia-x64-debug",
@@ -7607,7 +7607,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="fuchsia-x64-debug-acts-bt1-dawson_canyon",
@@ -7636,7 +7636,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="fuchsia-x64-debug-acts-wifi-dawson_canyon",
@@ -7665,7 +7665,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="fuchsia-x64-debug-build_default",
@@ -7694,7 +7694,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="fuchsia-x64-debug-flaky",
@@ -7723,7 +7723,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="fuchsia-x64-debug-mac-build_default",
@@ -7750,7 +7750,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="fuchsia-x64-fuzz_asan",
@@ -7779,7 +7779,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="fuchsia-x64-fuzz_ubsan",
@@ -7808,7 +7808,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="fuchsia-x64-release",
@@ -7837,7 +7837,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="fuchsia-x64-release-flaky",
@@ -7866,7 +7866,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="garnet-arm64-perf-vim2",
@@ -8578,7 +8578,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="tools",
@@ -9320,7 +9320,7 @@ luci.builder(
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="core_tests-arm64",
@@ -9356,7 +9356,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="core_tests-arm64-asan",
@@ -9392,7 +9392,7 @@ luci.builder(
         "variants": ["host_asan",
                      "asan"],
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="core_tests-arm64-gcc",
@@ -9428,7 +9428,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="zircon-host-linux",
@@ -9465,7 +9465,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="zircon-host-mac",
@@ -9500,7 +9500,7 @@ luci.builder(
         "tryjob": True,
         "variants": ["gcc"],
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="core_tests-x64",
@@ -9536,7 +9536,7 @@ luci.builder(
         "variants": ["host_asan",
                      "clang"],
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="core_tests-x64-asan",
@@ -9572,7 +9572,7 @@ luci.builder(
         "variants": ["host_asan",
                      "asan"],
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="core_tests-x64-gcc",
@@ -9608,7 +9608,7 @@ luci.builder(
         "variants": ["host_asan",
                      "gcc"],
     },
-    service_account=fuchsia_infra_account("fuchsia-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 
 
