@@ -89,9 +89,13 @@ CONSOLE_HEADER = {
                         "fuchsia/global_ci",
                     ]
             }
-        ],
-    "tree_status_host": "fuchsia-stem-status.appspot.com",
+	],
 }
+
+# fuchsia-stem-status dashboard only applies to fuchsia repo
+FUCHSIA_CONSOLE_HEADER = dict(CONSOLE_HEADER)
+FUCHSIA_CONSOLE_HEADER["tree_status_host"] = "fuchsia-stem-status.appspot.com"
+
 CQ_REFS = ["refs/heads/.+"]
 RETRY_CONFIG = cq.retry_config(
     single_quota=1,
@@ -10427,7 +10431,7 @@ luci.gitiles_poller(
 
 luci.console_view(
     name="fuchsia",
-    header=CONSOLE_HEADER,
+    header=FUCHSIA_CONSOLE_HEADER,
     repo="https://fuchsia.googlesource.com/fuchsia/",
     refs=["refs/heads/master"],
     favicon=
@@ -11541,16 +11545,15 @@ luci.cq_tryjob_verifier(
         ".+/[+]/.*\.md", ".+/[+]/garnet/.+", ".+/[+]/peridot/.+",
         ".+/[+].*/docs/.+"
     ])
-cq_group(
-    repos=[
-        "https://fuchsia.googlesource.com/experiences",
-        "https://fuchsia.googlesource.com/third_party/leveldb",
-        "https://fuchsia.googlesource.com/third_party/libc-tests",
-        "https://fuchsia.googlesource.com/third_party/netstack",
-        "https://fuchsia.googlesource.com/third_party/openssh-portable",
-        "https://fuchsia.googlesource.com/third_party/vim"
-    ],
-    tree_status_host="fuchsia-stem-status.appspot.com")
+cq_group(repos=[
+    "https://fuchsia.googlesource.com/experiences",
+    "https://fuchsia.googlesource.com/third_party/leveldb",
+    "https://fuchsia.googlesource.com/third_party/libc-tests",
+    "https://fuchsia.googlesource.com/third_party/netstack",
+    "https://fuchsia.googlesource.com/third_party/openssh-portable",
+    "https://fuchsia.googlesource.com/third_party/vim"
+])
+
 luci.cq_tryjob_verifier(
     builder="try/fuchsia-arm64-debug",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/experiences"),
