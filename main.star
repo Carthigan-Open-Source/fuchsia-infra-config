@@ -4313,33 +4313,6 @@ luci.builder(
     service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
-    name="topaz-arm64-debug-mac-build_default",
-    bucket="ci",
-    caches=[
-        swarming.cache(
-            "go",
-            name="go",
-        ),
-    ],
-    dimensions={
-        "os": "Mac",
-        "pool": "luci.fuchsia.ci",
-    },
-    executable=luci.recipe(name="fuchsia"),
-    execution_timeout=2 * time.hour,
-    properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
-        "spec_remote": "https://fuchsia.googlesource.com/integration",
-    },
-    schedule="triggered",
-    service_account=accounts.FUCHSIA_CI,
-)
-luci.builder(
     name="topaz-arm64-fuzz_asan",
     bucket="ci",
     caches=[
@@ -4788,33 +4761,6 @@ luci.builder(
     },
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
-    properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
-        "spec_remote": "https://fuchsia.googlesource.com/integration",
-    },
-    schedule="triggered",
-    service_account=accounts.FUCHSIA_CI,
-)
-luci.builder(
-    name="topaz-x64-debug-mac-build_default",
-    bucket="ci",
-    caches=[
-        swarming.cache(
-            "go",
-            name="go",
-        ),
-    ],
-    dimensions={
-        "os": "Mac",
-        "pool": "luci.fuchsia.ci",
-    },
-    executable=luci.recipe(name="fuchsia"),
-    execution_timeout=2 * time.hour,
     properties={
         "$recipe_engine/isolated": {
             "server": "https://isolateserver.appspot.com",
@@ -8740,33 +8686,6 @@ luci.builder(
     service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
-    name="topaz-arm64-debug-mac-build_default",
-    bucket="try",
-    caches=[
-        swarming.cache(
-            "go",
-            name="go",
-        ),
-    ],
-    dimensions={
-        "os": "Mac",
-        "pool": "luci.fuchsia.try",
-    },
-    executable=luci.recipe(name="fuchsia"),
-    execution_timeout=90 * time.minute,
-    properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
-        "spec_remote": "https://fuchsia.googlesource.com/integration",
-        "tryjob": True,
-    },
-    service_account=accounts.FUCHSIA_TRY,
-)
-luci.builder(
     name="topaz-arm64-fuzz_asan",
     bucket="try",
     caches=[
@@ -9091,33 +9010,6 @@ luci.builder(
         "cores": "16",
         "cpu": "x86",
         "os": "Linux",
-        "pool": "luci.fuchsia.try",
-    },
-    executable=luci.recipe(name="fuchsia"),
-    execution_timeout=90 * time.minute,
-    properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
-        "spec_remote": "https://fuchsia.googlesource.com/integration",
-        "tryjob": True,
-    },
-    service_account=accounts.FUCHSIA_TRY,
-)
-luci.builder(
-    name="topaz-x64-debug-mac-build_default",
-    bucket="try",
-    caches=[
-        swarming.cache(
-            "go",
-            name="go",
-        ),
-    ],
-    dimensions={
-        "os": "Mac",
         "pool": "luci.fuchsia.try",
     },
     executable=luci.recipe(name="fuchsia"),
@@ -9922,7 +9814,6 @@ luci.gitiles_poller(name="fuchsia-topaz-gitiles-trigger",
                         "ci/topaz-arm64-debug",
                         "ci/topaz-arm64-debug-build_default",
                         "ci/topaz-arm64-debug-flaky",
-                        "ci/topaz-arm64-debug-mac-build_default",
                         "ci/topaz-arm64-fuzz_asan",
                         "ci/topaz-arm64-fuzz_ubsan",
                         "ci/topaz-arm64-lto",
@@ -9937,7 +9828,6 @@ luci.gitiles_poller(name="fuchsia-topaz-gitiles-trigger",
                         "ci/topaz-x64-debug",
                         "ci/topaz-x64-debug-build_default",
                         "ci/topaz-x64-debug-flaky",
-                        "ci/topaz-x64-debug-mac-build_default",
                         "ci/topaz-x64-fuzz_asan",
                         "ci/topaz-x64-fuzz_ubsan",
                         "ci/topaz-x64-lto",
@@ -10267,12 +10157,6 @@ luci.console_view_entry(
     short_name="dflt",
 )
 luci.console_view_entry(
-    builder="ci/topaz-arm64-debug-mac-build_default",
-    category="arm64",
-    console_view="topaz",
-    short_name="mac-dflt",
-)
-luci.console_view_entry(
     builder="ci/topaz-arm64-release",
     category="arm64",
     console_view="topaz",
@@ -10289,12 +10173,6 @@ luci.console_view_entry(
     category="x64",
     console_view="topaz",
     short_name="dflt",
-)
-luci.console_view_entry(
-    builder="ci/topaz-x64-debug-mac-build_default",
-    category="x64",
-    console_view="topaz",
-    short_name="mac-dflt",
 )
 luci.console_view_entry(
     builder="ci/topaz-x64-release",
