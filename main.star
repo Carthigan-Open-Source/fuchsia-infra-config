@@ -36,63 +36,69 @@ luci.recipe.defaults.cipd_version.set("refs/heads/master")
 # Dict encoding of a Header message. For definition see
 # https://chromium.googlesource.com/infra/luci/luci-go/+/master/milo/api/config/project.proto
 CONSOLE_HEADER = {
-    "links": [
-        {
-            "name":
-                "Fuchsia",
-            "links": [{
-                "text": "source",
-                "url": "https://fuchsia.googlesource.com"
-            },
-                      {
-                          "text": "reviews",
-                          "url": "https://fuchsia-review.googlesource.com"
-                      }]
-        },
-        {
-            "name":
-                "Docs",
-            "links": [
-                {
-                    "text":
-                        "main",
-                    "url":
-                        "https://fuchsia.googlesource.com/fuchsia/+/master/docs/README.md",
+    "links":
+        [
+            {
+                "name":
+                    "Fuchsia",
+                "links":
+                    [
+                        {
+                            "text": "source",
+                            "url": "https://fuchsia.googlesource.com"
+                        }, {
+                            "text": "reviews",
+                            "url": "https://fuchsia-review.googlesource.com"
+                        }
+                    ]
+            }, {
+                "name":
+                    "Docs",
+                "links":
+                    [
+                        {
+                            "text":
+                                "main",
+                            "url":
+                                "https://fuchsia.googlesource.com/fuchsia/+/master/docs/README.md",
+                        }, {
+                            "text":
+                                "book",
+                            "url":
+                                "https://fuchsia.googlesource.com/fuchsia/+/HEAD/docs/the-book/README.md",
+                        }, {
+                            "text":
+                                "glossary",
+                            "url":
+                                "https://fuchsia.googlesource.com/fuchsia/+/master/docs/glossary.md",
+                        }
+                    ],
+            }
+        ],
+    "console_groups":
+        [
+            {
+                "title": {
+                    "text": "Fuchsia"
                 },
-                {
-                    "text":
-                        "book",
-                    "url":
-                        "https://fuchsia.googlesource.com/fuchsia/+/HEAD/docs/the-book/README.md",
-                },
-                {
-                    "text":
-                        "glossary",
-                    "url":
-                        "https://fuchsia.googlesource.com/fuchsia/+/master/docs/glossary.md",
-                }
-            ],
-        }
-    ],
-    "console_groups": [{
-        "title": {
-            "text": "Fuchsia"
-        },
-        "console_ids": [
-            "fuchsia/fuchsia",
-            "fuchsia/experiences",
-            "fuchsia/topaz",
-            "fuchsia/global_ci",
-        ]
-    }],
+                "console_ids":
+                    [
+                        "fuchsia/fuchsia",
+                        "fuchsia/experiences",
+                        "fuchsia/topaz",
+                        "fuchsia/global_ci",
+                    ]
+            }
+        ],
     "tree_status_host": "fuchsia-stem-status.appspot.com",
 }
 CQ_REFS = ["refs/heads/.+"]
-RETRY_CONFIG = cq.retry_config(single_quota=1,
-                               global_quota=2,
-                               failure_weight=1,
-                               transient_failure_weight=1,
-                               timeout_weight=1)
+RETRY_CONFIG = cq.retry_config(
+    single_quota=1,
+    global_quota=2,
+    failure_weight=1,
+    transient_failure_weight=1,
+    timeout_weight=1)
 
 LOCATION_REGEXP_MARKDOWN = r".+/[+]/.*\.md"
 LOCATION_REGEXP_GARNET = r".+/[+]/garnet/.+"
@@ -142,19 +148,20 @@ def cq_group_name(repo_url):
 
 
 def cq_group(repos, tree_status_host=None):
-    luci.cq_group(name=cq_group_name(repos[0]),
-                  retry_config=RETRY_CONFIG,
-                  tree_status_host=tree_status_host,
-                  watch=[cq.refset(repo,
-                                   refs=CQ_REFS) for repo in repos])
+    luci.cq_group(
+        name=cq_group_name(repos[0]),
+        retry_config=RETRY_CONFIG,
+        tree_status_host=tree_status_host,
+        watch=[cq.refset(repo, refs=CQ_REFS) for repo in repos])
 
 
-def bringup_builders(name,
-                     builder_groups,
-                     console_short_name=None,
-                     console_subcategory=None,
-                     cq=True,
-                     execution_timeout=time.hour):
+def bringup_builders(
+        name,
+        builder_groups,
+        console_short_name=None,
+        console_subcategory=None,
+        cq=True,
+        execution_timeout=time.hour):
     """For each bucket creates a builder view entry and trigger.
 
     Args:
@@ -216,92 +223,101 @@ def bringup_builders(name,
                     cq_group=cq_group_name(builder_group.triggering_repo),
                     location_regexp_exclude=LOCATION_REGEXP_EXCLUDE_ZIRCON)
             elif not is_try_bucket:
-                luci.gitiles_poller(name="fuchsia-fuchsia-gitiles-trigger",
-                                    bucket=builder_group.bucket,
-                                    refs=builder_group.triggering_refs,
-                                    repo=builder_group.triggering_repo,
-                                    triggers=[absolute_name])
+                luci.gitiles_poller(
+                    name="fuchsia-fuchsia-gitiles-trigger",
+                    bucket=builder_group.bucket,
+                    refs=builder_group.triggering_refs,
+                    repo=builder_group.triggering_repo,
+                    triggers=[absolute_name])
 
 
 # End helpers and constants. Below we actually generate the config.
 
 lucicfg.config(fail_on_warnings=True)
 
-luci.project(name="fuchsia",
-             acls=[
-                 acl.entry(roles=[
-                     acl.BUILDBUCKET_READER,
-                     acl.LOGDOG_READER,
-                     acl.SCHEDULER_READER,
-                 ],
-                           groups=["all"]),
-                 acl.entry(roles=[acl.PROJECT_CONFIGS_READER],
-                           groups=["all"]),
-                 acl.entry(roles=[acl.SCHEDULER_OWNER],
-                           groups=["project-fuchsia-admins"]),
-                 acl.entry(roles=[acl.CQ_COMMITTER],
-                           groups=["project-fuchsia-committers"]),
-                 acl.entry(roles=[acl.CQ_DRY_RUNNER],
-                           groups=["project-fuchsia-tryjob-access"]),
-                 acl.entry(roles=[acl.LOGDOG_WRITER],
-                           groups=["luci-logdog-fuchsia-writers"]),
-             ],
-             buildbucket="cr-buildbucket.appspot.com",
-             logdog="luci-logdog.appspot.com",
-             milo="luci-milo.appspot.com",
-             notify="luci-notify.appspot.com",
-             scheduler="luci-scheduler.appspot.com",
-             swarming=SWARMING_HOST)
+luci.project(
+    name="fuchsia",
+    acls=[
+        acl.entry(
+            roles=[
+                acl.BUILDBUCKET_READER,
+                acl.LOGDOG_READER,
+                acl.SCHEDULER_READER,
+            ],
+            groups=["all"]),
+        acl.entry(roles=[acl.PROJECT_CONFIGS_READER], groups=["all"]),
+        acl.entry(
+            roles=[acl.SCHEDULER_OWNER], groups=["project-fuchsia-admins"]),
+        acl.entry(
+            roles=[acl.CQ_COMMITTER], groups=["project-fuchsia-committers"]),
+        acl.entry(
+            roles=[acl.CQ_DRY_RUNNER],
+            groups=["project-fuchsia-tryjob-access"]),
+        acl.entry(
+            roles=[acl.LOGDOG_WRITER], groups=["luci-logdog-fuchsia-writers"]),
+    ],
+    buildbucket="cr-buildbucket.appspot.com",
+    logdog="luci-logdog.appspot.com",
+    milo="luci-milo.appspot.com",
+    notify="luci-notify.appspot.com",
+    scheduler="luci-scheduler.appspot.com",
+    swarming=SWARMING_HOST)
 
 luci.cq(submit_max_burst=4, submit_burst_delay=8 * time.minute)
 
 # Local post-submit
-luci.bucket(name="ci",
-            acls=[
-                acl.entry(
-                    roles=[acl.BUILDBUCKET_TRIGGERER,
-                           acl.SCHEDULER_TRIGGERER],
-                    users=[
-                        accounts.FUCHSIA_CI,
-                        accounts.FUCHSIA_PROD,
-                        accounts.INFRA_CI,
-                        accounts.LUCI_SCHEDULER,
-                        accounts.TOOLS_CI,
-                    ]),
-                acl.entry(roles=[acl.SCHEDULER_OWNER],
-                          groups=["mdb/fuchsia-toolchain-team"]),
-            ])
+luci.bucket(
+    name="ci",
+    acls=[
+        acl.entry(
+            roles=[acl.BUILDBUCKET_TRIGGERER, acl.SCHEDULER_TRIGGERER],
+            users=[
+                accounts.FUCHSIA_CI,
+                accounts.FUCHSIA_PROD,
+                accounts.INFRA_CI,
+                accounts.LUCI_SCHEDULER,
+                accounts.TOOLS_CI,
+            ]),
+        acl.entry(
+            roles=[acl.SCHEDULER_OWNER], groups=["mdb/fuchsia-toolchain-team"]),
+    ])
 # Global (based on //integration) post-submit
-luci.bucket(name="global.ci",
-            acls=[
-                acl.entry(roles=[acl.BUILDBUCKET_TRIGGERER],
-                          users=[
-                              accounts.INFRA_CI,
-                              accounts.LUCI_SCHEDULER,
-                          ])
+luci.bucket(
+    name="global.ci",
+    acls=[
+        acl.entry(
+            roles=[acl.BUILDBUCKET_TRIGGERER],
+            users=[
+                accounts.INFRA_CI,
+                accounts.LUCI_SCHEDULER,
             ])
+    ])
 # Used to build prebuilts
-luci.bucket(name="prod",
-            acls=[
-                acl.entry(roles=[acl.BUILDBUCKET_TRIGGERER],
-                          users=[
-                              accounts.FUCHSIA_PROD,
-                              accounts.LUCI_SCHEDULER,
-                          ]),
-                acl.entry(roles=[acl.SCHEDULER_OWNER],
-                          groups=["mdb/fuchsia-toolchain-team"]),
-            ])
+luci.bucket(
+    name="prod",
+    acls=[
+        acl.entry(
+            roles=[acl.BUILDBUCKET_TRIGGERER],
+            users=[
+                accounts.FUCHSIA_PROD,
+                accounts.LUCI_SCHEDULER,
+            ]),
+        acl.entry(
+            roles=[acl.SCHEDULER_OWNER], groups=["mdb/fuchsia-toolchain-team"]),
+    ])
 # Local presubmit
-luci.bucket(name="try",
-            acls=[
-                acl.entry(roles=[acl.BUILDBUCKET_TRIGGERER],
-                          users=[
-                              accounts.FUCHSIA_PROD,
-                              accounts.INFRA_TRY,
-                              accounts.TOOLS_CI,
-                          ],
-                          groups=["project-fuchsia-tryjob-access"])
-            ])
+luci.bucket(
+    name="try",
+    acls=[
+        acl.entry(
+            roles=[acl.BUILDBUCKET_TRIGGERER],
+            users=[
+                accounts.FUCHSIA_PROD,
+                accounts.INFRA_TRY,
+                accounts.TOOLS_CI,
+            ],
+            groups=["project-fuchsia-tryjob-access"])
+    ])
 
 luci.logdog(gs_bucket="fuchsia-logdog")
 
@@ -325,12 +341,14 @@ luci.builder(
     executable=luci.recipe(name="aemu"),
     execution_timeout=1 * time.hour,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -356,12 +374,14 @@ luci.builder(
     executable=luci.recipe(name="aemu"),
     execution_timeout=1 * time.hour,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -389,12 +409,14 @@ luci.builder(
     executable=luci.recipe(name="bloaty"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -423,12 +445,14 @@ luci.builder(
     executable=luci.recipe(name="bloaty"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -455,12 +479,14 @@ luci.builder(
     executable=luci.recipe(name="bloaty"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -489,12 +515,14 @@ luci.builder(
     executable=luci.recipe(name="breakpad_tools"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "cipd_target": "linux-amd64",
@@ -529,12 +557,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -569,12 +599,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -606,18 +638,19 @@ luci.builder(
         luci.notifier(
             name="cobalt_prober-x64-debug-notifier",
             on_failure=True,
-            notified_by=["ci/cobalt_prober-x64-debug",
-                         "ci/cobalt-x64-linux"],
+            notified_by=["ci/cobalt_prober-x64-debug", "ci/cobalt-x64-linux"],
             notify_emails=["cobalt-alerts@google.com"],
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "x64",
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
@@ -655,12 +688,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -687,18 +722,19 @@ luci.builder(
         luci.notifier(
             name="cobalt_prober-x64-debug-notifier",
             on_failure=True,
-            notified_by=["ci/cobalt_prober-x64-debug",
-                         "ci/cobalt-x64-linux"],
+            notified_by=["ci/cobalt_prober-x64-debug", "ci/cobalt-x64-linux"],
             notify_emails=["cobalt-alerts@google.com"],
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="with 10m interval",
@@ -728,12 +764,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -741,9 +779,10 @@ luci.builder(
         "remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    triggering_policy=scheduler.policy(kind=scheduler.GREEDY_BATCHING_KIND,
-                                       max_concurrent_invocations=2,
-                                       max_batch_size=1),
+    triggering_policy=scheduler.policy(
+        kind=scheduler.GREEDY_BATCHING_KIND,
+        max_concurrent_invocations=2,
+        max_batch_size=1),
     service_account=fuchsia_infra_account("tools-ci-builder"),
 )
 luci.builder(
@@ -770,12 +809,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -783,9 +824,10 @@ luci.builder(
         "remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    triggering_policy=scheduler.policy(kind=scheduler.GREEDY_BATCHING_KIND,
-                                       max_concurrent_invocations=2,
-                                       max_batch_size=1),
+    triggering_policy=scheduler.policy(
+        kind=scheduler.GREEDY_BATCHING_KIND,
+        max_concurrent_invocations=2,
+        max_batch_size=1),
     service_account=fuchsia_infra_account("tools-ci-builder"),
 )
 luci.builder(
@@ -806,12 +848,14 @@ luci.builder(
     executable=luci.recipe(name="doc_checker"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.packages": ["//bundles/buildbot:core"],
         "build.product": "products/core.gni",
         "build.run_tests": True,
@@ -853,12 +897,14 @@ luci.builder(
     executable=luci.recipe(name="ffmpeg"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -889,24 +935,24 @@ luci.builder(
         "$kitchen": {
             "firebase_auth": True,
         },
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
-        "generators": ["rustdoc",
-                       "dartdoc"],
+        "generators": ["rustdoc", "dartdoc"],
         "project": "integration",
         "manifest": "topaz/topaz",
         "remote": "https://fuchsia.googlesource.com/integration",
         "target": "x64",
         "build_type": "release",
-        "packages": ["//topaz/bundles:buildbot",
-                     "//bundles:kitchen_sink"],
+        "packages": ["//topaz/bundles:buildbot", "//bundles:kitchen_sink"],
     },
     schedule="triggered",
     service_account=fuchsia_infra_account("firebase-hosting-deployer"),
@@ -929,12 +975,14 @@ luci.builder(
     executable=luci.recipe(name="fonts"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -969,12 +1017,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration"
     },
     schedule="triggered",
@@ -998,12 +1048,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -1037,12 +1089,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -1073,12 +1127,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -1102,12 +1158,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -1133,12 +1191,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -1161,12 +1221,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -1192,12 +1254,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration"
     },
     schedule="triggered",
@@ -1220,12 +1284,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -1252,12 +1318,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -1279,12 +1347,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=2 * time.hour,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -1308,12 +1378,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -1340,12 +1412,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -1372,12 +1446,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -1404,12 +1480,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -1436,12 +1514,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -1465,12 +1545,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -1497,12 +1579,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -1526,12 +1610,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -1558,12 +1644,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -1587,12 +1675,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -1619,12 +1709,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -1648,12 +1740,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -1680,12 +1774,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -1709,12 +1805,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -1741,12 +1839,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=2 * time.hour,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -1770,12 +1870,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=2 * time.hour,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -1809,12 +1911,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -1837,12 +1941,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -1865,12 +1971,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -1894,12 +2002,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -1923,12 +2033,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "experimental.ssh_into_qemu": True,
     },
@@ -1953,12 +2065,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -1975,9 +2089,8 @@ luci.builder(
             "go",
             name="go",
         ),
-        swarming.cache("thinlto",
-                       name="thinlto",
-                       wait_for_warm_cache=2 * time.minute),
+        swarming.cache(
+            "thinlto", name="thinlto", wait_for_warm_cache=2 * time.minute),
     ],
     dimensions={
         "cores": "16",
@@ -1988,12 +2101,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -2017,12 +2132,14 @@ luci.builder(
     executable=luci.recipe(name="docs_roller"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "do_zircon": True,
@@ -2055,12 +2172,14 @@ luci.builder(
         "$infra/goma": {
             "local_output_cache": True,
         },
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -2084,12 +2203,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia_connectivity_hacky"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "testbed": "bt_rf_chamber_nuc_nuc",
     },
     schedule="triggered",
@@ -2120,12 +2241,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -2156,12 +2279,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -2185,12 +2310,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -2214,12 +2341,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=19 * time.hour,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -2250,12 +2379,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -2279,12 +2410,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -2310,12 +2443,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -2338,12 +2473,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -2367,12 +2504,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -2394,12 +2533,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=2 * time.hour,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -2423,12 +2564,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -2455,12 +2598,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -2484,12 +2629,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -2513,12 +2660,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -2542,12 +2691,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=2 * time.hour,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -2578,12 +2729,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -2606,12 +2759,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -2634,12 +2789,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -2663,12 +2820,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -2692,12 +2851,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "experimental.ssh_into_qemu": True,
     },
@@ -2722,12 +2883,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -2744,9 +2907,8 @@ luci.builder(
             "go",
             name="go",
         ),
-        swarming.cache("thinlto",
-                       name="thinlto",
-                       wait_for_warm_cache=2 * time.minute),
+        swarming.cache(
+            "thinlto", name="thinlto", wait_for_warm_cache=2 * time.minute),
     ],
     dimensions={
         "cores": "16",
@@ -2757,12 +2919,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -2776,9 +2940,8 @@ luci.builder(
             "go",
             name="go",
         ),
-        swarming.cache("thinlto",
-                       name="thinlto",
-                       wait_for_warm_cache=2 * time.minute),
+        swarming.cache(
+            "thinlto", name="thinlto", wait_for_warm_cache=2 * time.minute),
     ],
     dimensions={
         "cores": "16",
@@ -2789,12 +2952,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia/build"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.build_type": "thinlto",
         "build_type": "thinlto",
         "checkout.project": "integration",
@@ -2823,12 +2988,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia_perf"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "benchmarks_package": "garnet_benchmarks",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
@@ -2880,12 +3047,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "benchmarks_package": "garnet_benchmarks",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
@@ -2936,12 +3105,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -2976,12 +3147,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -3009,12 +3182,14 @@ luci.builder(
     executable=luci.recipe(name="go_toolchain"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.manifest": "third_party/go",
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
@@ -3051,12 +3226,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.manifest": "third_party/go",
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
@@ -3091,12 +3268,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.manifest": "third_party/go",
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
@@ -3126,12 +3305,14 @@ luci.builder(
     executable=luci.recipe(name="infra"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -3160,12 +3341,14 @@ luci.builder(
     executable=luci.recipe(name="jiri"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -3201,12 +3384,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -3229,12 +3414,14 @@ luci.builder(
     executable=luci.recipe(name="llvm"),
     execution_timeout=5 * time.hour,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -3262,12 +3449,14 @@ luci.builder(
     executable=luci.recipe(name="llvm"),
     execution_timeout=5 * time.hour,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -3295,12 +3484,14 @@ luci.builder(
     executable=luci.recipe(name="llvm"),
     execution_timeout=5 * time.hour,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -3328,12 +3519,14 @@ luci.builder(
     executable=luci.recipe(name="llvm_test_suite"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -3361,12 +3554,14 @@ luci.builder(
     executable=luci.recipe(name="ovmf"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -3394,12 +3589,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia_perf"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "benchmarks_package": "fuchsia_benchmarks",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
@@ -3450,12 +3647,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "benchmarks_package": "fuchsia_benchmarks",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
@@ -3499,12 +3698,14 @@ luci.builder(
     executable=luci.recipe(name="qemu"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -3533,12 +3734,14 @@ luci.builder(
     executable=luci.recipe(name="qemu"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -3565,12 +3768,14 @@ luci.builder(
     executable=luci.recipe(name="qemu"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -3604,12 +3809,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -3643,12 +3850,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -3676,22 +3885,24 @@ luci.builder(
     executable=luci.recipe(name="sdk"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "cipd_root": "fuchsia",
         "gcs_bucket": "fuchsia",
         "manifest": "flower",
-        "ninja_targets": [
-            "sdk/archive/core.tar.gz",
-            "sdk/archive/fuchsia_dart.tar.gz",
-            "sdk/archive/modular_testing.tar.gz"
-        ],
+        "ninja_targets":
+            [
+                "sdk/archive/core.tar.gz", "sdk/archive/fuchsia_dart.tar.gz",
+                "sdk/archive/modular_testing.tar.gz"
+            ],
         "packages": ["//topaz/packages/sdk:topaz"],
         "product": "products/core.gni",
         "project": "integration",
@@ -3718,22 +3929,24 @@ luci.builder(
     executable=luci.recipe(name="sdk"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "cipd_root": "fuchsia",
         "gcs_bucket": "fuchsia",
         "manifest": "flower",
-        "ninja_targets": [
-            "sdk/archive/core.tar.gz",
-            "sdk/archive/fuchsia_dart.tar.gz",
-            "sdk/archive/modular_testing.tar.gz"
-        ],
+        "ninja_targets":
+            [
+                "sdk/archive/core.tar.gz", "sdk/archive/fuchsia_dart.tar.gz",
+                "sdk/archive/modular_testing.tar.gz"
+            ],
         "packages": ["//topaz/packages/sdk:topaz"],
         "product": "products/core.gni",
         "project": "integration",
@@ -3763,23 +3976,25 @@ luci.builder(
     execution_timeout=90 * time.minute,
     priority=20,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "arm64",
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "cipd_root": "fuchsia",
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
-        "ninja_targets": [
-            "sdk/archive/core.tar.gz",
-            "sdk/archive/fuchsia_dart.tar.gz",
-            "sdk/archive/modular_testing.tar.gz"
-        ],
+        "ninja_targets":
+            [
+                "sdk/archive/core.tar.gz", "sdk/archive/fuchsia_dart.tar.gz",
+                "sdk/archive/modular_testing.tar.gz"
+            ],
         "packages": ["//topaz/packages/sdk:topaz"],
         "product": "products/core.gni",
         "project": "integration",
@@ -3807,23 +4022,25 @@ luci.builder(
     execution_timeout=90 * time.minute,
     priority=20,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "arm64",
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "cipd_root": "fuchsia",
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
-        "ninja_targets": [
-            "sdk/archive/core.tar.gz",
-            "sdk/archive/fuchsia_dart.tar.gz",
-            "sdk/archive/modular_testing.tar.gz"
-        ],
+        "ninja_targets":
+            [
+                "sdk/archive/core.tar.gz", "sdk/archive/fuchsia_dart.tar.gz",
+                "sdk/archive/modular_testing.tar.gz"
+            ],
         "packages": ["//topaz/packages/sdk:topaz"],
         "product": "products/core.gni",
         "project": "integration",
@@ -3853,23 +4070,25 @@ luci.builder(
     execution_timeout=90 * time.minute,
     priority=20,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "x64",
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "cipd_root": "fuchsia",
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
-        "ninja_targets": [
-            "sdk/archive/core.tar.gz",
-            "sdk/archive/fuchsia_dart.tar.gz",
-            "sdk/archive/modular_testing.tar.gz"
-        ],
+        "ninja_targets":
+            [
+                "sdk/archive/core.tar.gz", "sdk/archive/fuchsia_dart.tar.gz",
+                "sdk/archive/modular_testing.tar.gz"
+            ],
         "packages": ["//topaz/packages/sdk:topaz"],
         "product": "products/core.gni",
         "project": "integration",
@@ -3897,23 +4116,25 @@ luci.builder(
     execution_timeout=90 * time.minute,
     priority=20,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "x64",
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "cipd_root": "fuchsia",
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
-        "ninja_targets": [
-            "sdk/archive/core.tar.gz",
-            "sdk/archive/fuchsia_dart.tar.gz",
-            "sdk/archive/modular_testing.tar.gz"
-        ],
+        "ninja_targets":
+            [
+                "sdk/archive/core.tar.gz", "sdk/archive/fuchsia_dart.tar.gz",
+                "sdk/archive/modular_testing.tar.gz"
+            ],
         "packages": ["//topaz/packages/sdk:topaz"],
         "product": "products/core.gni",
         "project": "integration",
@@ -3942,22 +4163,24 @@ luci.builder(
     executable=luci.recipe(name="sdk"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "cipd_root": "fuchsia",
         "gcs_bucket": "fuchsia",
         "manifest": "flower",
-        "ninja_targets": [
-            "sdk/archive/core.tar.gz",
-            "sdk/archive/fuchsia_dart.tar.gz",
-            "sdk/archive/modular_testing.tar.gz"
-        ],
+        "ninja_targets":
+            [
+                "sdk/archive/core.tar.gz", "sdk/archive/fuchsia_dart.tar.gz",
+                "sdk/archive/modular_testing.tar.gz"
+            ],
         "packages": ["//topaz/packages/sdk:topaz"],
         "product": "products/core.gni",
         "project": "integration",
@@ -3984,22 +4207,24 @@ luci.builder(
     executable=luci.recipe(name="sdk"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "cipd_root": "fuchsia",
         "gcs_bucket": "fuchsia",
         "manifest": "flower",
-        "ninja_targets": [
-            "sdk/archive/core.tar.gz",
-            "sdk/archive/fuchsia_dart.tar.gz",
-            "sdk/archive/modular_testing.tar.gz"
-        ],
+        "ninja_targets":
+            [
+                "sdk/archive/core.tar.gz", "sdk/archive/fuchsia_dart.tar.gz",
+                "sdk/archive/modular_testing.tar.gz"
+            ],
         "packages": ["//topaz/packages/sdk:topaz"],
         "product": "products/core.gni",
         "project": "integration",
@@ -4028,12 +4253,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -4057,12 +4284,14 @@ luci.builder(
     executable=luci.recipe(name="third_party_rust_licenses"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -4090,12 +4319,14 @@ luci.builder(
     executable=luci.recipe(name="third_party"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -4121,12 +4352,14 @@ luci.builder(
     executable=luci.recipe(name="third_party"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -4154,28 +4387,31 @@ luci.builder(
     executable=luci.recipe(name="tools"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
         "manifest": "manifest",
-        "packages": [
-            "fuchsia.googlesource.com/tools/cmd/bloatalyzer",
-            "fuchsia.googlesource.com/tools/cmd/botanist",
-            "fuchsia.googlesource.com/tools/cmd/covargs",
-            "fuchsia.googlesource.com/tools/cmd/dump_breakpad_symbols",
-            "fuchsia.googlesource.com/tools/cmd/gndoc",
-            "fuchsia.googlesource.com/tools/cmd/health_checker",
-            "fuchsia.googlesource.com/tools/cmd/ninjatrace",
-            "fuchsia.googlesource.com/tools/cmd/symbolize",
-            "fuchsia.googlesource.com/tools/cmd/testrunner",
-            "fuchsia.googlesource.com/tools/cmd/testsharder"
-        ],
+        "packages":
+            [
+                "fuchsia.googlesource.com/tools/cmd/bloatalyzer",
+                "fuchsia.googlesource.com/tools/cmd/botanist",
+                "fuchsia.googlesource.com/tools/cmd/covargs",
+                "fuchsia.googlesource.com/tools/cmd/dump_breakpad_symbols",
+                "fuchsia.googlesource.com/tools/cmd/gndoc",
+                "fuchsia.googlesource.com/tools/cmd/health_checker",
+                "fuchsia.googlesource.com/tools/cmd/ninjatrace",
+                "fuchsia.googlesource.com/tools/cmd/symbolize",
+                "fuchsia.googlesource.com/tools/cmd/testrunner",
+                "fuchsia.googlesource.com/tools/cmd/testsharder"
+            ],
         "project": "tools",
         "remote": "https://fuchsia.googlesource.com/tools",
     },
@@ -4200,12 +4436,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -4236,12 +4474,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -4272,12 +4512,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -4301,12 +4543,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -4330,12 +4574,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -4359,12 +4605,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -4388,12 +4636,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=2 * time.hour,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -4417,12 +4667,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia_perf"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "benchmarks_package": "topaz_benchmarks",
         "board": "topaz/boards/arm64.gni",
         "build.build_type": "release",
@@ -4463,12 +4715,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=2 * time.hour,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -4499,12 +4753,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -4528,12 +4784,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -4547,9 +4805,8 @@ luci.builder(
             "go",
             name="go",
         ),
-        swarming.cache("thinlto",
-                       name="thinlto",
-                       wait_for_warm_cache=2 * time.minute),
+        swarming.cache(
+            "thinlto", name="thinlto", wait_for_warm_cache=2 * time.minute),
     ],
     dimensions={
         "cores": "16",
@@ -4560,12 +4817,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=2 * time.hour,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -4590,12 +4849,14 @@ luci.builder(
         "$infra/goma": {
             "local_output_cache": True,
         },
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -4619,12 +4880,14 @@ luci.builder(
     executable=luci.recipe(name="licenses"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.run_tests": True,
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
@@ -4661,12 +4924,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -4697,12 +4962,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -4733,12 +5000,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -4762,12 +5031,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -4791,12 +5062,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -4820,12 +5093,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -4849,12 +5124,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=2 * time.hour,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -4885,12 +5162,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "benchmarks_package": "topaz_benchmarks",
         "board": "topaz/boards/x64.gni",
         "build.build_type": "release",
@@ -4931,12 +5210,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=2 * time.hour,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -4967,12 +5248,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -4996,12 +5279,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -5025,12 +5310,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     service_account=accounts.FUCHSIA_CI,
@@ -5043,9 +5330,8 @@ luci.builder(
             "go",
             name="go",
         ),
-        swarming.cache("thinlto",
-                       name="thinlto",
-                       wait_for_warm_cache=2 * time.minute),
+        swarming.cache(
+            "thinlto", name="thinlto", wait_for_warm_cache=2 * time.minute),
     ],
     dimensions={
         "cores": "16",
@@ -5056,12 +5342,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=2 * time.hour,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -5085,12 +5373,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -5114,12 +5404,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -5150,12 +5442,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -5179,12 +5473,14 @@ luci.builder(
     executable=luci.recipe(name="vulkan_sdk"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
         "gcs_bucket": "fuchsia-build",
@@ -5212,12 +5508,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -5248,12 +5546,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "arm64",
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
@@ -5263,8 +5563,7 @@ luci.builder(
         "remote": "https://fuchsia.googlesource.com/integration",
         "run_tests": True,
         "target": "arm64",
-        "variants": ["host_asan",
-                     "clang"],
+        "variants": ["host_asan", "clang"],
     },
     schedule="triggered",
     service_account=accounts.FUCHSIA_CI,
@@ -5294,12 +5593,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "arm64",
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
@@ -5309,8 +5610,7 @@ luci.builder(
         "remote": "https://fuchsia.googlesource.com/integration",
         "run_tests": True,
         "target": "arm64",
-        "variants": ["host_asan",
-                     "asan"],
+        "variants": ["host_asan", "asan"],
     },
     schedule="triggered",
     service_account=accounts.FUCHSIA_CI,
@@ -5340,12 +5640,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "arm64",
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
@@ -5355,8 +5657,7 @@ luci.builder(
         "remote": "https://fuchsia.googlesource.com/integration",
         "run_tests": True,
         "target": "arm64",
-        "variants": ["host_asan",
-                     "gcc"],
+        "variants": ["host_asan", "gcc"],
     },
     schedule="triggered",
     service_account=accounts.FUCHSIA_CI,
@@ -5379,12 +5680,14 @@ luci.builder(
     executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "x64",
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
@@ -5395,8 +5698,7 @@ luci.builder(
         "run_host_tests": True,
         "run_tests": False,
         "target": "x64",
-        "variants": ["host_asan",
-                     "gcc"],
+        "variants": ["host_asan", "gcc"],
     },
     schedule="triggered",
     service_account=accounts.FUCHSIA_CI,
@@ -5421,12 +5723,14 @@ luci.builder(
         "$infra/goma": {
             "local_output_cache": True,
         },
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "x64",
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
@@ -5467,12 +5771,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "x64",
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
@@ -5482,8 +5788,7 @@ luci.builder(
         "remote": "https://fuchsia.googlesource.com/integration",
         "run_tests": True,
         "target": "x64",
-        "variants": ["host_asan",
-                     "clang"],
+        "variants": ["host_asan", "clang"],
     },
     schedule="triggered",
     service_account=accounts.FUCHSIA_CI,
@@ -5513,12 +5818,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "x64",
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
@@ -5528,8 +5835,7 @@ luci.builder(
         "remote": "https://fuchsia.googlesource.com/integration",
         "run_tests": True,
         "target": "x64",
-        "variants": ["host_asan",
-                     "asan"],
+        "variants": ["host_asan", "asan"],
     },
     schedule="triggered",
     service_account=accounts.FUCHSIA_CI,
@@ -5559,12 +5865,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "x64",
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
@@ -5574,8 +5882,7 @@ luci.builder(
         "remote": "https://fuchsia.googlesource.com/integration",
         "run_tests": True,
         "target": "x64",
-        "variants": ["host_asan",
-                     "gcc"],
+        "variants": ["host_asan", "gcc"],
     },
     schedule="triggered",
     service_account=accounts.FUCHSIA_CI,
@@ -5598,12 +5905,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -5627,12 +5936,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -5657,12 +5968,14 @@ luci.builder(
         "$infra/goma": {
             "local_output_cache": True,
         },
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -5686,12 +5999,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -5715,12 +6030,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -5744,12 +6061,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia_perf"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "benchmarks_package": "garnet_benchmarks",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
@@ -5792,24 +6111,24 @@ luci.builder(
     executable=luci.recipe(name="prebuilt_host_tool"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "cipd_pkg_prefix": "fuchsia/tools",
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
-        "ninja_targets": [
-            "tools/json_validator",
-            "host_x64/banjo_bin",
-            "zircon/tools-linux-arm64"
-        ],
-        "packages": [
-            "//build/packages:json_validator",
-            "//garnet/packages/prod:banjo"
-        ],
+        "ninja_targets":
+            [
+                "tools/json_validator", "host_x64/banjo_bin",
+                "zircon/tools-linux-arm64"
+            ],
+        "packages":
+            ["//build/packages:json_validator", "//garnet/packages/prod:banjo"],
         "product": "products/core.gni",
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
@@ -5833,21 +6152,20 @@ luci.builder(
     executable=luci.recipe(name="prebuilt_host_tool"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "cipd_pkg_prefix": "fuchsia/tools",
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
-        "ninja_targets": ["tools/json_validator",
-                          "host_x64/banjo_bin"],
-        "packages": [
-            "//build/packages:json_validator",
-            "//garnet/packages/prod:banjo"
-        ],
+        "ninja_targets": ["tools/json_validator", "host_x64/banjo_bin"],
+        "packages":
+            ["//build/packages:json_validator", "//garnet/packages/prod:banjo"],
         "product": "products/core.gni",
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/integration",
@@ -5873,12 +6191,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia_perf"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "benchmarks_package": "fuchsia_benchmarks",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
@@ -5920,20 +6240,22 @@ luci.builder(
     executable=luci.recipe(name="sdk"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "cipd_root": "fuchsia",
         "gcs_bucket": "fuchsia",
         "manifest": "flower",
-        "ninja_targets": [
-            "sdk/archive/core.tar.gz",
-            "sdk/archive/fuchsia_dart.tar.gz",
-            "sdk/archive/modular_testing.tar.gz"
-        ],
+        "ninja_targets":
+            [
+                "sdk/archive/core.tar.gz", "sdk/archive/fuchsia_dart.tar.gz",
+                "sdk/archive/modular_testing.tar.gz"
+            ],
         "packages": ["//topaz/packages/sdk:topaz"],
         "product": "products/core.gni",
         "project": "integration",
@@ -5960,20 +6282,22 @@ luci.builder(
     executable=luci.recipe(name="sdk"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "cipd_root": "fuchsia",
         "gcs_bucket": "fuchsia",
         "manifest": "flower",
-        "ninja_targets": [
-            "sdk/archive/core.tar.gz",
-            "sdk/archive/fuchsia_dart.tar.gz",
-            "sdk/archive/modular_testing.tar.gz"
-        ],
+        "ninja_targets":
+            [
+                "sdk/archive/core.tar.gz", "sdk/archive/fuchsia_dart.tar.gz",
+                "sdk/archive/modular_testing.tar.gz"
+            ],
         "packages": ["//topaz/packages/sdk:topaz"],
         "product": "products/core.gni",
         "project": "integration",
@@ -6003,21 +6327,23 @@ luci.builder(
     execution_timeout=90 * time.minute,
     priority=20,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "arm64",
         "cipd_root": "fuchsia",
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
-        "ninja_targets": [
-            "sdk/archive/core.tar.gz",
-            "sdk/archive/fuchsia_dart.tar.gz",
-            "sdk/archive/modular_testing.tar.gz"
-        ],
+        "ninja_targets":
+            [
+                "sdk/archive/core.tar.gz", "sdk/archive/fuchsia_dart.tar.gz",
+                "sdk/archive/modular_testing.tar.gz"
+            ],
         "packages": ["//topaz/packages/sdk:topaz"],
         "product": "products/core.gni",
         "project": "integration",
@@ -6045,21 +6371,23 @@ luci.builder(
     execution_timeout=90 * time.minute,
     priority=20,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "arm64",
         "cipd_root": "fuchsia",
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
-        "ninja_targets": [
-            "sdk/archive/core.tar.gz",
-            "sdk/archive/fuchsia_dart.tar.gz",
-            "sdk/archive/modular_testing.tar.gz"
-        ],
+        "ninja_targets":
+            [
+                "sdk/archive/core.tar.gz", "sdk/archive/fuchsia_dart.tar.gz",
+                "sdk/archive/modular_testing.tar.gz"
+            ],
         "packages": ["//topaz/packages/sdk:topaz"],
         "product": "products/core.gni",
         "project": "integration",
@@ -6089,21 +6417,23 @@ luci.builder(
     execution_timeout=90 * time.minute,
     priority=20,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "x64",
         "cipd_root": "fuchsia",
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
-        "ninja_targets": [
-            "sdk/archive/core.tar.gz",
-            "sdk/archive/fuchsia_dart.tar.gz",
-            "sdk/archive/modular_testing.tar.gz"
-        ],
+        "ninja_targets":
+            [
+                "sdk/archive/core.tar.gz", "sdk/archive/fuchsia_dart.tar.gz",
+                "sdk/archive/modular_testing.tar.gz"
+            ],
         "packages": ["//topaz/packages/sdk:topaz"],
         "product": "products/core.gni",
         "project": "integration",
@@ -6131,21 +6461,23 @@ luci.builder(
     execution_timeout=90 * time.minute,
     priority=20,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "x64",
         "cipd_root": "fuchsia",
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
-        "ninja_targets": [
-            "sdk/archive/core.tar.gz",
-            "sdk/archive/fuchsia_dart.tar.gz",
-            "sdk/archive/modular_testing.tar.gz"
-        ],
+        "ninja_targets":
+            [
+                "sdk/archive/core.tar.gz", "sdk/archive/fuchsia_dart.tar.gz",
+                "sdk/archive/modular_testing.tar.gz"
+            ],
         "packages": ["//topaz/packages/sdk:topaz"],
         "product": "products/core.gni",
         "project": "integration",
@@ -6174,12 +6506,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -6203,12 +6537,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -6232,12 +6568,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -6262,12 +6600,14 @@ luci.builder(
         "$infra/goma": {
             "local_output_cache": True,
         },
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -6291,12 +6631,14 @@ luci.builder(
     executable=luci.recipe(name="licenses"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.run_tests": True,
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
@@ -6331,12 +6673,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -6360,12 +6704,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia_perf"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "benchmarks_package": "topaz_benchmarks",
         "board": "topaz/boards/x64.gni",
         "build.build_type": "release",
@@ -6404,12 +6750,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -6433,12 +6781,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     service_account=accounts.FUCHSIA_CI,
@@ -6461,12 +6811,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     service_account=accounts.FUCHSIA_CI,
@@ -6489,12 +6841,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
@@ -6518,12 +6872,14 @@ luci.builder(
     executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "arm64",
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
@@ -6531,8 +6887,7 @@ luci.builder(
         "remote": "https://fuchsia.googlesource.com/integration",
         "run_tests": True,
         "target": "arm64",
-        "variants": ["host_asan",
-                     "clang"],
+        "variants": ["host_asan", "clang"],
     },
     schedule="triggered",
     service_account=accounts.FUCHSIA_CI,
@@ -6555,12 +6910,14 @@ luci.builder(
     executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "arm64",
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
@@ -6568,8 +6925,7 @@ luci.builder(
         "remote": "https://fuchsia.googlesource.com/integration",
         "run_tests": True,
         "target": "arm64",
-        "variants": ["host_asan",
-                     "asan"],
+        "variants": ["host_asan", "asan"],
     },
     schedule="triggered",
     service_account=accounts.FUCHSIA_CI,
@@ -6592,12 +6948,14 @@ luci.builder(
     executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "arm64",
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
@@ -6605,8 +6963,7 @@ luci.builder(
         "remote": "https://fuchsia.googlesource.com/integration",
         "run_tests": True,
         "target": "arm64",
-        "variants": ["host_asan",
-                     "gcc"],
+        "variants": ["host_asan", "gcc"],
     },
     schedule="triggered",
     service_account=accounts.FUCHSIA_CI,
@@ -6629,12 +6986,14 @@ luci.builder(
     executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "x64",
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
@@ -6643,8 +7002,7 @@ luci.builder(
         "run_host_tests": True,
         "run_tests": False,
         "target": "x64",
-        "variants": ["host_asan",
-                     "gcc"],
+        "variants": ["host_asan", "gcc"],
     },
     schedule="triggered",
     service_account=accounts.FUCHSIA_CI,
@@ -6669,12 +7027,14 @@ luci.builder(
         "$infra/goma": {
             "local_output_cache": True,
         },
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "x64",
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
@@ -6706,12 +7066,14 @@ luci.builder(
     executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "x64",
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
@@ -6719,8 +7081,7 @@ luci.builder(
         "remote": "https://fuchsia.googlesource.com/integration",
         "run_tests": True,
         "target": "x64",
-        "variants": ["host_asan",
-                     "clang"],
+        "variants": ["host_asan", "clang"],
     },
     schedule="triggered",
     service_account=accounts.FUCHSIA_CI,
@@ -6743,12 +7104,14 @@ luci.builder(
     executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "x64",
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
@@ -6756,8 +7119,7 @@ luci.builder(
         "remote": "https://fuchsia.googlesource.com/integration",
         "run_tests": True,
         "target": "x64",
-        "variants": ["host_asan",
-                     "asan"],
+        "variants": ["host_asan", "asan"],
     },
     schedule="triggered",
     service_account=accounts.FUCHSIA_CI,
@@ -6780,12 +7142,14 @@ luci.builder(
     executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "x64",
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
@@ -6793,8 +7157,7 @@ luci.builder(
         "remote": "https://fuchsia.googlesource.com/integration",
         "run_tests": True,
         "target": "x64",
-        "variants": ["host_asan",
-                     "gcc"],
+        "variants": ["host_asan", "gcc"],
     },
     schedule="triggered",
     service_account=accounts.FUCHSIA_CI,
@@ -6817,12 +7180,14 @@ luci.builder(
     executable=luci.recipe(name="aemu"),
     execution_timeout=1 * time.hour,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
     },
     schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-prod-builder"),
@@ -6843,12 +7208,14 @@ luci.builder(
     executable=luci.recipe(name="aemu"),
     execution_timeout=1 * time.hour,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
     },
     schedule="triggered",
     service_account=fuchsia_infra_account("fuchsia-prod-builder"),
@@ -6871,15 +7238,15 @@ luci.builder(
     executable=luci.recipe(name="buildbucket_trigger"),
     execution_timeout=5 * time.hour,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
-        "builders": ["clang-linux-arm64",
-                     "clang-linux-x64",
-                     "clang-mac-x64"],
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
+        "builders": ["clang-linux-arm64", "clang-linux-x64", "clang-mac-x64"],
         "timeout": 7200,
     },
     schedule="triggered",
@@ -6902,12 +7269,14 @@ luci.builder(
     executable=luci.recipe(name="clang_toolchain"),
     execution_timeout=5 * time.hour,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "platform": "linux-arm64",
     },
     schedule="triggered",
@@ -6930,12 +7299,14 @@ luci.builder(
     executable=luci.recipe(name="clang_toolchain"),
     execution_timeout=5 * time.hour,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "platform": "linux-amd64",
     },
     schedule="triggered",
@@ -6958,12 +7329,14 @@ luci.builder(
     executable=luci.recipe(name="clang_toolchain"),
     execution_timeout=5 * time.hour,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "platform": "mac-amd64",
     },
     schedule="triggered",
@@ -6987,25 +7360,28 @@ luci.builder(
     executable=luci.recipe(name="tools"),
     execution_timeout=30 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "manifest": "manifest",
-        "packages": [
-            "fuchsia.googlesource.com/tools/cmd/bloatalyzer",
-            "fuchsia.googlesource.com/tools/cmd/botanist",
-            "fuchsia.googlesource.com/tools/cmd/covargs",
-            "fuchsia.googlesource.com/tools/cmd/dump_breakpad_symbols",
-            "fuchsia.googlesource.com/tools/cmd/gndoc",
-            "fuchsia.googlesource.com/tools/cmd/health_checker",
-            "fuchsia.googlesource.com/tools/cmd/ninjatrace",
-            "fuchsia.googlesource.com/tools/cmd/symbolize",
-            "fuchsia.googlesource.com/tools/cmd/testrunner",
-            "fuchsia.googlesource.com/tools/cmd/testsharder"
-        ],
+        "packages":
+            [
+                "fuchsia.googlesource.com/tools/cmd/bloatalyzer",
+                "fuchsia.googlesource.com/tools/cmd/botanist",
+                "fuchsia.googlesource.com/tools/cmd/covargs",
+                "fuchsia.googlesource.com/tools/cmd/dump_breakpad_symbols",
+                "fuchsia.googlesource.com/tools/cmd/gndoc",
+                "fuchsia.googlesource.com/tools/cmd/health_checker",
+                "fuchsia.googlesource.com/tools/cmd/ninjatrace",
+                "fuchsia.googlesource.com/tools/cmd/symbolize",
+                "fuchsia.googlesource.com/tools/cmd/testrunner",
+                "fuchsia.googlesource.com/tools/cmd/testsharder"
+            ],
         "project": "tools",
         "remote": "https://fuchsia.googlesource.com/tools",
     },
@@ -7030,12 +7406,14 @@ luci.builder(
     executable=luci.recipe(name="cobalt"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "x64",
         "manifest": "cobalt",
         "project": "integration",
@@ -7070,12 +7448,14 @@ luci.builder(
         ),
     ],
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -7099,12 +7479,14 @@ luci.builder(
     executable=luci.recipe(name="doc_checker"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.packages": ["//bundles/buildbot:core"],
         "build.product": "products/core.gni",
         "build.run_tests": True,
@@ -7143,12 +7525,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -7172,12 +7556,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -7201,12 +7587,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -7230,12 +7618,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -7257,12 +7647,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -7286,12 +7678,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -7315,12 +7709,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -7344,12 +7740,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -7373,12 +7771,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -7402,12 +7802,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -7431,12 +7833,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -7458,12 +7862,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -7487,12 +7893,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia_connectivity_hacky"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "testbed": "bt_rf_chamber_nuc_nuc",
     },
     service_account=accounts.FUCHSIA_TRY,
@@ -7515,12 +7923,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -7544,12 +7954,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -7573,12 +7985,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -7602,12 +8016,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=19 * time.hour,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -7631,12 +8047,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -7660,12 +8078,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -7687,12 +8107,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -7716,12 +8138,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -7745,12 +8169,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -7774,12 +8200,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -7803,12 +8231,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -7832,12 +8262,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia_perf"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "benchmarks_package": "garnet_benchmarks",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
@@ -7879,12 +8311,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia_perf"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "benchmarks_package": "garnet_benchmarks",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
@@ -7926,12 +8360,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia_perfcompare"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
         "build.build_type": "release",
@@ -7969,12 +8405,14 @@ luci.builder(
     executable=luci.recipe(name="go_toolchain"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.manifest": "third_party/go",
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
@@ -8003,12 +8441,14 @@ luci.builder(
     executable=luci.recipe(name="go_toolchain"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.manifest": "third_party/go",
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
@@ -8035,12 +8475,14 @@ luci.builder(
     executable=luci.recipe(name="go_toolchain"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "checkout.manifest": "third_party/go",
         "checkout.project": "integration",
         "checkout.remote": "https://fuchsia.googlesource.com/integration",
@@ -8069,12 +8511,14 @@ luci.builder(
     executable=luci.recipe(name="infra"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "manifest": "manifest",
         "project": "infra/infra",
         "remote": "https://fuchsia.googlesource.com/infra/infra",
@@ -8100,12 +8544,14 @@ luci.builder(
     executable=luci.recipe(name="jiri"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "manifest": "manifest",
         "project": "jiri",
         "remote": "https://fuchsia.googlesource.com/jiri",
@@ -8131,12 +8577,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia_perf"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "benchmarks_package": "fuchsia_benchmarks",
         "board": "boards/arm64.gni",
         "build.board": "boards/arm64.gni",
@@ -8177,12 +8625,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia_perf"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "benchmarks_package": "fuchsia_benchmarks",
         "board": "boards/x64.gni",
         "build.board": "boards/x64.gni",
@@ -8223,12 +8673,14 @@ luci.builder(
     executable=luci.recipe(name="recipes"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "manifest": "manifest/minimal",
         "project": "integration",
         "remote": "https://fuchsia.googlesource.com/infra/recipes",
@@ -8254,20 +8706,22 @@ luci.builder(
     executable=luci.recipe(name="sdk"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "cipd_root": "fuchsia",
         "gcs_bucket": "fuchsia",
         "manifest": "flower",
-        "ninja_targets": [
-            "sdk/archive/core.tar.gz",
-            "sdk/archive/fuchsia_dart.tar.gz",
-            "sdk/archive/modular_testing.tar.gz"
-        ],
+        "ninja_targets":
+            [
+                "sdk/archive/core.tar.gz", "sdk/archive/fuchsia_dart.tar.gz",
+                "sdk/archive/modular_testing.tar.gz"
+            ],
         "packages": ["//topaz/packages/sdk:topaz"],
         "product": "products/core.gni",
         "project": "integration",
@@ -8295,20 +8749,22 @@ luci.builder(
     executable=luci.recipe(name="sdk"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "cipd_root": "fuchsia",
         "gcs_bucket": "fuchsia",
         "manifest": "flower",
-        "ninja_targets": [
-            "sdk/archive/core.tar.gz",
-            "sdk/archive/fuchsia_dart.tar.gz",
-            "sdk/archive/modular_testing.tar.gz"
-        ],
+        "ninja_targets":
+            [
+                "sdk/archive/core.tar.gz", "sdk/archive/fuchsia_dart.tar.gz",
+                "sdk/archive/modular_testing.tar.gz"
+            ],
         "packages": ["//topaz/packages/sdk:topaz"],
         "product": "products/core.gni",
         "project": "integration",
@@ -8338,21 +8794,23 @@ luci.builder(
     execution_timeout=90 * time.minute,
     priority=20,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "arm64",
         "cipd_root": "fuchsia",
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
-        "ninja_targets": [
-            "sdk/archive/core.tar.gz",
-            "sdk/archive/fuchsia_dart.tar.gz",
-            "sdk/archive/modular_testing.tar.gz"
-        ],
+        "ninja_targets":
+            [
+                "sdk/archive/core.tar.gz", "sdk/archive/fuchsia_dart.tar.gz",
+                "sdk/archive/modular_testing.tar.gz"
+            ],
         "packages": ["//topaz/packages/sdk:topaz"],
         "product": "products/core.gni",
         "project": "integration",
@@ -8382,21 +8840,23 @@ luci.builder(
     execution_timeout=90 * time.minute,
     priority=20,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "arm64",
         "cipd_root": "fuchsia",
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
-        "ninja_targets": [
-            "sdk/archive/core.tar.gz",
-            "sdk/archive/fuchsia_dart.tar.gz",
-            "sdk/archive/modular_testing.tar.gz"
-        ],
+        "ninja_targets":
+            [
+                "sdk/archive/core.tar.gz", "sdk/archive/fuchsia_dart.tar.gz",
+                "sdk/archive/modular_testing.tar.gz"
+            ],
         "packages": ["//topaz/packages/sdk:topaz"],
         "product": "products/core.gni",
         "project": "integration",
@@ -8427,21 +8887,23 @@ luci.builder(
     execution_timeout=90 * time.minute,
     priority=20,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "x64",
         "cipd_root": "fuchsia",
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
-        "ninja_targets": [
-            "sdk/archive/core.tar.gz",
-            "sdk/archive/fuchsia_dart.tar.gz",
-            "sdk/archive/modular_testing.tar.gz"
-        ],
+        "ninja_targets":
+            [
+                "sdk/archive/core.tar.gz", "sdk/archive/fuchsia_dart.tar.gz",
+                "sdk/archive/modular_testing.tar.gz"
+            ],
         "packages": ["//topaz/packages/sdk:topaz"],
         "product": "products/core.gni",
         "project": "integration",
@@ -8471,21 +8933,23 @@ luci.builder(
     execution_timeout=90 * time.minute,
     priority=20,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "x64",
         "cipd_root": "fuchsia",
         "gcs_bucket": "fuchsia-build",
         "manifest": "flower",
-        "ninja_targets": [
-            "sdk/archive/core.tar.gz",
-            "sdk/archive/fuchsia_dart.tar.gz",
-            "sdk/archive/modular_testing.tar.gz"
-        ],
+        "ninja_targets":
+            [
+                "sdk/archive/core.tar.gz", "sdk/archive/fuchsia_dart.tar.gz",
+                "sdk/archive/modular_testing.tar.gz"
+            ],
         "packages": ["//topaz/packages/sdk:topaz"],
         "product": "products/core.gni",
         "project": "integration",
@@ -8515,12 +8979,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -8544,25 +9010,28 @@ luci.builder(
     executable=luci.recipe(name="tools"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "manifest": "manifest",
-        "packages": [
-            "fuchsia.googlesource.com/tools/cmd/bloatalyzer",
-            "fuchsia.googlesource.com/tools/cmd/botanist",
-            "fuchsia.googlesource.com/tools/cmd/covargs",
-            "fuchsia.googlesource.com/tools/cmd/dump_breakpad_symbols",
-            "fuchsia.googlesource.com/tools/cmd/gndoc",
-            "fuchsia.googlesource.com/tools/cmd/health_checker",
-            "fuchsia.googlesource.com/tools/cmd/ninjatrace",
-            "fuchsia.googlesource.com/tools/cmd/symbolize",
-            "fuchsia.googlesource.com/tools/cmd/testrunner",
-            "fuchsia.googlesource.com/tools/cmd/testsharder"
-        ],
+        "packages":
+            [
+                "fuchsia.googlesource.com/tools/cmd/bloatalyzer",
+                "fuchsia.googlesource.com/tools/cmd/botanist",
+                "fuchsia.googlesource.com/tools/cmd/covargs",
+                "fuchsia.googlesource.com/tools/cmd/dump_breakpad_symbols",
+                "fuchsia.googlesource.com/tools/cmd/gndoc",
+                "fuchsia.googlesource.com/tools/cmd/health_checker",
+                "fuchsia.googlesource.com/tools/cmd/ninjatrace",
+                "fuchsia.googlesource.com/tools/cmd/symbolize",
+                "fuchsia.googlesource.com/tools/cmd/testrunner",
+                "fuchsia.googlesource.com/tools/cmd/testsharder"
+            ],
         "project": "tools",
         "remote": "https://fuchsia.googlesource.com/tools",
         "tryjob": True,
@@ -8587,12 +9056,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -8616,12 +9087,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -8645,12 +9118,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -8674,12 +9149,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -8703,12 +9180,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -8732,12 +9211,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -8761,12 +9242,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia_perf"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "benchmarks_package": "topaz_benchmarks",
         "board": "topaz/boards/arm64.gni",
         "build.build_type": "release",
@@ -8804,12 +9287,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -8833,12 +9318,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -8860,12 +9347,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -8889,12 +9378,14 @@ luci.builder(
     executable=luci.recipe(name="licenses"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.run_tests": True,
         "manifest": "flower",
         "packages": ["//topaz/bundles:buildbot"],
@@ -8928,12 +9419,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -8957,12 +9450,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -8986,12 +9481,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -9015,12 +9512,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -9044,12 +9543,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -9073,12 +9574,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -9102,12 +9605,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia_perf"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "benchmarks_package": "topaz_benchmarks",
         "board": "topaz/boards/x64.gni",
         "build.build_type": "release",
@@ -9145,12 +9650,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -9174,12 +9681,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -9203,12 +9712,14 @@ luci.builder(
     executable=luci.recipe(name="fuchsia"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "spec_remote": "https://fuchsia.googlesource.com/integration",
         "tryjob": True,
     },
@@ -9232,12 +9743,14 @@ luci.builder(
     executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "arm64",
         "manifest": "flower",
         "project": "integration",
@@ -9245,8 +9758,7 @@ luci.builder(
         "run_tests": True,
         "target": "arm64",
         "tryjob": True,
-        "variants": ["host_asan",
-                     "clang"],
+        "variants": ["host_asan", "clang"],
     },
     service_account=accounts.FUCHSIA_TRY,
 )
@@ -9268,12 +9780,14 @@ luci.builder(
     executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "arm64",
         "manifest": "flower",
         "project": "integration",
@@ -9281,8 +9795,7 @@ luci.builder(
         "run_tests": True,
         "target": "arm64",
         "tryjob": True,
-        "variants": ["host_asan",
-                     "asan"],
+        "variants": ["host_asan", "asan"],
     },
     service_account=accounts.FUCHSIA_TRY,
 )
@@ -9304,12 +9817,14 @@ luci.builder(
     executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "arm64",
         "manifest": "flower",
         "project": "integration",
@@ -9317,8 +9832,7 @@ luci.builder(
         "run_tests": True,
         "target": "arm64",
         "tryjob": True,
-        "variants": ["host_asan",
-                     "gcc"],
+        "variants": ["host_asan", "gcc"],
     },
     service_account=accounts.FUCHSIA_TRY,
 )
@@ -9340,12 +9854,14 @@ luci.builder(
     executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "x64",
         "manifest": "flower",
         "project": "integration",
@@ -9354,8 +9870,7 @@ luci.builder(
         "run_tests": False,
         "target": "x64",
         "tryjob": True,
-        "variants": ["host_asan",
-                     "gcc"],
+        "variants": ["host_asan", "gcc"],
     },
     service_account=accounts.FUCHSIA_TRY,
 )
@@ -9376,12 +9891,14 @@ luci.builder(
     executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "x64",
         "manifest": "flower",
         "project": "integration",
@@ -9412,12 +9929,14 @@ luci.builder(
     executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "x64",
         "manifest": "flower",
         "project": "integration",
@@ -9425,8 +9944,7 @@ luci.builder(
         "run_tests": True,
         "target": "x64",
         "tryjob": True,
-        "variants": ["host_asan",
-                     "clang"],
+        "variants": ["host_asan", "clang"],
     },
     service_account=accounts.FUCHSIA_TRY,
 )
@@ -9448,12 +9966,14 @@ luci.builder(
     executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "x64",
         "manifest": "flower",
         "project": "integration",
@@ -9461,8 +9981,7 @@ luci.builder(
         "run_tests": True,
         "target": "x64",
         "tryjob": True,
-        "variants": ["host_asan",
-                     "asan"],
+        "variants": ["host_asan", "asan"],
     },
     service_account=accounts.FUCHSIA_TRY,
 )
@@ -9484,12 +10003,14 @@ luci.builder(
     executable=luci.recipe(name="zircon"),
     execution_timeout=90 * time.minute,
     properties={
-        "$recipe_engine/isolated": {
-            "server": "https://isolateserver.appspot.com",
-        },
-        "$recipe_engine/swarming": {
-            "server": "https://chromium-swarm.appspot.com",
-        },
+        "$recipe_engine/isolated":
+            {
+                "server": "https://isolateserver.appspot.com",
+            },
+        "$recipe_engine/swarming":
+            {
+                "server": "https://chromium-swarm.appspot.com",
+            },
         "build.target": "x64",
         "manifest": "flower",
         "project": "integration",
@@ -9497,8 +10018,7 @@ luci.builder(
         "run_tests": True,
         "target": "x64",
         "tryjob": True,
-        "variants": ["host_asan",
-                     "gcc"],
+        "variants": ["host_asan", "gcc"],
     },
     service_account=accounts.FUCHSIA_TRY,
 )
@@ -9566,11 +10086,12 @@ def bringup():
             console_subcategory="no_opt",
             cq=True,
         )
-        bringup_builders("bringup." + board + "-gcc-qemu_kvm",
-                         settings,
-                         console_short_name="gcc",
-                         console_subcategory="qemu_kvm",
-                         cq=True)
+        bringup_builders(
+            "bringup." + board + "-gcc-qemu_kvm",
+            settings,
+            console_short_name="gcc",
+            console_subcategory="qemu_kvm",
+            cq=True)
         bringup_builders(
             "bringup." + board + "-gcc-qemu_kvm-large_tests",
             settings,
@@ -9608,8 +10129,9 @@ def bringup():
         # Doesn't use the same category convention as most bringup builders,
         # so we define the console view entry outside of bringup_builders().
         luci.console_view_entry(
-            builder=(groups_lib.fuchsia_ci.bucket + "/bringup." + board +
-                     "-fuzz_asan-build_only"),
+            builder=(
+                groups_lib.fuchsia_ci.bucket + "/bringup." + board +
+                "-fuzz_asan-build_only"),
             category="bringup|asan|" + board,
             console_view="fuchsia.fuzz",
             short_name="dbg",
@@ -9664,80 +10186,81 @@ luci.gitiles_poller(
     repo="https://android.googlesource.com/platform/external/qemu",
     refs=["refs/heads/emu-master-dev"],
     triggers=[
-        "ci/aemu-linux-x64",
-        "ci/aemu-mac-x64",
-        "prod/aemu-linux-x64",
+        "ci/aemu-linux-x64", "ci/aemu-mac-x64", "prod/aemu-linux-x64",
         "prod/aemu-mac-x64"
     ])
-luci.gitiles_poller(name="fuchsia-third_party-bloaty-gitiles-trigger",
-                    bucket="ci",
-                    repo="https://fuchsia.googlesource.com/third_party/bloaty",
-                    triggers=[
-                        "ci/bloaty-arm64-linux",
-                        "ci/bloaty-x64-linux",
-                        "ci/bloaty-x64-mac"
-                    ])
-luci.gitiles_poller(name="chromium-breakpad-breakpad-gitiles-trigger",
-                    bucket="ci",
-                    repo="https://chromium.googlesource.com/breakpad/breakpad",
-                    triggers=["ci/breakpad-x64-linux"])
-luci.gitiles_poller(name="fuchsia-cobalt-gitiles-trigger",
-                    bucket="ci",
-                    repo="https://fuchsia.googlesource.com/cobalt",
-                    triggers=["ci/cobalt-x64-linux"])
-luci.gitiles_poller(name="fuchsia-third_party-edk2-gitiles-trigger",
-                    bucket="ci",
-                    repo="https://fuchsia.googlesource.com/third_party/edk2",
-                    triggers=["ci/ovmf-x64"])
-luci.gitiles_poller(name="firebase-docs-trigger",
-                    bucket="ci",
-                    repo="https://fuchsia.googlesource.com/topaz",
-                    schedule="with 12h interval",
-                    triggers=["ci/firebase-docs"])
-luci.gitiles_poller(name="dart-sdk-gitiles-trigger",
-                    bucket="ci",
-                    repo="https://dart.googlesource.com/sdk",
-                    refs=["refs/heads/master"],
-                    triggers=["ci/dart-x64-linux",
-                              "ci/dart-x64-mac"])
-luci.gitiles_poller(name="fuchsia-third_party-ffmpeg-gitiles-trigger",
-                    bucket="ci",
-                    repo="https://fuchsia.googlesource.com/third_party/ffmpeg",
-                    triggers=["ci/ffmpeg"])
-luci.gitiles_poller(name="gnu-binutils-gdb-gitiles-trigger",
-                    bucket="ci",
-                    path_regexps=[".*"],
-                    path_regexps_exclude=["bfd/version\.h"],
-                    repo="https://gnu.googlesource.com/binutils-gdb",
-                    refs=["refs/tags/binutils-2_32"],
-                    triggers=["ci/gcc-x64-linux",
-                              "ci/gcc-x64-mac"])
-luci.gitiles_poller(name="gnu-gcc-gitiles-trigger",
-                    bucket="ci",
-                    path_regexps=[".*"],
-                    path_regexps_exclude=["gcc/DATESTAMP"],
-                    repo="https://gnu.googlesource.com/gcc",
-                    refs=["refs/tags/gcc-9_1_0-release"],
-                    triggers=["ci/gcc-x64-linux",
-                              "ci/gcc-x64-mac"])
+luci.gitiles_poller(
+    name="fuchsia-third_party-bloaty-gitiles-trigger",
+    bucket="ci",
+    repo="https://fuchsia.googlesource.com/third_party/bloaty",
+    triggers=[
+        "ci/bloaty-arm64-linux", "ci/bloaty-x64-linux", "ci/bloaty-x64-mac"
+    ])
+luci.gitiles_poller(
+    name="chromium-breakpad-breakpad-gitiles-trigger",
+    bucket="ci",
+    repo="https://chromium.googlesource.com/breakpad/breakpad",
+    triggers=["ci/breakpad-x64-linux"])
+luci.gitiles_poller(
+    name="fuchsia-cobalt-gitiles-trigger",
+    bucket="ci",
+    repo="https://fuchsia.googlesource.com/cobalt",
+    triggers=["ci/cobalt-x64-linux"])
+luci.gitiles_poller(
+    name="fuchsia-third_party-edk2-gitiles-trigger",
+    bucket="ci",
+    repo="https://fuchsia.googlesource.com/third_party/edk2",
+    triggers=["ci/ovmf-x64"])
+luci.gitiles_poller(
+    name="firebase-docs-trigger",
+    bucket="ci",
+    repo="https://fuchsia.googlesource.com/topaz",
+    schedule="with 12h interval",
+    triggers=["ci/firebase-docs"])
+luci.gitiles_poller(
+    name="dart-sdk-gitiles-trigger",
+    bucket="ci",
+    repo="https://dart.googlesource.com/sdk",
+    refs=["refs/heads/master"],
+    triggers=["ci/dart-x64-linux", "ci/dart-x64-mac"])
+luci.gitiles_poller(
+    name="fuchsia-third_party-ffmpeg-gitiles-trigger",
+    bucket="ci",
+    repo="https://fuchsia.googlesource.com/third_party/ffmpeg",
+    triggers=["ci/ffmpeg"])
+luci.gitiles_poller(
+    name="gnu-binutils-gdb-gitiles-trigger",
+    bucket="ci",
+    path_regexps=[".*"],
+    path_regexps_exclude=["bfd/version\.h"],
+    repo="https://gnu.googlesource.com/binutils-gdb",
+    refs=["refs/tags/binutils-2_32"],
+    triggers=["ci/gcc-x64-linux", "ci/gcc-x64-mac"])
+luci.gitiles_poller(
+    name="gnu-gcc-gitiles-trigger",
+    bucket="ci",
+    path_regexps=[".*"],
+    path_regexps_exclude=["gcc/DATESTAMP"],
+    repo="https://gnu.googlesource.com/gcc",
+    refs=["refs/tags/gcc-9_1_0-release"],
+    triggers=["ci/gcc-x64-linux", "ci/gcc-x64-mac"])
 luci.gitiles_poller(
     name="fuchsia-third_party-go-gitiles-trigger",
     bucket="ci",
     repo="https://fuchsia.googlesource.com/third_party/go",
-    triggers=["ci/go-arm64-linux",
-              "ci/go-x64-linux",
-              "ci/go-x64-mac"])
-luci.gitiles_poller(name="fuchsia-infra-infra-gititles-trigger",
-                    bucket="ci",
-                    repo="https://fuchsia.googlesource.com/infra/infra",
-                    triggers=["ci/infra"])
-luci.gitiles_poller(name="host-tools-gitiles-trigger",
-                    bucket="global.ci",
-                    repo="https://fuchsia.googlesource.com/integration",
-                    triggers=[
-                        "global.ci/host_prebuilts-x64-linux",
-                        "global.ci/host_prebuilts-x64-mac"
-                    ])
+    triggers=["ci/go-arm64-linux", "ci/go-x64-linux", "ci/go-x64-mac"])
+luci.gitiles_poller(
+    name="fuchsia-infra-infra-gititles-trigger",
+    bucket="ci",
+    repo="https://fuchsia.googlesource.com/infra/infra",
+    triggers=["ci/infra"])
+luci.gitiles_poller(
+    name="host-tools-gitiles-trigger",
+    bucket="global.ci",
+    repo="https://fuchsia.googlesource.com/integration",
+    triggers=[
+        "global.ci/host_prebuilts-x64-linux", "global.ci/host_prebuilts-x64-mac"
+    ])
 luci.gitiles_poller(
     name="fuchsia-integration-gitiles-trigger",
     bucket="global.ci",
@@ -9770,156 +10293,135 @@ luci.gitiles_poller(
         "global.ci/core_tests-x64-asan",
         "global.ci/core_tests-x64-gcc",
     ])
-luci.gitiles_poller(name="fuchsia-jiri-gitiles-trigger",
-                    bucket="ci",
-                    repo="https://fuchsia.googlesource.com/jiri",
-                    triggers=["ci/jiri"])
+luci.gitiles_poller(
+    name="fuchsia-jiri-gitiles-trigger",
+    bucket="ci",
+    repo="https://fuchsia.googlesource.com/jiri",
+    triggers=["ci/jiri"])
 luci.gitiles_poller(
     name="fuchsia-third_party-llvm-project-gitiles-trigger",
     bucket="prod",
     repo="https://fuchsia.googlesource.com/third_party/llvm-project",
     triggers=[
-        "ci/clang-x64-linux",
-        "ci/clang-x64-mac",
-        "ci/llvm-fuchsia",
-        "ci/llvm-x64-linux",
-        "ci/llvm-x64-mac",
-        "prod/clang"
+        "ci/clang-x64-linux", "ci/clang-x64-mac", "ci/llvm-fuchsia",
+        "ci/llvm-x64-linux", "ci/llvm-x64-mac", "prod/clang"
     ])
 luci.gitiles_poller(
     name="fuchsia-third_party-qemu-gitiles-trigger",
     bucket="ci",
     repo="https://fuchsia.googlesource.com/third_party/qemu",
-    triggers=["ci/qemu-arm64-linux",
-              "ci/qemu-x64-linux",
-              "ci/qemu-x64-mac"])
-luci.gitiles_poller(name="fuchsia-third_party-rust-gitiles-trigger",
-                    bucket="ci",
-                    repo="https://fuchsia.googlesource.com/third_party/rust",
-                    triggers=[
-                        "ci/rust-x64-linux",
-                        "ci/rust-x64-mac",
-                        "ci/third-party-rust-licenses"
-                    ])
-luci.gitiles_poller(name="fuchsia-tools-gitiles-trigger",
-                    bucket="prod",
-                    repo="https://fuchsia.googlesource.com/tools",
-                    triggers=["ci/tools",
-                              "prod/tools"])
-luci.gitiles_poller(name="fuchsia-topaz-gitiles-trigger",
-                    bucket="ci",
-                    repo="https://fuchsia.googlesource.com/topaz",
-                    triggers=[
-                        "ci/topaz-arm64-asan",
-                        "ci/topaz-arm64-debug",
-                        "ci/topaz-arm64-debug-build_default",
-                        "ci/topaz-arm64-debug-flaky",
-                        "ci/topaz-arm64-fuzz_asan",
-                        "ci/topaz-arm64-fuzz_ubsan",
-                        "ci/topaz-arm64-lto",
-                        "ci/topaz-arm64-perf-vim2",
-                        "ci/topaz-arm64-profile",
-                        "ci/topaz-arm64-release",
-                        "ci/topaz-arm64-release-flaky",
-                        "ci/topaz-arm64-thinlto",
-                        "ci/topaz-host-mac",
-                        "ci/topaz-licenses",
-                        "ci/topaz-x64-asan",
-                        "ci/topaz-x64-debug",
-                        "ci/topaz-x64-debug-build_default",
-                        "ci/topaz-x64-debug-flaky",
-                        "ci/topaz-x64-fuzz_asan",
-                        "ci/topaz-x64-fuzz_ubsan",
-                        "ci/topaz-x64-lto",
-                        "ci/topaz-x64-perf-dawson_canyon",
-                        "ci/topaz-x64-profile",
-                        "ci/topaz-x64-release",
-                        "ci/topaz-x64-release-flaky",
-                        "ci/topaz-x64-thinlto",
-                        "ci/sdk-core-linux",
-                        "ci/sdk-core-mac"
-                    ])
-luci.gitiles_poller(name="fuchsia-docs-trigger",
-                    bucket="ci",
-                    repo="https://fuchsia.googlesource.com/fuchsia",
-                    schedule="with 12h interval",
-                    triggers=["ci/fuchsia-docs-roller"])
-luci.gitiles_poller(name="fuchsia-fuchsia-gitiles-trigger",
-                    bucket="ci",
-                    repo="https://fuchsia.googlesource.com/fuchsia",
-                    triggers=[
-                        "ci/bringup.vim2-asan",
-                        "ci/bringup.vim2-debug",
-                        "ci/bringup.vim2-release",
-                        "ci/core.vim2-debug",
-                        "ci/core.vim2-release",
-                        "ci/cobalt-x64-rel-build-only",
-                        "ci/doc-checker",
-                        "ci/fuchsia-arm64-asan",
-                        "ci/fuchsia-arm64-debug",
-                        "ci/fuchsia-arm64-debug-build_default",
-                        "ci/fuchsia-arm64-debug-flaky",
-                        "ci/fuchsia-arm64-debug-mac-build_default",
-                        "ci/fuchsia-arm64-fuzz_asan",
-                        "ci/fuchsia-arm64-fuzz_ubsan",
-                        "ci/fuchsia-arm64-lto",
-                        "ci/fuchsia-arm64-profile",
-                        "ci/fuchsia-arm64-release",
-                        "ci/fuchsia-arm64-release-flaky",
-                        "ci/fuchsia-arm64-release-qemu_ssh",
-                        "ci/fuchsia-arm64-thinlto",
-                        "ci/fuchsia-host-mac",
-                        "ci/fuchsia-x64-debug-acts-bt1-dawson_canyon",
-                        "ci/fuchsia-x64-debug-acts-wifi-dawson_canyon",
-                        "ci/fuchsia-x64-acts-bt2-dawson_canyon",
-                        "ci/fuchsia-x64-asan",
-                        "ci/fuchsia-x64-debug",
-                        "ci/fuchsia-x64-debug-build_default",
-                        "ci/fuchsia-x64-debug-flaky",
-                        "ci/fuchsia-x64-debug-mac-build_default",
-                        "ci/fuchsia-x64-fuzz_asan",
-                        "ci/fuchsia-x64-fuzz_ubsan",
-                        "ci/fuchsia-x64-lto",
-                        "ci/fuchsia-x64-profile",
-                        "ci/fuchsia-x64-release",
-                        "ci/fuchsia-x64-release-flaky",
-                        "ci/fuchsia-x64-release-qemu_ssh",
-                        "ci/fuchsia-x64-thinlto",
-                        "ci/garnet-arm64-perf-vim2",
-                        "ci/garnet-x64-perf-dawson_canyon",
-                        "ci/ledger_e2e_sync-x64-debug",
-                        "ci/peridot-arm64-perf-vim2",
-                        "ci/peridot-x64-perf-dawson_canyon",
-                        "ci/sdk-garnet-linux",
-                        "ci/sdk-garnet-mac",
-                        "ci/terminal-x64-release",
-                        "ci/toulouse-x64-debug",
-                        "ci/toulouse-x64-release",
-                        "ci/vulkan_cts-x64-release",
-                        "ci/workstation-x64-release",
-                        "ci/core_tests-arm64",
-                        "ci/core_tests-arm64-asan",
-                        "ci/core_tests-arm64-gcc",
-                        "ci/zircon-host-linux",
-                        "ci/zircon-host-mac",
-                        "ci/core_tests-x64",
-                        "ci/core_tests-x64-asan",
-                        "ci/core_tests-x64-gcc",
-                    ])
-luci.gitiles_poller(name="experiences-gitiles-trigger",
-                    bucket="ci",
-                    repo="https://fuchsia.googlesource.com/experiences",
-                    triggers=[
-                        "ci/fuchsia-arm64-debug",
-                        "ci/fuchsia-arm64-debug-flaky",
-                        "ci/fuchsia-arm64-release",
-                        "ci/fuchsia-arm64-release-flaky",
-                        "ci/fuchsia-host-mac",
-                        "ci/fuchsia-x64-debug",
-                        "ci/fuchsia-x64-debug-flaky",
-                        "ci/fuchsia-x64-release",
-                        "ci/fuchsia-x64-release-flaky"
-                    ])
+    triggers=["ci/qemu-arm64-linux", "ci/qemu-x64-linux", "ci/qemu-x64-mac"])
+luci.gitiles_poller(
+    name="fuchsia-third_party-rust-gitiles-trigger",
+    bucket="ci",
+    repo="https://fuchsia.googlesource.com/third_party/rust",
+    triggers=[
+        "ci/rust-x64-linux", "ci/rust-x64-mac", "ci/third-party-rust-licenses"
+    ])
+luci.gitiles_poller(
+    name="fuchsia-tools-gitiles-trigger",
+    bucket="prod",
+    repo="https://fuchsia.googlesource.com/tools",
+    triggers=["ci/tools", "prod/tools"])
+luci.gitiles_poller(
+    name="fuchsia-topaz-gitiles-trigger",
+    bucket="ci",
+    repo="https://fuchsia.googlesource.com/topaz",
+    triggers=[
+        "ci/topaz-arm64-asan", "ci/topaz-arm64-debug",
+        "ci/topaz-arm64-debug-build_default", "ci/topaz-arm64-debug-flaky",
+        "ci/topaz-arm64-fuzz_asan", "ci/topaz-arm64-fuzz_ubsan",
+        "ci/topaz-arm64-lto", "ci/topaz-arm64-perf-vim2",
+        "ci/topaz-arm64-profile", "ci/topaz-arm64-release",
+        "ci/topaz-arm64-release-flaky", "ci/topaz-arm64-thinlto",
+        "ci/topaz-host-mac", "ci/topaz-licenses", "ci/topaz-x64-asan",
+        "ci/topaz-x64-debug", "ci/topaz-x64-debug-build_default",
+        "ci/topaz-x64-debug-flaky", "ci/topaz-x64-fuzz_asan",
+        "ci/topaz-x64-fuzz_ubsan", "ci/topaz-x64-lto",
+        "ci/topaz-x64-perf-dawson_canyon", "ci/topaz-x64-profile",
+        "ci/topaz-x64-release", "ci/topaz-x64-release-flaky",
+        "ci/topaz-x64-thinlto", "ci/sdk-core-linux", "ci/sdk-core-mac"
+    ])
+luci.gitiles_poller(
+    name="fuchsia-docs-trigger",
+    bucket="ci",
+    repo="https://fuchsia.googlesource.com/fuchsia",
+    schedule="with 12h interval",
+    triggers=["ci/fuchsia-docs-roller"])
+luci.gitiles_poller(
+    name="fuchsia-fuchsia-gitiles-trigger",
+    bucket="ci",
+    repo="https://fuchsia.googlesource.com/fuchsia",
+    triggers=[
+        "ci/bringup.vim2-asan",
+        "ci/bringup.vim2-debug",
+        "ci/bringup.vim2-release",
+        "ci/core.vim2-debug",
+        "ci/core.vim2-release",
+        "ci/cobalt-x64-rel-build-only",
+        "ci/doc-checker",
+        "ci/fuchsia-arm64-asan",
+        "ci/fuchsia-arm64-debug",
+        "ci/fuchsia-arm64-debug-build_default",
+        "ci/fuchsia-arm64-debug-flaky",
+        "ci/fuchsia-arm64-debug-mac-build_default",
+        "ci/fuchsia-arm64-fuzz_asan",
+        "ci/fuchsia-arm64-fuzz_ubsan",
+        "ci/fuchsia-arm64-lto",
+        "ci/fuchsia-arm64-profile",
+        "ci/fuchsia-arm64-release",
+        "ci/fuchsia-arm64-release-flaky",
+        "ci/fuchsia-arm64-release-qemu_ssh",
+        "ci/fuchsia-arm64-thinlto",
+        "ci/fuchsia-host-mac",
+        "ci/fuchsia-x64-debug-acts-bt1-dawson_canyon",
+        "ci/fuchsia-x64-debug-acts-wifi-dawson_canyon",
+        "ci/fuchsia-x64-acts-bt2-dawson_canyon",
+        "ci/fuchsia-x64-asan",
+        "ci/fuchsia-x64-debug",
+        "ci/fuchsia-x64-debug-build_default",
+        "ci/fuchsia-x64-debug-flaky",
+        "ci/fuchsia-x64-debug-mac-build_default",
+        "ci/fuchsia-x64-fuzz_asan",
+        "ci/fuchsia-x64-fuzz_ubsan",
+        "ci/fuchsia-x64-lto",
+        "ci/fuchsia-x64-profile",
+        "ci/fuchsia-x64-release",
+        "ci/fuchsia-x64-release-flaky",
+        "ci/fuchsia-x64-release-qemu_ssh",
+        "ci/fuchsia-x64-thinlto",
+        "ci/garnet-arm64-perf-vim2",
+        "ci/garnet-x64-perf-dawson_canyon",
+        "ci/ledger_e2e_sync-x64-debug",
+        "ci/peridot-arm64-perf-vim2",
+        "ci/peridot-x64-perf-dawson_canyon",
+        "ci/sdk-garnet-linux",
+        "ci/sdk-garnet-mac",
+        "ci/terminal-x64-release",
+        "ci/toulouse-x64-debug",
+        "ci/toulouse-x64-release",
+        "ci/vulkan_cts-x64-release",
+        "ci/workstation-x64-release",
+        "ci/core_tests-arm64",
+        "ci/core_tests-arm64-asan",
+        "ci/core_tests-arm64-gcc",
+        "ci/zircon-host-linux",
+        "ci/zircon-host-mac",
+        "ci/core_tests-x64",
+        "ci/core_tests-x64-asan",
+        "ci/core_tests-x64-gcc",
+    ])
+luci.gitiles_poller(
+    name="experiences-gitiles-trigger",
+    bucket="ci",
+    repo="https://fuchsia.googlesource.com/experiences",
+    triggers=[
+        "ci/fuchsia-arm64-debug", "ci/fuchsia-arm64-debug-flaky",
+        "ci/fuchsia-arm64-release", "ci/fuchsia-arm64-release-flaky",
+        "ci/fuchsia-host-mac", "ci/fuchsia-x64-debug",
+        "ci/fuchsia-x64-debug-flaky", "ci/fuchsia-x64-release",
+        "ci/fuchsia-x64-release-flaky"
+    ])
 
 luci.console_view(
     name="fuchsia",
@@ -10934,8 +11436,9 @@ luci.cq_tryjob_verifier(
     builder="try/recipes",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/infra/recipes"),
     location_regexp_exclude=[".+/[+]/.*\.md"])
-cq_group(repos=["https://fuchsia.googlesource.com/fuchsia"],
-         tree_status_host="fuchsia-stem-status.appspot.com")
+cq_group(
+    repos=["https://fuchsia.googlesource.com/fuchsia"],
+    tree_status_host="fuchsia-stem-status.appspot.com")
 luci.cq_tryjob_verifier(
     builder="try/doc-checker",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
@@ -10943,169 +11446,137 @@ luci.cq_tryjob_verifier(
 luci.cq_tryjob_verifier(
     builder="try/fuchsia-arm64-debug",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
-    location_regexp_exclude=[".+/[+]/.*\.md",
-                             ".+/[+].*/docs/.+"])
+    location_regexp_exclude=[".+/[+]/.*\.md", ".+/[+].*/docs/.+"])
 luci.cq_tryjob_verifier(
     builder="try/fuchsia-arm64-debug-build_default",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
-    location_regexp_exclude=[".+/[+]/.*\.md",
-                             ".+/[+].*/docs/.+"])
+    location_regexp_exclude=[".+/[+]/.*\.md", ".+/[+].*/docs/.+"])
 luci.cq_tryjob_verifier(
     builder="try/fuchsia-arm64-release",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
-    location_regexp_exclude=[".+/[+]/.*\.md",
-                             ".+/[+].*/docs/.+"])
+    location_regexp_exclude=[".+/[+]/.*\.md", ".+/[+].*/docs/.+"])
 luci.cq_tryjob_verifier(
     builder="try/fuchsia-host-mac",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
-    location_regexp_exclude=[".+/[+]/.*\.md",
-                             ".+/[+].*/docs/.+"])
+    location_regexp_exclude=[".+/[+]/.*\.md", ".+/[+].*/docs/.+"])
 luci.cq_tryjob_verifier(
     builder="try/fuchsia-x64-debug",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
-    location_regexp_exclude=[".+/[+]/.*\.md",
-                             ".+/[+].*/docs/.+"])
+    location_regexp_exclude=[".+/[+]/.*\.md", ".+/[+].*/docs/.+"])
 luci.cq_tryjob_verifier(
     builder="try/fuchsia-x64-debug-build_default",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
-    location_regexp_exclude=[".+/[+]/.*\.md",
-                             ".+/[+].*/docs/.+"])
+    location_regexp_exclude=[".+/[+]/.*\.md", ".+/[+].*/docs/.+"])
 luci.cq_tryjob_verifier(
     builder="try/fuchsia-x64-release",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
-    location_regexp_exclude=[".+/[+]/.*\.md",
-                             ".+/[+].*/docs/.+"])
+    location_regexp_exclude=[".+/[+]/.*\.md", ".+/[+].*/docs/.+"])
 luci.cq_tryjob_verifier(
     builder="try/peridot-x64-perf-dawson_canyon",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
-    location_regexp_exclude=[".+/[+]/.*\.md",
-                             ".+/[+].*/docs/.+"])
+    location_regexp_exclude=[".+/[+]/.*\.md", ".+/[+].*/docs/.+"])
 luci.cq_tryjob_verifier(
     builder="try/sdk-core-linux",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
-    location_regexp_exclude=[".+/[+]/.*\.md",
-                             ".+/[+]/docs/.+"])
+    location_regexp_exclude=[".+/[+]/.*\.md", ".+/[+]/docs/.+"])
 luci.cq_tryjob_verifier(
     builder="try/terminal-x64-release",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
-    location_regexp_exclude=[".+/[+]/.*\.md",
-                             ".+/[+].*/docs/.+"])
+    location_regexp_exclude=[".+/[+]/.*\.md", ".+/[+].*/docs/.+"])
 luci.cq_tryjob_verifier(
     builder="try/core_tests-arm64",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
     location_regexp_exclude=[
-        ".+/[+]/.*\.md",
-        ".+/[+]/garnet/.+",
-        ".+/[+]/peridot/.+",
+        ".+/[+]/.*\.md", ".+/[+]/garnet/.+", ".+/[+]/peridot/.+",
         ".+/[+].*/docs/.+"
     ])
 luci.cq_tryjob_verifier(
     builder="try/core_tests-arm64-asan",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
     location_regexp_exclude=[
-        ".+/[+]/.*\.md",
-        ".+/[+]/garnet/.+",
-        ".+/[+]/peridot/.+",
+        ".+/[+]/.*\.md", ".+/[+]/garnet/.+", ".+/[+]/peridot/.+",
         ".+/[+].*/docs/.+"
     ])
 luci.cq_tryjob_verifier(
     builder="try/core_tests-arm64-gcc",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
     location_regexp_exclude=[
-        ".+/[+]/.*\.md",
-        ".+/[+]/garnet/.+",
-        ".+/[+]/peridot/.+",
+        ".+/[+]/.*\.md", ".+/[+]/garnet/.+", ".+/[+]/peridot/.+",
         ".+/[+].*/docs/.+"
     ])
 luci.cq_tryjob_verifier(
     builder="try/zircon-host-linux",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
     location_regexp_exclude=[
-        ".+/[+]/.*\.md",
-        ".+/[+]/garnet/.+",
-        ".+/[+]/peridot/.+",
+        ".+/[+]/.*\.md", ".+/[+]/garnet/.+", ".+/[+]/peridot/.+",
         ".+/[+].*/docs/.+"
     ])
 luci.cq_tryjob_verifier(
     builder="try/zircon-host-mac",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
     location_regexp_exclude=[
-        ".+/[+]/.*\.md",
-        ".+/[+]/garnet/.+",
-        ".+/[+]/peridot/.+",
+        ".+/[+]/.*\.md", ".+/[+]/garnet/.+", ".+/[+]/peridot/.+",
         ".+/[+].*/docs/.+"
     ])
 luci.cq_tryjob_verifier(
     builder="try/core_tests-x64",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
     location_regexp_exclude=[
-        ".+/[+]/.*\.md",
-        ".+/[+]/garnet/.+",
-        ".+/[+]/peridot/.+",
+        ".+/[+]/.*\.md", ".+/[+]/garnet/.+", ".+/[+]/peridot/.+",
         ".+/[+].*/docs/.+"
     ])
 luci.cq_tryjob_verifier(
     builder="try/core_tests-x64-asan",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
     location_regexp_exclude=[
-        ".+/[+]/.*\.md",
-        ".+/[+]/garnet/.+",
-        ".+/[+]/peridot/.+",
+        ".+/[+]/.*\.md", ".+/[+]/garnet/.+", ".+/[+]/peridot/.+",
         ".+/[+].*/docs/.+"
     ])
 luci.cq_tryjob_verifier(
     builder="try/core_tests-x64-gcc",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/fuchsia"),
     location_regexp_exclude=[
-        ".+/[+]/.*\.md",
-        ".+/[+]/garnet/.+",
-        ".+/[+]/peridot/.+",
+        ".+/[+]/.*\.md", ".+/[+]/garnet/.+", ".+/[+]/peridot/.+",
         ".+/[+].*/docs/.+"
     ])
-cq_group(repos=[
-    "https://fuchsia.googlesource.com/experiences",
-    "https://fuchsia.googlesource.com/third_party/leveldb",
-    "https://fuchsia.googlesource.com/third_party/libc-tests",
-    "https://fuchsia.googlesource.com/third_party/netstack",
-    "https://fuchsia.googlesource.com/third_party/openssh-portable",
-    "https://fuchsia.googlesource.com/third_party/vim"
-],
-         tree_status_host="fuchsia-stem-status.appspot.com")
+cq_group(
+    repos=[
+        "https://fuchsia.googlesource.com/experiences",
+        "https://fuchsia.googlesource.com/third_party/leveldb",
+        "https://fuchsia.googlesource.com/third_party/libc-tests",
+        "https://fuchsia.googlesource.com/third_party/netstack",
+        "https://fuchsia.googlesource.com/third_party/openssh-portable",
+        "https://fuchsia.googlesource.com/third_party/vim"
+    ],
+    tree_status_host="fuchsia-stem-status.appspot.com")
 luci.cq_tryjob_verifier(
     builder="try/fuchsia-arm64-debug",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/experiences"),
-    location_regexp_exclude=[".+/[+]/.*\.md",
-                             ".+/[+].*/docs/.+"])
+    location_regexp_exclude=[".+/[+]/.*\.md", ".+/[+].*/docs/.+"])
 luci.cq_tryjob_verifier(
     builder="try/fuchsia-arm64-debug-build_default",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/experiences"),
-    location_regexp_exclude=[".+/[+]/.*\.md",
-                             ".+/[+].*/docs/.+"])
+    location_regexp_exclude=[".+/[+]/.*\.md", ".+/[+].*/docs/.+"])
 luci.cq_tryjob_verifier(
     builder="try/fuchsia-arm64-release",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/experiences"),
-    location_regexp_exclude=[".+/[+]/.*\.md",
-                             ".+/[+].*/docs/.+"])
+    location_regexp_exclude=[".+/[+]/.*\.md", ".+/[+].*/docs/.+"])
 luci.cq_tryjob_verifier(
     builder="try/fuchsia-host-mac",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/experiences"),
-    location_regexp_exclude=[".+/[+]/.*\.md",
-                             ".+/[+].*/docs/.+"])
+    location_regexp_exclude=[".+/[+]/.*\.md", ".+/[+].*/docs/.+"])
 luci.cq_tryjob_verifier(
     builder="try/fuchsia-x64-debug",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/experiences"),
-    location_regexp_exclude=[".+/[+]/.*\.md",
-                             ".+/[+].*/docs/.+"])
+    location_regexp_exclude=[".+/[+]/.*\.md", ".+/[+].*/docs/.+"])
 luci.cq_tryjob_verifier(
     builder="try/fuchsia-x64-debug-build_default",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/experiences"),
-    location_regexp_exclude=[".+/[+]/.*\.md",
-                             ".+/[+].*/docs/.+"])
+    location_regexp_exclude=[".+/[+]/.*\.md", ".+/[+].*/docs/.+"])
 luci.cq_tryjob_verifier(
     builder="try/fuchsia-x64-release",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/experiences"),
-    location_regexp_exclude=[".+/[+]/.*\.md",
-                             ".+/[+].*/docs/.+"])
+    location_regexp_exclude=[".+/[+]/.*\.md", ".+/[+].*/docs/.+"])
 cq_group(repos=["https://fuchsia.googlesource.com/tools"])
 luci.cq_tryjob_verifier(
     builder="try/tools",
@@ -11296,28 +11767,23 @@ luci.cq_tryjob_verifier(
 luci.cq_tryjob_verifier(
     builder="try/sdk-core-linux",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/topaz"),
-    location_regexp_exclude=[".+/[+]/.*\.md",
-                             ".+/[+]/docs/.+"])
+    location_regexp_exclude=[".+/[+]/.*\.md", ".+/[+]/docs/.+"])
 luci.cq_tryjob_verifier(
     builder="try/topaz-arm64-debug",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/topaz"),
-    location_regexp_exclude=[".+/[+]/.*\.md",
-                             ".+/[+]/docs/.+"])
+    location_regexp_exclude=[".+/[+]/.*\.md", ".+/[+]/docs/.+"])
 luci.cq_tryjob_verifier(
     builder="try/topaz-arm64-debug-build_default",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/topaz"),
-    location_regexp_exclude=[".+/[+]/.*\.md",
-                             ".+/[+]/docs/.+"])
+    location_regexp_exclude=[".+/[+]/.*\.md", ".+/[+]/docs/.+"])
 luci.cq_tryjob_verifier(
     builder="try/topaz-arm64-release",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/topaz"),
-    location_regexp_exclude=[".+/[+]/.*\.md",
-                             ".+/[+]/docs/.+"])
+    location_regexp_exclude=[".+/[+]/.*\.md", ".+/[+]/docs/.+"])
 luci.cq_tryjob_verifier(
     builder="try/topaz-host-mac",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/topaz"),
-    location_regexp_exclude=[".+/[+]/.*\.md",
-                             ".+/[+]/docs/.+"])
+    location_regexp_exclude=[".+/[+]/.*\.md", ".+/[+]/docs/.+"])
 luci.cq_tryjob_verifier(
     builder="try/topaz-licenses",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/topaz"),
@@ -11325,20 +11791,16 @@ luci.cq_tryjob_verifier(
 luci.cq_tryjob_verifier(
     builder="try/topaz-x64-debug",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/topaz"),
-    location_regexp_exclude=[".+/[+]/.*\.md",
-                             ".+/[+]/docs/.+"])
+    location_regexp_exclude=[".+/[+]/.*\.md", ".+/[+]/docs/.+"])
 luci.cq_tryjob_verifier(
     builder="try/topaz-x64-debug-build_default",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/topaz"),
-    location_regexp_exclude=[".+/[+]/.*\.md",
-                             ".+/[+]/docs/.+"])
+    location_regexp_exclude=[".+/[+]/.*\.md", ".+/[+]/docs/.+"])
 luci.cq_tryjob_verifier(
     builder="try/topaz-x64-release",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/topaz"),
-    location_regexp_exclude=[".+/[+]/.*\.md",
-                             ".+/[+]/docs/.+"])
+    location_regexp_exclude=[".+/[+]/.*\.md", ".+/[+]/docs/.+"])
 luci.cq_tryjob_verifier(
     builder="try/topaz-x64-perf-dawson_canyon",
     cq_group=cq_group_name("https://fuchsia.googlesource.com/topaz"),
-    location_regexp_exclude=[".+/[+]/.*\.md",
-                             ".+/[+]/docs/.+"])
+    location_regexp_exclude=[".+/[+]/.*\.md", ".+/[+]/docs/.+"])

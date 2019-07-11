@@ -8,13 +8,14 @@ load("//lib/accounts.star", "accounts")
 load("//lib/repos.star", "repos")
 
 
-def _group(account,
-           bucket,
-           pool,
-           view,
-           triggering_refs=None,
-           triggering_repo=None,
-           priority=None):
+def _group(
+        account,
+        bucket,
+        pool,
+        view,
+        triggering_refs=None,
+        triggering_repo=None,
+        priority=None):
     return struct(
         account=account,
         bucket=bucket,
@@ -24,6 +25,7 @@ def _group(account,
         triggering_repo=triggering_repo,
         view=view,
     )
+
 
 builder_groups = struct(
     fuchsia_ci=_group(
