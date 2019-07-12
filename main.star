@@ -8349,7 +8349,7 @@ luci.builder(
     service_account=fuchsia_infra_account("garnet-try-builder"),
 )
 luci.builder(
-    name="garnet-x64-perfcompare-dawson_canyon",
+    name="fuchsia-x64-perfcompare-dawson_canyon",
     bucket="try",
     caches=[
         swarming.cache(
@@ -8391,7 +8391,7 @@ luci.builder(
         "tryjob": True,
         "variants": ["host_asan"],
     },
-    service_account=fuchsia_infra_account("garnet-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="go-arm64-linux",
