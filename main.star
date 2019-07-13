@@ -916,7 +916,7 @@ luci.builder(
         "remote": "https://fuchsia.googlesource.com/integration",
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("garnet-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="firebase-docs",
@@ -3024,7 +3024,7 @@ luci.builder(
         "variants": ["host_asan"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("garnet-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="garnet-x64-perf-dawson_canyon",
@@ -3083,7 +3083,7 @@ luci.builder(
         "variants": ["host_asan"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("garnet-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="gcc-x64-linux",
@@ -3624,7 +3624,7 @@ luci.builder(
         "variants": ["host_asan"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("peridot-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="peridot-x64-perf-dawson_canyon",
@@ -3682,7 +3682,7 @@ luci.builder(
         "variants": ["host_asan"],
     },
     schedule="triggered",
-    service_account=fuchsia_infra_account("peridot-ci-builder"),
+    service_account=accounts.FUCHSIA_CI,
 )
 luci.builder(
     name="qemu-arm64-linux",
@@ -8297,7 +8297,7 @@ luci.builder(
         "tryjob": True,
         "variants": ["host_asan"],
     },
-    service_account=fuchsia_infra_account("garnet-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="garnet-x64-perf-dawson_canyon",
@@ -8346,7 +8346,7 @@ luci.builder(
         "tryjob": True,
         "variants": ["host_asan"],
     },
-    service_account=fuchsia_infra_account("garnet-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="fuchsia-x64-perfcompare-dawson_canyon",
@@ -8611,7 +8611,7 @@ luci.builder(
         "tryjob": True,
         "variants": ["host_asan"],
     },
-    service_account=fuchsia_infra_account("peridot-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="peridot-x64-perf-dawson_canyon",
@@ -8659,7 +8659,7 @@ luci.builder(
         "tryjob": True,
         "variants": ["host_asan"],
     },
-    service_account=fuchsia_infra_account("peridot-try-builder"),
+    service_account=accounts.FUCHSIA_TRY,
 )
 luci.builder(
     name="recipes",
