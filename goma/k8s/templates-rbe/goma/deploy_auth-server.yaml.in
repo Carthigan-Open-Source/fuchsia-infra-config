@@ -1,0 +1,71 @@
+# Copyright 2018 Google Inc. All Rights Reserved.
+apiVersion: apps/v1beta2
+kind: Deployment
+metadata:
+  labels:
+    app: auth-server
+  annotations:
+    imagetag: $IMAGETAG
+    buildtag: $TAG
+  name: auth-server
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: auth-server
+  template:
+    metadata:
+      labels:
+        app: auth-server
+    spec:
+      containers:
+      - command:
+        - /opt/goma/bin/auth_server
+        - --project-id=$PROJECT_ID
+        - --auth-db-addr=https://cxx-compiler-service.appspot.com/authdb/checkMembership
+        - --acl-file=/etc/goma/acl/acl
+        - --service-account-json-dir=/etc/goma/service-accounts
+        - --remoteexec-addr=remotebuildexecution.googleapis.com:443
+        - --remote-instance-name=$RBE_INSTANCE_PREFIX/default_instance
+        name: auth-server
+        image: gcr.io/$CONTAINER_PROJECT_ID/auth-server:$IMAGETAG
+        ports:
+        - containerPort: 5050
+          protocol: TCP
+        - containerPort: 8081
+          protocol: TCP
+        resources:
+          limits:
+            cpu: 1500m
+            memory: 1500Mi
+          requests:
+            cpu: 100m
+            memory: 100Mi
+        volumeMounts:
+        - mountPath: /etc/goma/acl
+          name: acl
+        - mountPath: /etc/goma/service-accounts
+          name: service-accounts
+        # following could be configured by PodPreset?
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 3
+          periodSeconds: 5
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 3
+          periodSeconds: 5
+      volumes:
+      - name: acl
+        configMap:
+          defaultMode: 420
+          name: acl
+      - name: service-accounts
+        secret:
+          secretName: service-accounts

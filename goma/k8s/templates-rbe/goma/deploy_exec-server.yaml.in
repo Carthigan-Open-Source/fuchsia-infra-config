@@ -1,0 +1,62 @@
+# Copyright 2018 Google Inc. All Rights Reserved.
+apiVersion: apps/v1beta2
+kind: Deployment
+metadata:
+  labels:
+    app: exec-server
+  annotations:
+    imagetag: $IMAGETAG
+    buildtag: $TAG
+  name: exec-server
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: exec-server
+  template:
+    metadata:
+      labels:
+        app: exec-server
+    spec:
+      containers:
+      - command:
+        - /opt/goma/bin/exec_server
+        - --trace-project-id=$PROJECT_ID
+        - --file-addr=passthrough:///file-server:5050
+        - --configmap_uri=$TOOLCHAIN_CONFIGMAP_URI
+        - --remoteexec-addr=remotebuildexecution.googleapis.com:443
+        - --remote-instance-prefix=$RBE_INSTANCE_PREFIX
+        - --cmd-files-bucket=$CMD_FILES_BUCKET
+        name: exec-server
+        image: gcr.io/$CONTAINER_PROJECT_ID/exec-server:$IMAGETAG
+        envFrom:
+        - configMapRef:
+            name: memorystore
+        ports:
+        - containerPort: 5050
+          protocol: TCP
+        - containerPort: 8081
+          protocol: TCP
+        resources:
+          limits:
+            cpu: 6000m
+            memory: 2500Mi
+          requests:
+            cpu: 3500m
+            memory: 2500Mi
+        # following could be configured by PodPreset?
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 120
+          periodSeconds: 5
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 120
+          periodSeconds: 5
+      terminationGracePeriodSeconds: 300

@@ -1,0 +1,57 @@
+# Copyright 2018 Google Inc. All Rights Reserved.
+apiVersion: apps/v1beta2
+kind: Deployment
+metadata:
+  labels:
+    app: exec-server
+  annotations:
+    imagetag: $IMAGETAG
+    buildtag: $TAG
+  name: exec-server
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: exec-server
+  template:
+    metadata:
+      labels:
+        app: exec-server
+    spec:
+      containers:
+      - command:
+        - /opt/goma/bin/exec_server
+        - --trace-project-id=$PROJECT_ID
+        - --file-addr=passthrough:///file-server:5050
+        - --cmd-cache-addr=cmd-cache-server:5050
+        - --configmap_uri=$TOOLCHAIN_CONFIGMAP_URI
+        name: exec-server
+        image: gcr.io/$CONTAINER_PROJECT_ID/exec-server:$IMAGETAG
+        ports:
+        - containerPort: 5050
+          protocol: TCP
+        - containerPort: 8081
+          protocol: TCP
+        resources:
+          limits:
+            cpu: 1500m
+            memory: 1500Mi
+          requests:
+            cpu: 100m
+            memory: 1024Mi
+        # following could be configured by PodPreset?
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 120
+          periodSeconds: 5
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 120
+          periodSeconds: 5
+      terminationGracePeriodSeconds: 300

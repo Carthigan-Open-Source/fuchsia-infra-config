@@ -1,0 +1,17 @@
+# Copyright 2018 Google Inc. All Rights Reserved.
+
+resources:
+
+# managed certificates for <cluster>.endpoints.<project>.cloud.goog
+# <cluster>.endpoints.<project>.cloud.goog will base <cluster>-endpoints-addr
+# by endpoints configuration.
+# https://cloud.google.com/endpoints/docs/grpc/grpc-dns-configure
+- name: {{ properties['cluster'] }}-endpoints-cert
+  type: compute.beta.sslCertificate
+  properties:
+    name: {{ properties['cluster'] }}-endpoints-cert
+    description: managed certificates for {{ properties['cluster'] }}.endpoints.{{ env['project'] }}.cloud.goog
+    managed:
+      domains:
+      - {{ properties['cluster'] }}.endpoints.{{ env['project'] }}.cloud.goog
+    type: MANAGED

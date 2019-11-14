@@ -1,0 +1,10 @@
+# Copyright 2018 Google Inc. All Rights Reserved.
+IMAGETAG=latest
+TOOLCHAIN_CONFIGMAP_URI="gs://$project-toolchain-config/rbe-dev.config"
+
+# enables these to use prod chromium toolchains
+# TOOLCHAIN_CONFIGMAP_URI=gs://cxx-compiler-service-toolchain-config/rbe-dev.config
+# CMD_FILES_BUCKET=cxx-compiler-service-files
+
+CACHE_BUCKET_PREFIX="$project-$cluster"
+CLUSTER_TEMPLATE=rbe

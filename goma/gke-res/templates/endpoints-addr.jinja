@@ -1,0 +1,10 @@
+# Copyright 2018 Google Inc. All Rights Reserved.
+
+resources:
+
+# global ip address for api endpoints, this will be used for k8s ingress resource.
+- name: {{ properties['cluster'] }}-endpoints-address
+  type: compute.v1.globalAddress
+  properties:
+    name: {{ properties['cluster'] }}-endpoints-address
+    ipVersion: IPV4

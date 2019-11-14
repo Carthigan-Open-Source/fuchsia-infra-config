@@ -1,0 +1,98 @@
+# Copyright 2018 Google Inc. All Rights Reserved.
+apiVersion: apps/v1beta2
+kind: Deployment
+metadata:
+  labels:
+    app: frontend
+  annotations:
+    imagetag: $IMAGETAG
+    buildtag: $TAG
+  name: frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+      - command:
+        - /opt/goma/bin/frontend
+        - --trace-project-id=$PROJECT_ID
+        - --auth-addr=passthrough:///auth-server:5050
+        - >-
+          --backend-config=local <
+               exec_addr: "passthrough:///exec-server:5050"
+               file_addr: "passthrough:///file-server:5050"
+               execlog_addr: "passthrough:///execlog-server:5050"
+               trace_option <
+                 cluster: "$CLUSTER"
+               >
+            >
+        - --trace-service-name=$CLUSTER
+        - --trace-version-name=$TAG
+        - --trace-sampling-qps-limit=0.20
+        - --gport=5050
+        - --port=80
+        name: frontend
+        image: gcr.io/$CONTAINER_PROJECT_ID/frontend:$IMAGETAG
+        ports:
+        - containerPort: 5050
+          protocol: TCP
+        - containerPort: 8081
+          protocol: TCP
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          limits:
+            cpu: 1500m
+            memory: 2500Mi  # reduce limit?
+          requests:
+            cpu: 300m
+            memory: 768Mi
+        # following could be configured by PodPreset?
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 3
+          periodSeconds: 5
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 3
+          periodSeconds: 5
+      - name: esp
+        image: gcr.io/endpoints-release/endpoints-runtime:1
+        args: [
+          "--ssl_port=9000",
+          "--service=$CLUSTER.endpoints.$PROJECT_ID.cloud.goog",
+          "--rollout_strategy=managed",
+          "--backend=grpc://127.0.0.1:5050",
+          "--healthz= ",  # for /
+        ]
+        volumeMounts:
+        - mountPath: /etc/nginx/ssl
+          name: nginx-ssl
+          readOnly: true
+        ports:
+        - containerPort: 9000
+          protocol: TCP
+        resources:
+          limits:
+            cpu: 100m
+            memory: 100Mi
+          requests:
+            cpu: 100m
+            memory: 100Mi
+      terminationGracePeriodSeconds: 300
+      volumes:
+      - name: nginx-ssl
+        secret:
+          secretName: nginx-ssl

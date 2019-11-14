@@ -1,0 +1,20 @@
+# Copyright 2018 Google Inc. All Rights Reserved.
+#
+# Note: In some cases after you use --preview, you may need to cancel preview state.
+# $ gcloud deployment-manager deployments cancel-preview ${deployment}
+
+
+imports:
+- path: ../templates/endpoints-addr.jinja
+- path: ../templates/endpoints-cert.jinja
+
+resources:
+- name: rbe-dev-endpoints-addr
+  type: ../templates/endpoints-addr.jinja
+  properties:
+    cluster: rbe-dev
+
+- name: rbe-dev-endpoints-cert
+  type: ../templates/endpoints-cert.jinja
+  properties:
+    cluster: rbe-dev

@@ -1,0 +1,17 @@
+# Copyright 2017 Google Inc. All Rights Reserved.
+#
+# Note: In some cases after you use --preview, you may need to cancel preview state.
+# $ gcloud deployment-manager deployments cancel-preview ${cluster}
+
+
+imports:
+- path: ../templates/rbe-cluster.jinja
+
+resources:
+- name: rbe-dev-cluster
+  type: ../templates/rbe-cluster.jinja
+  properties:
+    zone: us-central1-f
+    machineType: n1-highcpu-8
+    preemptible: true
+    maxNodeCount: 5
