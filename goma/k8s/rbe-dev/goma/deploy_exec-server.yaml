@@ -1,0 +1,62 @@
+# Copyright 2018 Google Inc. All Rights Reserved.
+apiVersion: apps/v1beta2
+kind: Deployment
+metadata:
+  labels:
+    app: exec-server
+  annotations:
+    imagetag: latest
+    buildtag: 20191206_012419
+  name: exec-server
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: exec-server
+  template:
+    metadata:
+      labels:
+        app: exec-server
+    spec:
+      containers:
+      - command:
+        - /opt/goma/bin/exec_server
+        - --trace-project-id=goma-fuchsia
+        - --file-addr=passthrough:///file-server:5050
+        - --configmap_uri=gs://goma-fuchsia-toolchain-config/rbe-dev.config
+        - --remoteexec-addr=remotebuildexecution.googleapis.com:443
+        - --remote-instance-prefix=projects/goma-fuchsia/instances
+        - --cmd-files-bucket=goma-fuchsia-files
+        name: exec-server
+        image: gcr.io/goma-fuchsia/exec-server@sha256:e242d0a3ac4a4a9408a6bd7f5d8101e70ce13bea69df8a40dcef940649fdab13
+        envFrom:
+        - configMapRef:
+            name: memorystore
+        ports:
+        - containerPort: 5050
+          protocol: TCP
+        - containerPort: 8081
+          protocol: TCP
+        resources:
+          limits:
+            cpu: 6000m
+            memory: 2500Mi
+          requests:
+            cpu: 3500m
+            memory: 2500Mi
+        # following could be configured by PodPreset?
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 120
+          periodSeconds: 5
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 120
+          periodSeconds: 5
+      terminationGracePeriodSeconds: 300
