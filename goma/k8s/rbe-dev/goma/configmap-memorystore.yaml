@@ -3,5 +3,5 @@ kind: ConfigMap
 metadata:
   name: memorystore
 data:
-  REDISHOST: "10.0.0.3"
+  REDISHOST: "10.39.182.235"
   REDISPORT: "6379"

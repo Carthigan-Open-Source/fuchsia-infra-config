@@ -6,7 +6,7 @@ metadata:
     app: exec-server
   annotations:
     imagetag: latest
-    buildtag: 20191206_012419
+    buildtag: 20191218_215210
   name: exec-server
 spec:
   replicas: 2
@@ -23,12 +23,13 @@ spec:
         - /opt/goma/bin/exec_server
         - --trace-project-id=goma-fuchsia
         - --file-addr=passthrough:///file-server:5050
-        - --configmap_uri=gs://goma-fuchsia-toolchain-config/rbe-dev.config
         - --remoteexec-addr=remotebuildexecution.googleapis.com:443
         - --remote-instance-prefix=projects/goma-fuchsia/instances
-        - --cmd-files-bucket=goma-fuchsia-files
+        - --toolchain-config-bucket=fuchsia-toolchain-images-gcr-toolchain-config
+        - --configmap_file=/etc/goma/toolchain-config/toolchain.config
+        - --cmd-files-bucket=fuchsia-toolchain-images-gcr-files
         name: exec-server
-        image: gcr.io/goma-fuchsia/exec-server@sha256:e242d0a3ac4a4a9408a6bd7f5d8101e70ce13bea69df8a40dcef940649fdab13
+        image: gcr.io/goma-fuchsia/exec-server@sha256:5029435ff1da2453b7b4d71da8e1c94d5bce28959c80fddd2d608a5f13ad6cd5
         envFrom:
         - configMapRef:
             name: memorystore
@@ -44,6 +45,9 @@ spec:
           requests:
             cpu: 3500m
             memory: 2500Mi
+        volumeMounts:
+        - mountPath: /etc/goma/toolchain-config
+          name: toolchain-config
         # following could be configured by PodPreset?
         livenessProbe:
           httpGet:
@@ -60,3 +64,8 @@ spec:
           initialDelaySeconds: 120
           periodSeconds: 5
       terminationGracePeriodSeconds: 300
+      volumes:
+      - name: toolchain-config
+        configMap:
+          defaultMode: 420
+          name: toolchain-config

@@ -6,7 +6,7 @@ metadata:
     app: execlog-server
   annotations:
     imagetag: latest
-    buildtag: 20191206_012419
+    buildtag: 20191218_215210
   name: execlog-server
 spec:
   replicas: 2
@@ -23,7 +23,7 @@ spec:
         - /opt/goma/bin/execlog_server
         - --project-id=goma-fuchsia
         name: execlog-server
-        image: gcr.io/goma-fuchsia/execlog-server@sha256:ba38bd4955b4f1f794699fbcf567b9610bfb1a6fe7e4d1c007dc54723147ab82
+        image: gcr.io/goma-fuchsia/execlog-server@sha256:f8e1229342e377a03a31b8c7dfbdaadea7dbb2d784a053aad83865128c81c83c
         ports:
         - containerPort: 5050
           protocol: TCP

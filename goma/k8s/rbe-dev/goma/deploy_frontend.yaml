@@ -6,7 +6,7 @@ metadata:
     app: frontend
   annotations:
     imagetag: latest
-    buildtag: 20191206_012419
+    buildtag: 20191218_215210
   name: frontend
 spec:
   replicas: 2
@@ -42,7 +42,7 @@ spec:
         - --gport=5050
         - --port=80
         name: frontend
-        image: gcr.io/goma-fuchsia/frontend@sha256:38bf17f5f50236bb1b80ca9163c676120939d541a35cf65f9d6bf7c26da09734
+        image: gcr.io/goma-fuchsia/frontend@sha256:69a9ff1a32ce5ab8c7a33afc9bc3031f760b8fe3d596125b2a6cdcd213e3d5bc
         ports:
         - containerPort: 5050
           protocol: TCP
