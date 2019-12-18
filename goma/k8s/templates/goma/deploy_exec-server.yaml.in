@@ -24,7 +24,6 @@ spec:
         - --trace-project-id=$PROJECT_ID
         - --file-addr=passthrough:///file-server:5050
         - --cmd-cache-addr=cmd-cache-server:5050
-        - --configmap_uri=$TOOLCHAIN_CONFIGMAP_URI
         name: exec-server
         image: gcr.io/$CONTAINER_PROJECT_ID/exec-server:$IMAGETAG
         ports:
