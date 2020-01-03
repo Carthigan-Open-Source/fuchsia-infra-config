@@ -11,7 +11,7 @@ resources:
 - name: rbe-dev-cluster
   type: ../templates/rbe-cluster.jinja
   properties:
-    zone: us-central1-f
+    zone: us-west1-b
     machineType: n1-highcpu-8
     preemptible: true
     maxNodeCount: 5
