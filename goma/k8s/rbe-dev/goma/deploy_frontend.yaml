@@ -6,7 +6,7 @@ metadata:
     app: frontend
   annotations:
     imagetag: latest
-    buildtag: 20191218_215210
+    buildtag: 20200103_200603
   name: frontend
 spec:
   replicas: 2
@@ -26,7 +26,7 @@ spec:
       containers:
       - command:
         - /opt/goma/bin/frontend
-        - --trace-project-id=goma-fuchsia
+        - --trace-project-id=fuchsia-infra-goma-dev
         - -auth-addr=passthrough:///auth-server:5050
         - >-
           --backend-config=local <
@@ -42,7 +42,7 @@ spec:
         - --gport=5050
         - --port=80
         name: frontend
-        image: gcr.io/goma-fuchsia/frontend@sha256:69a9ff1a32ce5ab8c7a33afc9bc3031f760b8fe3d596125b2a6cdcd213e3d5bc
+        image: gcr.io/fuchsia-toolchain-images-gcr/frontend@sha256:0b84c1b1495bcc7baa3634ca06143ed57467a8f531601bc4444a8b7f338facf2
         ports:
         - containerPort: 5050
           protocol: TCP
@@ -76,7 +76,7 @@ spec:
         image: gcr.io/endpoints-release/endpoints-runtime:1
         args: [
           "--ssl_port=9000",
-          "--service=rbe-dev.endpoints.goma-fuchsia.cloud.goog",
+          "--service=rbe-dev.endpoints.fuchsia-infra-goma-dev.cloud.goog",
           "--rollout_strategy=managed",
           "--backend=grpc://127.0.0.1:5050",
           "--healthz= ",  # for /

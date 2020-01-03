@@ -6,7 +6,7 @@ metadata:
     app: exec-server
   annotations:
     imagetag: latest
-    buildtag: 20191218_215210
+    buildtag: 20200103_200603
   name: exec-server
 spec:
   replicas: 2
@@ -21,15 +21,15 @@ spec:
       containers:
       - command:
         - /opt/goma/bin/exec_server
-        - --trace-project-id=goma-fuchsia
+        - --trace-project-id=fuchsia-infra-goma-dev
         - --file-addr=passthrough:///file-server:5050
         - --remoteexec-addr=remotebuildexecution.googleapis.com:443
-        - --remote-instance-prefix=projects/goma-fuchsia/instances
+        - --remote-instance-prefix=projects/fuchsia-infra-goma-dev/instances
         - --toolchain-config-bucket=fuchsia-toolchain-images-gcr-toolchain-config
         - --configmap_file=/etc/goma/toolchain-config/toolchain.config
         - --cmd-files-bucket=fuchsia-toolchain-images-gcr-files
         name: exec-server
-        image: gcr.io/goma-fuchsia/exec-server@sha256:5029435ff1da2453b7b4d71da8e1c94d5bce28959c80fddd2d608a5f13ad6cd5
+        image: gcr.io/fuchsia-toolchain-images-gcr/exec-server@sha256:ed6bbb62b6db10d46c067b3b947baa93cc3737c7acd4f74136f99927d5d8a269
         envFrom:
         - configMapRef:
             name: memorystore

@@ -6,7 +6,7 @@ metadata:
     app: file-server
   annotations:
     imagetag: latest
-    buildtag: 20191218_215210
+    buildtag: 20200103_200603
   name: file-server
 spec:
   replicas: 2
@@ -21,10 +21,10 @@ spec:
       containers:
       - command:
         - /opt/goma/bin/file_server
-        - --trace-project-id=goma-fuchsia
-        - --bucket=goma-fuchsia-rbe-dev-file-cache
+        - --trace-project-id=fuchsia-infra-goma-dev
+        - --bucket=fuchsia-infra-goma-dev-rbe-dev-file-cache
         name: file-server
-        image: gcr.io/goma-fuchsia/file-server@sha256:4bbfbfc5b6264359506ffe96480696c69a5311d8582d4921039130f003bbe781
+        image: gcr.io/fuchsia-toolchain-images-gcr/file-server@sha256:e68636d1d4c811238e5b4d1fa77da6d6b72489a4b8dbad69ea790b33755849b1
         ports:
         - containerPort: 5050
           protocol: TCP
