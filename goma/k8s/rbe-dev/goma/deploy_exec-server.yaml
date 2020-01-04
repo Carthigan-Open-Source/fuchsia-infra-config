@@ -6,7 +6,7 @@ metadata:
     app: exec-server
   annotations:
     imagetag: latest
-    buildtag: 20200103_200603
+    buildtag: 20200104_031754
   name: exec-server
 spec:
   replicas: 2
@@ -29,7 +29,7 @@ spec:
         - --configmap_file=/etc/goma/toolchain-config/toolchain.config
         - --cmd-files-bucket=fuchsia-toolchain-images-gcr-files
         name: exec-server
-        image: gcr.io/fuchsia-toolchain-images-gcr/exec-server@sha256:ed6bbb62b6db10d46c067b3b947baa93cc3737c7acd4f74136f99927d5d8a269
+        image: gcr.io/fuchsia-toolchain-images-gcr/exec-server@sha256:3c15c2897cd55b2925f1220add64c5555920c0cc7ea576c3df34c03a399655c2
         envFrom:
         - configMapRef:
             name: memorystore

@@ -6,7 +6,7 @@ metadata:
     app: frontend
   annotations:
     imagetag: latest
-    buildtag: 20200103_200603
+    buildtag: 20200104_031754
   name: frontend
 spec:
   replicas: 2
@@ -38,11 +38,10 @@ spec:
                  cluster: "rbe-dev"
                >
             >
-        - --trace-sampling-qps-limit=0.20
         - --gport=5050
         - --port=80
         name: frontend
-        image: gcr.io/fuchsia-toolchain-images-gcr/frontend@sha256:0b84c1b1495bcc7baa3634ca06143ed57467a8f531601bc4444a8b7f338facf2
+        image: gcr.io/fuchsia-toolchain-images-gcr/frontend@sha256:8254f696b96fd09b43897fd6828c59facba1d54dd5155e53f8c2b7618aa79372
         ports:
         - containerPort: 5050
           protocol: TCP
