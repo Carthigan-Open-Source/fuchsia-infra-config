@@ -34,7 +34,6 @@ spec:
             >
         - --trace-service-name=$CLUSTER
         - --trace-version-name=$TAG
-        - --trace-sampling-qps-limit=0.20
         - --gport=5050
         - --port=80
         name: frontend

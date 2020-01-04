@@ -38,7 +38,6 @@ spec:
                  cluster: "$CLUSTER"
                >
             >
-        - --trace-sampling-qps-limit=0.20
         - --gport=5050
         - --port=80
         name: frontend
