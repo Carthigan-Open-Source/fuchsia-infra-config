@@ -66,6 +66,6 @@ spec:
         configMap:
           defaultMode: 420
           name: acl
-      - name: service-accounts
-        secret:
-          secretName: service-accounts
+          #      - name: service-accounts
+          #        secret:
+          #          secretName: service-accounts
