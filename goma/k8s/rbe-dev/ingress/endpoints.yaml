@@ -8,7 +8,7 @@ metadata:
     kubernetes.io/ingress.global-static-ip-name: "rbe-dev-endpoints-address"
     kubernetes.io/ingress.allow-http: "false"
     kubernetes.io/ingress.class: "gce"
-    #    ingress.gcp.kubernetes.io/pre-shared-cert: "rbe-dev-endpoints-cert"
+    ingress.gcp.kubernetes.io/pre-shared-cert: "rbe-dev-endpoints-cert2"
 spec:
   tls:
   rules:
