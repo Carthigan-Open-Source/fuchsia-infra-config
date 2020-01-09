@@ -9,7 +9,7 @@ metadata:
     buildtag: 20200104_031754
   name: exec-server
 spec:
-  replicas: 2
+  replicas: 20
   selector:
     matchLabels:
       app: exec-server

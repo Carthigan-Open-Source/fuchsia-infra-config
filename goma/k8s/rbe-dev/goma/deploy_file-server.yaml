@@ -9,7 +9,7 @@ metadata:
     buildtag: 20200104_031754
   name: file-server
 spec:
-  replicas: 2
+  replicas: 6
   selector:
     matchLabels:
       app: file-server
