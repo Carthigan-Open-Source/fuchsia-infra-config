@@ -22,7 +22,8 @@ data:
       service_account: "default"
     }
     groups {
-      id: "project-fuchsia-all-task-accounts"
+      id: "service-account-fuchsia"
       audience: "687418631491-r6m1c3pr0lth5atp4ie07f03ae8omefc.apps.googleusercontent.com"
+      emails: "global-integration-ci-builder@fuchsia-infra.iam.gserviceaccount.com"
       service_account: "default"
     }
