@@ -9,7 +9,7 @@ metadata:
     buildtag: 20200104_031754
   name: frontend
 spec:
-  replicas: 8
+  replicas: 32
   strategy:
     rollingUpdate:
       maxSurge: 1
