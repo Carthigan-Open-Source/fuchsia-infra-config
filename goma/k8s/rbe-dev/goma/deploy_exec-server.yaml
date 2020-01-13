@@ -25,6 +25,7 @@ spec:
         - --file-addr=passthrough:///file-server:5050
         - --remoteexec-addr=remotebuildexecution.googleapis.com:443
         - --remote-instance-prefix=projects/fuchsia-infra-goma-dev/instances
+        - --pubsub-project-id=fuchsia-toolchain-images-gcr
         - --toolchain-config-bucket=fuchsia-toolchain-images-gcr-toolchain-config
         - --configmap_file=/etc/goma/toolchain-config/toolchain.config
         - --cmd-files-bucket=fuchsia-toolchain-images-gcr-files
