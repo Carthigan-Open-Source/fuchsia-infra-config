@@ -21,3 +21,8 @@ data:
       domains: "google.com"
       service_account: "default"
     }
+    groups {
+      id: "service-account-fuchsia"
+      emails: "global-integration-ci-builder@fuchsia-infra.iam.gserviceaccount.com"
+      service_account: "default"
+    }

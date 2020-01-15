@@ -44,8 +44,6 @@ spec:
         volumeMounts:
         - mountPath: /etc/goma/acl
           name: acl
-        - mountPath: /etc/goma/service-accounts
-          name: service-accounts
         # following could be configured by PodPreset?
         livenessProbe:
           httpGet:
@@ -66,6 +64,3 @@ spec:
         configMap:
           defaultMode: 420
           name: acl
-      - name: service-accounts
-        secret:
-          secretName: service-accounts
