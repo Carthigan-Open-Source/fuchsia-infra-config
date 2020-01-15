@@ -6,7 +6,7 @@ metadata:
     app: auth-server
   annotations:
     imagetag: latest
-    buildtag: 20200104_031754
+    buildtag: 20200115_182514
   name: auth-server
 spec:
   replicas: 2
@@ -28,7 +28,7 @@ spec:
         - --remoteexec-addr=remotebuildexecution.googleapis.com:443
         - --remote-instance-name=projects/fuchsia-infra-goma-dev/instances/default_instance
         name: auth-server
-        image: gcr.io/fuchsia-toolchain-images-gcr/auth-server@sha256:a0ece85a450d0fbdc5b159e7d9b6999f51fbccdcdf331113cdeb65855804bebd
+        image: gcr.io/fuchsia-toolchain-images-gcr/auth-server@sha256:3278f1945a815bde07f53b51b591a9743f1cd80e1731e1c435da46f650846296
         ports:
         - containerPort: 5050
           protocol: TCP
@@ -44,8 +44,6 @@ spec:
         volumeMounts:
         - mountPath: /etc/goma/acl
           name: acl
-        # - mountPath: /etc/goma/service-accounts
-        #   name: service-accounts
         # following could be configured by PodPreset?
         livenessProbe:
           httpGet:
@@ -66,6 +64,3 @@ spec:
         configMap:
           defaultMode: 420
           name: acl
-          #      - name: service-accounts
-          #        secret:
-          #          secretName: service-accounts

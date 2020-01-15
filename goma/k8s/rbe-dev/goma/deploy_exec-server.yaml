@@ -1,12 +1,11 @@
-# Copyright 2018 Google Inc. All Rights Reserved.
 apiVersion: apps/v1beta2
 kind: Deployment
 metadata:
+  annotations:
+    buildtag: 20200115182514
+    imagetag: latest
   labels:
     app: exec-server
-  annotations:
-    imagetag: latest
-    buildtag: 20200104_031754
   name: exec-server
 spec:
   replicas: 80
@@ -25,20 +24,33 @@ spec:
         - --file-addr=passthrough:///file-server:5050
         - --remoteexec-addr=remotebuildexecution.googleapis.com:443
         - --remote-instance-prefix=projects/fuchsia-infra-goma-dev/instances
-        - --pubsub-project-id=fuchsia-toolchain-images-gcr
         - --toolchain-config-bucket=fuchsia-toolchain-images-gcr-toolchain-config
         - --configmap_file=/etc/goma/toolchain-config/toolchain.config
         - --cmd-files-bucket=fuchsia-toolchain-images-gcr-files
-        name: exec-server
-        image: gcr.io/fuchsia-toolchain-images-gcr/exec-server@sha256:3c15c2897cd55b2925f1220add64c5555920c0cc7ea576c3df34c03a399655c2
         envFrom:
         - configMapRef:
             name: memorystore
+        image: gcr.io/fuchsia-toolchain-images-gcr/exec-server@sha256:3227edaae0d5b51b55cc9c392d957147df4724832b0859c41016446aadb85f54
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 120
+          periodSeconds: 5
+        name: exec-server
         ports:
         - containerPort: 5050
           protocol: TCP
         - containerPort: 8081
           protocol: TCP
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 120
+          periodSeconds: 5
         resources:
           limits:
             cpu: 6000m
@@ -49,24 +61,9 @@ spec:
         volumeMounts:
         - mountPath: /etc/goma/toolchain-config
           name: toolchain-config
-        # following could be configured by PodPreset?
-        livenessProbe:
-          httpGet:
-            path: /healthz
-            port: 8081
-            scheme: HTTP
-          initialDelaySeconds: 120
-          periodSeconds: 5
-        readinessProbe:
-          httpGet:
-            path: /healthz
-            port: 8081
-            scheme: HTTP
-          initialDelaySeconds: 120
-          periodSeconds: 5
       terminationGracePeriodSeconds: 300
       volumes:
-      - name: toolchain-config
-        configMap:
+      - configMap:
           defaultMode: 420
           name: toolchain-config
+        name: toolchain-config

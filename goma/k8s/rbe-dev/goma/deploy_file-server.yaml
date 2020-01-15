@@ -1,12 +1,11 @@
-# Copyright 2018 Google Inc. All Rights Reserved.
 apiVersion: apps/v1beta2
 kind: Deployment
 metadata:
+  annotations:
+    buildtag: 20200115182514
+    imagetag: latest
   labels:
     app: file-server
-  annotations:
-    imagetag: latest
-    buildtag: 20200104_031754
   name: file-server
 spec:
   replicas: 24
@@ -23,21 +22,7 @@ spec:
         - /opt/goma/bin/file_server
         - --trace-project-id=fuchsia-infra-goma-dev
         - --bucket=fuchsia-infra-goma-dev-rbe-dev-file-cache
-        name: file-server
-        image: gcr.io/fuchsia-toolchain-images-gcr/file-server@sha256:9779626b93bf30f9e6a46d529edda671e3d6be70437cd066835a30d8113dc51c
-        ports:
-        - containerPort: 5050
-          protocol: TCP
-        - containerPort: 8081
-          protocol: TCP
-        resources:
-          limits:
-            cpu: 1320m
-            memory: 2000Mi
-          requests:
-            cpu: 1000m
-            memory: 2000Mi
-        # following could be configured by PodPreset?
+        image: gcr.io/fuchsia-toolchain-images-gcr/file-server@sha256:b4ff3b8e77d3a284f5ff771fb52e0c2e0e0c625cb39efe86012177c0dac89bd8
         livenessProbe:
           httpGet:
             path: /healthz
@@ -45,6 +30,12 @@ spec:
             scheme: HTTP
           initialDelaySeconds: 3
           periodSeconds: 5
+        name: file-server
+        ports:
+        - containerPort: 5050
+          protocol: TCP
+        - containerPort: 8081
+          protocol: TCP
         readinessProbe:
           httpGet:
             path: /healthz
@@ -52,3 +43,10 @@ spec:
             scheme: HTTP
           initialDelaySeconds: 3
           periodSeconds: 5
+        resources:
+          limits:
+            cpu: 1320m
+            memory: 2000Mi
+          requests:
+            cpu: 1000m
+            memory: 2000Mi
