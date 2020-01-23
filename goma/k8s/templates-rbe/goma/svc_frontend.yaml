@@ -1,4 +1,7 @@
-# Copyright 2018 Google Inc. All Rights Reserved.
+# Copyright 2020 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style
+# license that can be found in the LICENSE file.
+
 apiVersion: v1
 kind: Service
 metadata:
@@ -7,6 +10,8 @@ metadata:
   name: frontend
   annotations:
     service.alpha.kubernetes.io/app-protocols: '{"http2":"HTTP2"}'
+    beta.cloud.google.com/backend-config:
+      '{"ports": {"http": "backend-config", "http2": "backend-config"}}'
 spec:
   ports:
   - name: http
