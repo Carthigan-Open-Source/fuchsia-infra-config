@@ -23,7 +23,7 @@ spec:
         - /opt/goma/bin/execlog_server
         - --project-id=fuchsia-infra-goma-dev
         name: execlog-server
-        image: gcr.io/fuchsia-toolchain-images-gcr/execlog-server@sha256:91599b718d9225062601af0170c7b77740bf3de56a618212ad603df9d8e03fd7
+        image: gcr.io/goma-fuchsia/execlog-server@sha256:df24580193817bbbda79a411d89af50c9eab59fe8aa3cc348ce7362b92d328a1
         ports:
         - containerPort: 5050
           protocol: TCP

@@ -28,7 +28,7 @@ spec:
         - --remoteexec-addr=remotebuildexecution.googleapis.com:443
         - --remote-instance-name=projects/fuchsia-infra-goma-dev/instances/default_instance
         name: auth-server
-        image: gcr.io/fuchsia-toolchain-images-gcr/auth-server@sha256:40032c56786a455b15d8267e96690851670735428f93450c4137a2fd56c9cefa
+        image: gcr.io/goma-fuchsia/auth-server@sha256:8bcb786096f0e1bc748d9052de54b7017d2d07c36664ff81d2c3aa75b038a0b1
         ports:
         - containerPort: 5050
           protocol: TCP

@@ -39,7 +39,7 @@ spec:
             >
         - --gport=5050
         - --port=80
-        image: gcr.io/fuchsia-toolchain-images-gcr/frontend@sha256:fded4fec0baba6eb8d49b183a2227379b6cf1a815ef984ebd7637a071f864ef7
+        image: gcr.io/goma-fuchsia/frontend@sha256:a805b8e210d0537a3ff97d9c3d5b49f517bb30d4bc5369307586630729975d17
         livenessProbe:
           httpGet:
             path: /healthz
