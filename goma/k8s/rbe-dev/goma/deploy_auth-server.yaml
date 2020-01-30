@@ -6,7 +6,7 @@ metadata:
     app: auth-server
   annotations:
     imagetag: latest
-    buildtag: 20200124_182615
+    buildtag: 20200130_072527
   name: auth-server
 spec:
   replicas: 2
@@ -28,7 +28,7 @@ spec:
         - --remoteexec-addr=remotebuildexecution.googleapis.com:443
         - --remote-instance-name=projects/fuchsia-infra-goma-dev/instances/default_instance
         name: auth-server
-        image: gcr.io/goma-fuchsia/auth-server@sha256:d2728758cd009b91f215a3cb581adee067495e993fcd092030e8eaf52199310d
+        image: gcr.io/fuchsia-toolchain-images-gcr/auth-server@sha256:c853c4b5219d3b7231f81b911f908309e9f967f416d7ab68c504d9ee78f54eee
         ports:
         - containerPort: 5050
           protocol: TCP
