@@ -30,7 +30,7 @@ spec:
         envFrom:
         - configMapRef:
             name: memorystore
-        image: gcr.io/goma-fuchsia/exec-server@sha256:25543f7c9eddd828707ab45236db4a3852023d3419c33eacf30fadcff1a1c9e9
+        image: gcr.io/goma-fuchsia/exec-server@sha256:c5066bd65b41356f927ab6b46b4292d25fb993cf6445a36f14f0f7a5b30452df
         livenessProbe:
           httpGet:
             path: /healthz
