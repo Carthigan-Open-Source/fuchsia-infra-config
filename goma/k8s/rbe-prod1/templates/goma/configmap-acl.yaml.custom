@@ -1,0 +1,28 @@
+# Copyright 2020 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: acl
+data:
+  acl: |
+    groups {
+      id: "goma-dev"
+      audience: "687418631491-r6m1c3pr0lth5atp4ie07f03ae8omefc.apps.googleusercontent.com"
+      emails: "haowei@google.com"
+      emails: "nmulcahey@google.com"
+      service_account: "default"
+    }
+    groups {
+      id: "googler"
+      audience: "687418631491-r6m1c3pr0lth5atp4ie07f03ae8omefc.apps.googleusercontent.com"
+      domains: "google.com"
+      service_account: "default"
+    }
+    groups {
+      id: "service-account-fuchsia"
+      emails: "global-integration-ci-builder@fuchsia-infra.iam.gserviceaccount.com"
+      service_account: "default"
+    }
