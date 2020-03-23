@@ -7,6 +7,7 @@ metadata:
   labels:
     app: file-server
   name: file-server
+  namespace: goma
 spec:
   replicas: 6
   selector:
