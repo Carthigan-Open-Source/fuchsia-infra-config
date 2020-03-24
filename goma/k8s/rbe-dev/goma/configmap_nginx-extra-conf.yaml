@@ -3,6 +3,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: nginx-extra-conf
+  namespace: goma
 data:
   # esp's nginx.conf has
   #   include /var/lib/nginx/extra/*.conf;

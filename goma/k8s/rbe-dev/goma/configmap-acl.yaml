@@ -6,6 +6,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: acl
+  namespace: goma
 data:
   acl: |
     groups {

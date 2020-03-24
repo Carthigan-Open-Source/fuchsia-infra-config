@@ -5,6 +5,7 @@ metadata:
   labels:
     app: exec-server
   name: exec-server
+  namespace: goma
 spec:
   ports:
   - name: grpc

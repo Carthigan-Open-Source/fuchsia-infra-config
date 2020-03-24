@@ -5,6 +5,7 @@ metadata:
   labels:
     app: execlog-server
   name: execlog-server
+  namespace: goma
 spec:
   ports:
   - name: grpc

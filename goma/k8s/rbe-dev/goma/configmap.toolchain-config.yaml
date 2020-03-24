@@ -5,6 +5,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: toolchain-config
+  namespace: goma
 data:
  # default toolchain.config
  #  enable arbtrary toolchain support
