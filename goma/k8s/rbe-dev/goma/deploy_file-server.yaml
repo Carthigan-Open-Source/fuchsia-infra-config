@@ -25,7 +25,7 @@ spec:
         - /opt/goma/bin/file_server
         - --trace-project-id=fuchsia-infra-goma-dev
         - --bucket=fuchsia-infra-goma-dev-rbe-dev-file-cache
-        image: gcr.io/fuchsia-toolchain-images-gcr/file-server@sha256:d4767d58f1c248a50f8b502b37f0710de09de55860df5c0e3caa58d0111baf8d
+        image: gcr.io/goma-fuchsia/file-server@sha256:1f000d13155f7f4d9d3fbfa47149646518feea6a2ce7696697a39cfe7f221010
         livenessProbe:
           httpGet:
             path: /healthz

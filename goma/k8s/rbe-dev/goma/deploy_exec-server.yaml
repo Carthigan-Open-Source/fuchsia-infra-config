@@ -30,10 +30,11 @@ spec:
         - --toolchain-config-bucket=fuchsia-toolchain-images-gcr-toolchain-config
         - --configmap_file=/etc/goma/toolchain-config/toolchain.config
         - --cmd-files-bucket=fuchsia-toolchain-images-gcr-files
+        - --fetch-config-parallel=true
         envFrom:
         - configMapRef:
             name: memorystore
-        image: gcr.io/fuchsia-toolchain-images-gcr/exec-server@sha256:d25976f256ee0b761f36821e8bbebac74788b00e5beba4ff3754d782400b5c89
+        image: gcr.io/goma-fuchsia/exec-server@sha256:bda8beb5a0bb509d51ea9d49e85ab51b4a94b6747450b70a5dd1e55aa4fedab1
         livenessProbe:
           httpGet:
             path: /healthz
