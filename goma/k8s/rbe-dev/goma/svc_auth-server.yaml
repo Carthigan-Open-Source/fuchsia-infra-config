@@ -5,7 +5,6 @@ metadata:
   labels:
     app: auth-server
   name: auth-server
-  namespace: goma
 spec:
   ports:
   - name: grpc
