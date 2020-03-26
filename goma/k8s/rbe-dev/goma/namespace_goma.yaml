@@ -4,5 +4,4 @@ metadata:
   name: goma
   labels:
     name: goma
-    istio-injection: enabled
 
