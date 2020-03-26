@@ -7,7 +7,6 @@ metadata:
   labels:
     app: exec-server
   name: exec-server
-  namespace: goma
 spec:
   replicas: 20
   selector:

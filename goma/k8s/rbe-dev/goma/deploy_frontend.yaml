@@ -7,7 +7,6 @@ metadata:
   labels:
     app: frontend
   name: frontend
-  namespace: goma
 spec:
   replicas: 10
   selector:
