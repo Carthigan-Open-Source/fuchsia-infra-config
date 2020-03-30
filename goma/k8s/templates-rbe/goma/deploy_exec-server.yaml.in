@@ -30,6 +30,7 @@ spec:
         - --toolchain-config-bucket=$TOOLCHAIN_CONFIG_BUCKET
         - --configmap_file=/etc/goma/toolchain-config/toolchain.config
         - --cmd-files-bucket=$CMD_FILES_BUCKET
+        - --fetch-config-parallel=true
         name: exec-server
         image: gcr.io/$CONTAINER_PROJECT_ID/exec-server:$IMAGETAG
         envFrom:

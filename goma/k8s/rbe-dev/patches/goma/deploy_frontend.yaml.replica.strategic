@@ -1,2 +1,2 @@
 spec:
- replicas: 40
+ replicas: 10
