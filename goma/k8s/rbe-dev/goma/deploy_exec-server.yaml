@@ -2,7 +2,7 @@ apiVersion: apps/v1beta2
 kind: Deployment
 metadata:
   annotations:
-    buildtag: 20200130072527
+    buildtag: 20200330184924
     imagetag: latest
   labels:
     app: exec-server
@@ -14,8 +14,6 @@ spec:
       app: exec-server
   template:
     metadata:
-      annotations:
-        sidecar.istio.io/inject: "true"
       labels:
         app: exec-server
     spec:
@@ -33,7 +31,7 @@ spec:
         envFrom:
         - configMapRef:
             name: memorystore
-        image: gcr.io/goma-fuchsia/exec-server@sha256:bda8beb5a0bb509d51ea9d49e85ab51b4a94b6747450b70a5dd1e55aa4fedab1
+        image: gcr.io/fuchsia-toolchain-images-gcr/exec-server@sha256:9b151878389b2cbc944a56992f1b5a424c1e8dc1c86e9a2108fa4e6e87ca48ea
         livenessProbe:
           httpGet:
             path: /healthz

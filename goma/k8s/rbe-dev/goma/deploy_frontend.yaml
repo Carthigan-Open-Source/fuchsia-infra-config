@@ -2,7 +2,7 @@ apiVersion: apps/v1beta2
 kind: Deployment
 metadata:
   annotations:
-    buildtag: 20200130072527
+    buildtag: 20200330184924
     imagetag: latest
   labels:
     app: frontend
@@ -19,8 +19,6 @@ spec:
     type: RollingUpdate
   template:
     metadata:
-      annotations:
-        sidecar.istio.io/inject: "true"
       labels:
         app: frontend
     spec:
@@ -41,7 +39,7 @@ spec:
             >
         - --gport=5050
         - --port=80
-        image: gcr.io/goma-fuchsia/frontend@sha256:b72aa8dbfc953593a2d2ccb8ab125d4b94f5968c6075a7ea51a7fd3f6807726a
+        image: gcr.io/fuchsia-toolchain-images-gcr/frontend@sha256:281c9caac0ae67930fbb8cd7755ba8ef93f24fc634c544b4a1dea44aa9d811fd
         livenessProbe:
           httpGet:
             path: /healthz

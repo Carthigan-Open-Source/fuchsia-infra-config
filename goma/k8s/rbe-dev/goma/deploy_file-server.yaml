@@ -2,7 +2,7 @@ apiVersion: apps/v1beta2
 kind: Deployment
 metadata:
   annotations:
-    buildtag: 20200130072527
+    buildtag: 20200330184924
     imagetag: latest
   labels:
     app: file-server
@@ -14,8 +14,6 @@ spec:
       app: file-server
   template:
     metadata:
-      annotations:
-        sidecar.istio.io/inject: "true"
       labels:
         app: file-server
     spec:
@@ -24,7 +22,7 @@ spec:
         - /opt/goma/bin/file_server
         - --trace-project-id=fuchsia-infra-goma-dev
         - --bucket=fuchsia-infra-goma-dev-rbe-dev-file-cache
-        image: gcr.io/goma-fuchsia/file-server@sha256:1f000d13155f7f4d9d3fbfa47149646518feea6a2ce7696697a39cfe7f221010
+        image: gcr.io/fuchsia-toolchain-images-gcr/file-server@sha256:2e87b91d90be2b4d889477204834e654bd290c9543d464ba1c26474bf0d61016
         livenessProbe:
           httpGet:
             path: /healthz
