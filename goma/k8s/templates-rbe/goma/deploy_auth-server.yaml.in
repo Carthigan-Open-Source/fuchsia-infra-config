@@ -15,8 +15,6 @@ spec:
       app: auth-server
   template:
     metadata:
-      annotations:
-        sidecar.istio.io/inject: "true"
       labels:
         app: auth-server
     spec:

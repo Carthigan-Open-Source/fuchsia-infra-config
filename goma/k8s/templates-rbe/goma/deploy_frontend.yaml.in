@@ -20,8 +20,6 @@ spec:
       app: frontend
   template:
     metadata:
-      annotations:
-        sidecar.istio.io/inject: "true"
       labels:
         app: frontend
     spec:

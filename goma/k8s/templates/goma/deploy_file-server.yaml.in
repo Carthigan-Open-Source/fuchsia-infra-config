@@ -15,8 +15,6 @@ spec:
       app: file-server
   template:
     metadata:
-      annotations:
-        sidecar.istio.io/inject: "true"
       labels:
         app: file-server
     spec:
