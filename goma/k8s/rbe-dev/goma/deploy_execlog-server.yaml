@@ -13,6 +13,11 @@ spec:
   selector:
     matchLabels:
       app: execlog-server
+  strategy:
+    rollingUpdate:
+      maxSurge: 2
+      maxUnavailable: 0
+    type: RollingUpdate
   template:
     metadata:
       labels:
@@ -31,23 +36,23 @@ spec:
           protocol: TCP
         resources:
           limits:
-            cpu: 1500m
-            memory: 1000Mi
+            cpu: 200m
+            memory: 256Mi
           requests:
-            cpu: 800m
-            memory: 200Mi
+            cpu: 100m
+            memory: 128Mi
         # following could be configured by PodPreset?
         livenessProbe:
           httpGet:
             path: /healthz
             port: 8081
             scheme: HTTP
-          initialDelaySeconds: 3
+          initialDelaySeconds: 5
           periodSeconds: 5
         readinessProbe:
           httpGet:
             path: /healthz
             port: 8081
             scheme: HTTP
-          initialDelaySeconds: 3
+          initialDelaySeconds: 5
           periodSeconds: 5

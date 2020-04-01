@@ -8,10 +8,15 @@ metadata:
     app: exec-server
   name: exec-server
 spec:
-  replicas: 20
+  replicas: 32
   selector:
     matchLabels:
       app: exec-server
+  strategy:
+    rollingUpdate:
+      maxSurge: 16
+      maxUnavailable: 0
+    type: RollingUpdate
   template:
     metadata:
       labels:
@@ -37,7 +42,7 @@ spec:
             path: /healthz
             port: 8081
             scheme: HTTP
-          initialDelaySeconds: 120
+          initialDelaySeconds: 10
           periodSeconds: 5
         name: exec-server
         ports:
@@ -50,15 +55,15 @@ spec:
             path: /healthz
             port: 8081
             scheme: HTTP
-          initialDelaySeconds: 120
+          initialDelaySeconds: 10
           periodSeconds: 5
         resources:
           limits:
-            cpu: 6000m
-            memory: 2500Mi
+            cpu: 500m
+            memory: 2048Mi
           requests:
-            cpu: 3500m
-            memory: 2500Mi
+            cpu: 250m
+            memory: 1024Mi
         volumeMounts:
         - mountPath: /etc/goma/toolchain-config
           name: toolchain-config
