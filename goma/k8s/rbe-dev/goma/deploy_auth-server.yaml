@@ -1,12 +1,11 @@
-# Copyright 2018 Google Inc. All Rights Reserved.
 apiVersion: apps/v1beta2
 kind: Deployment
 metadata:
+  annotations:
+    buildtag: 20200402173938
+    imagetag: latest
   labels:
     app: auth-server
-  annotations:
-    imagetag: latest
-    buildtag: 20200330_184924
   name: auth-server
 spec:
   replicas: 2
@@ -32,13 +31,27 @@ spec:
         - --service-account-json-dir=/etc/goma/service-accounts
         - --remoteexec-addr=remotebuildexecution.googleapis.com:443
         - --remote-instance-name=projects/fuchsia-infra-goma-dev/instances/default_instance
+        image: gcr.io/fuchsia-toolchain-images-gcr/auth-server@sha256:2d8c112122bf9f4dd0ee15057c77bd8db96c88cf5735293a620cda821ae397b9
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 5
         name: auth-server
-        image: gcr.io/fuchsia-toolchain-images-gcr/auth-server@sha256:16edcbc30263bbaf48474824fd25a1903be6ad63fa3ecf642ced8210812941b6
         ports:
         - containerPort: 5050
           protocol: TCP
         - containerPort: 8081
           protocol: TCP
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 5
         resources:
           limits:
             cpu: 50m
@@ -49,23 +62,8 @@ spec:
         volumeMounts:
         - mountPath: /etc/goma/acl
           name: acl
-        # following could be configured by PodPreset?
-        livenessProbe:
-          httpGet:
-            path: /healthz
-            port: 8081
-            scheme: HTTP
-          initialDelaySeconds: 5
-          periodSeconds: 5
-        readinessProbe:
-          httpGet:
-            path: /healthz
-            port: 8081
-            scheme: HTTP
-          initialDelaySeconds: 5
-          periodSeconds: 5
       volumes:
-      - name: acl
-        configMap:
+      - configMap:
           defaultMode: 420
           name: acl
+        name: acl

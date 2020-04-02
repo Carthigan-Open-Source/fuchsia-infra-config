@@ -1,12 +1,11 @@
-# Copyright 2018 Google Inc. All Rights Reserved.
 apiVersion: apps/v1beta2
 kind: Deployment
 metadata:
+  annotations:
+    buildtag: 20200402173938
+    imagetag: latest
   labels:
     app: execlog-server
-  annotations:
-    imagetag: latest
-    buildtag: 20200330_184924
   name: execlog-server
 spec:
   replicas: 2
@@ -27,21 +26,7 @@ spec:
       - command:
         - /opt/goma/bin/execlog_server
         - --project-id=fuchsia-infra-goma-dev
-        name: execlog-server
-        image: gcr.io/fuchsia-toolchain-images-gcr/execlog-server@sha256:aa0cbfe209e1853852a2062632a0237947c0bdc7f55259e8bbeb427edf468a04
-        ports:
-        - containerPort: 5050
-          protocol: TCP
-        - containerPort: 8081
-          protocol: TCP
-        resources:
-          limits:
-            cpu: 200m
-            memory: 256Mi
-          requests:
-            cpu: 100m
-            memory: 128Mi
-        # following could be configured by PodPreset?
+        image: gcr.io/fuchsia-toolchain-images-gcr/execlog-server@sha256:0ac0ecb382325dac645fd5ff0035fb616b06a6ff27e2e3058e834bda6910e949
         livenessProbe:
           httpGet:
             path: /healthz
@@ -49,6 +34,12 @@ spec:
             scheme: HTTP
           initialDelaySeconds: 5
           periodSeconds: 5
+        name: execlog-server
+        ports:
+        - containerPort: 5050
+          protocol: TCP
+        - containerPort: 8081
+          protocol: TCP
         readinessProbe:
           httpGet:
             path: /healthz
@@ -56,3 +47,10 @@ spec:
             scheme: HTTP
           initialDelaySeconds: 5
           periodSeconds: 5
+        resources:
+          limits:
+            cpu: 200m
+            memory: 256Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
