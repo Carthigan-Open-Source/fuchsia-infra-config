@@ -1,0 +1,3 @@
+metadata:
+  annotations:
+    ingress.gcp.kubernetes.io/pre-shared-cert: "rbe-prod1-endpoints-cert"

@@ -16,12 +16,7 @@ data:
     }
     groups {
       id: "service-account-fuchsia"
-      emails: "fuchsia-ci-builder@fuchsia-infra.iam.gserviceaccount.com"
-      emails: "fuchsia-try-builder@fuchsia-infra.iam.gserviceaccount.com"
       emails: "global-integration-ci-builder@fuchsia-infra.iam.gserviceaccount.com"
-      emails: "global-integration-try-builder@fuchsia-infra.iam.gserviceaccount.com"
-      emails: "vendor-google-ci-builder@fuchsia-infra.iam.gserviceaccount.com"
-      emails: "vendor-google-try-builder@fuchsia-infra.iam.gserviceaccount.com"
 
       service_account: "default"
     }

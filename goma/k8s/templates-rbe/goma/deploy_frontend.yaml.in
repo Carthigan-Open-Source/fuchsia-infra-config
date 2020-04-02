@@ -9,10 +9,13 @@ metadata:
     buildtag: $TAG
   name: frontend
 spec:
-  replicas: 2
+  replicas: 16
+  selector:
+    matchLabels:
+      app: frontend
   strategy:
     rollingUpdate:
-      maxSurge: 1
+      maxSurge: 8
       maxUnavailable: 0
     type: RollingUpdate
   selector:
@@ -27,6 +30,7 @@ spec:
       - command:
         - /opt/goma/bin/frontend
         - --trace-project-id=$PROJECT_ID
+        - --memory-margin=
         - -auth-addr=passthrough:///auth-server:5050
         - >-
           --backend-config=local <
@@ -51,25 +55,25 @@ spec:
           protocol: TCP
         resources:
           limits:
-            cpu: 2000m
+            cpu: 800m
             memory: 1024Mi
           requests:
-            cpu: 1300m
-            memory: 1024Mi
+            cpu: 400m
+            memory: 512Mi
         # following could be configured by PodPreset?
         livenessProbe:
           httpGet:
             path: /healthz
             port: 8081
             scheme: HTTP
-          initialDelaySeconds: 3
+          initialDelaySeconds: 5
           periodSeconds: 5
         readinessProbe:
           httpGet:
             path: /healthz
             port: 8081
             scheme: HTTP
-          initialDelaySeconds: 3
+          initialDelaySeconds: 5
           periodSeconds: 5
       - name: esp
         image: gcr.io/endpoints-release/endpoints-runtime:1
@@ -92,12 +96,11 @@ spec:
           protocol: TCP
         resources:
           limits:
-            # http://b/141348920 rbe-prod1: esp upstream timed out (110: Connection timed out)
-            cpu: 1000m
-            memory: 800Mi
+            cpu: 100m
+            memory: 128Mi
           requests:
-            cpu: 500m
-            memory: 800Mi
+            cpu: 50m
+            memory: 64Mi
       terminationGracePeriodSeconds: 300
       volumes:
       - name: nginx-ssl

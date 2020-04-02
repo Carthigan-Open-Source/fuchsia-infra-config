@@ -9,10 +9,15 @@ metadata:
     buildtag: $TAG
   name: exec-server
 spec:
-  replicas: 2
+  replicas: 32
   selector:
     matchLabels:
       app: exec-server
+  strategy:
+    rollingUpdate:
+      maxSurge: 16
+      maxUnavailable: 0
+    type: RollingUpdate
   template:
     metadata:
       labels:
@@ -41,11 +46,11 @@ spec:
           protocol: TCP
         resources:
           limits:
-            cpu: 6000m
-            memory: 2500Mi
+            cpu: 500m
+            memory: 2048Mi
           requests:
-            cpu: 3500m
-            memory: 2500Mi
+            cpu: 250m
+            memory: 1024Mi
         volumeMounts:
         - mountPath: /etc/goma/toolchain-config
           name: toolchain-config
@@ -55,14 +60,14 @@ spec:
             path: /healthz
             port: 8081
             scheme: HTTP
-          initialDelaySeconds: 120
+          initialDelaySeconds: 10
           periodSeconds: 5
         readinessProbe:
           httpGet:
             path: /healthz
             port: 8081
             scheme: HTTP
-          initialDelaySeconds: 120
+          initialDelaySeconds: 10
           periodSeconds: 5
       terminationGracePeriodSeconds: 300
       volumes:

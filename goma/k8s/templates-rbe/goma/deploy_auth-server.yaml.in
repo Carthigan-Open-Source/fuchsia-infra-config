@@ -13,6 +13,11 @@ spec:
   selector:
     matchLabels:
       app: auth-server
+  strategy:
+    rollingUpdate:
+      maxSurge: 2
+      maxUnavailable: 0
+    type: RollingUpdate
   template:
     metadata:
       labels:
@@ -36,11 +41,11 @@ spec:
           protocol: TCP
         resources:
           limits:
-            cpu: 1500m
-            memory: 1500Mi
+            cpu: 50m
+            memory: 64Mi
           requests:
-            cpu: 100m
-            memory: 100Mi
+            cpu: 25m
+            memory: 32Mi
         volumeMounts:
         - mountPath: /etc/goma/acl
           name: acl
@@ -50,14 +55,14 @@ spec:
             path: /healthz
             port: 8081
             scheme: HTTP
-          initialDelaySeconds: 3
+          initialDelaySeconds: 5
           periodSeconds: 5
         readinessProbe:
           httpGet:
             path: /healthz
             port: 8081
             scheme: HTTP
-          initialDelaySeconds: 3
+          initialDelaySeconds: 5
           periodSeconds: 5
       volumes:
       - name: acl
