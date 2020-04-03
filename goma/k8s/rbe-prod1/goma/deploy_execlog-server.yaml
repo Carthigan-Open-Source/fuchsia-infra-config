@@ -1,0 +1,56 @@
+apiVersion: apps/v1beta2
+kind: Deployment
+metadata:
+  annotations:
+    buildtag: 20200403185956
+    imagetag: latest
+  labels:
+    app: execlog-server
+  name: execlog-server
+spec:
+  replicas: 8
+  selector:
+    matchLabels:
+      app: execlog-server
+  strategy:
+    rollingUpdate:
+      maxSurge: 4
+      maxUnavailable: 0
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: execlog-server
+    spec:
+      containers:
+      - command:
+        - /opt/goma/bin/execlog_server
+        - --project-id=fuchsia-infra-goma-prod
+        image: gcr.io/fuchsia-toolchain-images-gcr/execlog-server@sha256:0ac0ecb382325dac645fd5ff0035fb616b06a6ff27e2e3058e834bda6910e949
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        name: execlog-server
+        ports:
+        - containerPort: 5050
+          protocol: TCP
+        - containerPort: 8081
+          protocol: TCP
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        resources:
+          limits:
+            cpu: 200m
+            memory: 256Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi

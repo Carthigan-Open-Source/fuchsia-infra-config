@@ -1,0 +1,57 @@
+apiVersion: apps/v1beta2
+kind: Deployment
+metadata:
+  annotations:
+    buildtag: 20200403185956
+    imagetag: latest
+  labels:
+    app: file-server
+  name: file-server
+spec:
+  replicas: 16
+  selector:
+    matchLabels:
+      app: file-server
+  strategy:
+    rollingUpdate:
+      maxSurge: 8
+      maxUnavailable: 0
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: file-server
+    spec:
+      containers:
+      - command:
+        - /opt/goma/bin/file_server
+        - --trace-project-id=fuchsia-infra-goma-prod
+        - --bucket=fuchsia-infra-goma-prod-rbe-prod1-file-cache
+        image: gcr.io/fuchsia-toolchain-images-gcr/file-server@sha256:3ca8b7d3b7bf2b6665e21f55f8c88c04753cb4c678539c8fc68662d30335d042
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        name: file-server
+        ports:
+        - containerPort: 5050
+          protocol: TCP
+        - containerPort: 8081
+          protocol: TCP
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        resources:
+          limits:
+            cpu: 1000m
+            memory: 2048Mi
+          requests:
+            cpu: 500m
+            memory: 1024Mi
