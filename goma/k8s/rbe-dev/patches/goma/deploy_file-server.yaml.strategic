@@ -3,3 +3,8 @@ spec:
   strategy:
     rollingUpdate:
       maxSurge: 2
+  template:
+    spec:
+      envFrom:
+      - configMapRef:
+          name: memorystore
