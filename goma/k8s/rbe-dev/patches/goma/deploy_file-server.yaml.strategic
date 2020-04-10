@@ -1,8 +1,8 @@
 spec:
-  replicas: 4
+  replicas: 8
   strategy:
     rollingUpdate:
-      maxSurge: 2
+      maxSurge: 4
   template:
     spec:
       envFrom:

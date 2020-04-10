@@ -1,5 +1,5 @@
 spec:
-  replicas: 64
+  replicas: 128
   strategy:
     rollingUpdate:
-      maxSurge: 32
+      maxSurge: 64
