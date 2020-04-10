@@ -3,17 +3,17 @@ kind: HorizontalPodAutoscaler
 metadata:
   name: exec-server
 spec:
-  maxReplicas: 1280
+  maxReplicas: 2560
   metrics:
   - resource:
       name: cpu
-      targetAverageUtilization: 80
+      targetAverageUtilization: 60
     type: Resource
   - resource:
       name: memory
-      targetAverageUtilization: 80
+      targetAverageUtilization: 60
     type: Resource
-  minReplicas: 64
+  minReplicas: 128
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment

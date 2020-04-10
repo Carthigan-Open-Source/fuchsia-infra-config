@@ -2,19 +2,19 @@ apiVersion: apps/v1beta2
 kind: Deployment
 metadata:
   annotations:
-    buildtag: 20200403185956
+    buildtag: 20200410223320
     imagetag: latest
   labels:
     app: frontend
   name: frontend
 spec:
-  replicas: 64
+  replicas: 128
   selector:
     matchLabels:
       app: frontend
   strategy:
     rollingUpdate:
-      maxSurge: 32
+      maxSurge: 64
       maxUnavailable: 0
     type: RollingUpdate
   template:
@@ -40,7 +40,7 @@ spec:
             >
         - --gport=5050
         - --port=80
-        image: gcr.io/fuchsia-toolchain-images-gcr/frontend@sha256:9b658590e751ef42b474739bcb9cbfb5787167498ec2299561e02366ad9e19f0
+        image: gcr.io/fuchsia-toolchain-images-gcr/frontend@sha256:af94500ea03c698c8b36c79b90afb003f6e1f213518da1a51b33f4ed3a0b3f5c
         livenessProbe:
           httpGet:
             path: /healthz
