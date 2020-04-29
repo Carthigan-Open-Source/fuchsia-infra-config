@@ -8,13 +8,13 @@ metadata:
     app: file-server
   name: file-server
 spec:
-  replicas: 32
+  replicas: 128
   selector:
     matchLabels:
       app: file-server
   strategy:
     rollingUpdate:
-      maxSurge: 16
+      maxSurge: 64
       maxUnavailable: 0
     type: RollingUpdate
   template:

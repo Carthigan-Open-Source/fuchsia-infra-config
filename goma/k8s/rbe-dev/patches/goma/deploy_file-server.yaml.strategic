@@ -1,10 +1,5 @@
 spec:
-  replicas: 8
+  replicas: 32
   strategy:
     rollingUpdate:
-      maxSurge: 4
-  template:
-    spec:
-      envFrom:
-      - configMapRef:
-          name: memorystore
+      maxSurge: 16
