@@ -2,7 +2,7 @@ apiVersion: apps/v1beta2
 kind: Deployment
 metadata:
   annotations:
-    buildtag: 20200410223320
+    buildtag: 20200429181533
     imagetag: latest
   labels:
     app: frontend
@@ -40,7 +40,7 @@ spec:
             >
         - --gport=5050
         - --port=80
-        image: gcr.io/fuchsia-toolchain-images-gcr/frontend@sha256:af94500ea03c698c8b36c79b90afb003f6e1f213518da1a51b33f4ed3a0b3f5c
+        image: gcr.io/fuchsia-toolchain-images-gcr/frontend@sha256:ae3cea6a092f7b51fcd88986a7c8f9312dce5178dee333f0a16a928dcfdc8e62
         livenessProbe:
           httpGet:
             path: /healthz
