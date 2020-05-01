@@ -27,6 +27,7 @@ spec:
       - command:
         - /opt/goma/bin/exec_server
         - --trace-project-id=$PROJECT_ID
+        - --pubsub-project-id=$PROJECT_ID
         - --file-addr=passthrough:///file-server:5050
         - --remoteexec-addr=remotebuildexecution.googleapis.com:443
         - --remote-instance-prefix=$RBE_INSTANCE_PREFIX
