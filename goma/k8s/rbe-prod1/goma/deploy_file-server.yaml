@@ -2,7 +2,7 @@ apiVersion: apps/v1beta2
 kind: Deployment
 metadata:
   annotations:
-    buildtag: 20200429181533
+    buildtag: 20200501201910
     imagetag: latest
   labels:
     app: file-server
@@ -27,7 +27,7 @@ spec:
         - /opt/goma/bin/file_server
         - --trace-project-id=fuchsia-infra-goma-prod
         - --bucket=fuchsia-infra-goma-prod-rbe-prod1-file-cache
-        image: gcr.io/fuchsia-toolchain-images-gcr/file-server@sha256:94057e97565a2056eb2c9ae20103c0e6f2538dc780596d55ff39708e2491c6c6
+        image: gcr.io/fuchsia-toolchain-images-gcr/file-server@sha256:669025ba15288211af4d8ca57754e484c104b5b5d1205628b2a0c756dba2a1d8
         livenessProbe:
           httpGet:
             path: /healthz
