@@ -2,6 +2,9 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+# Non-Fuchsia Infra SAs:
+# * 962258612125-compute@developer.gserviceaccount.com - Syzkaller (Fuchsia Security)
+
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -16,6 +19,7 @@ data:
     }
     groups {
       id: "service-account-fuchsia"
+      emails: "962258612125-compute@developer.gserviceaccount.com"
       emails: "fuchsia-ci-builder@fuchsia-infra.iam.gserviceaccount.com"
       emails: "fuchsia-try-builder@fuchsia-infra.iam.gserviceaccount.com"
       emails: "global-integration-ci-builder@fuchsia-infra.iam.gserviceaccount.com"
