@@ -8,7 +8,7 @@ metadata:
     app: file-server
   name: file-server
 spec:
-  replicas: 128
+  replicas: 256
   selector:
     matchLabels:
       app: file-server
