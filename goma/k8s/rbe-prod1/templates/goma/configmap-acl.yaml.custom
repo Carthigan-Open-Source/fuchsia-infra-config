@@ -22,6 +22,7 @@ data:
     groups {
       id: "service-account-fuchsia"
       emails: "962258612125-compute@developer.gserviceaccount.com"
+      emails: "firebase-hosting-deployer@fuchsia-infra.iam.gserviceaccount.com"
       emails: "flutter-prod-builder@chops-service-accounts.iam.gserviceaccount.com"
       emails: "flutter-try-builder@chops-service-accounts.iam.gserviceaccount.com"
       emails: "fuchsia-ci-builder@fuchsia-infra.iam.gserviceaccount.com"
