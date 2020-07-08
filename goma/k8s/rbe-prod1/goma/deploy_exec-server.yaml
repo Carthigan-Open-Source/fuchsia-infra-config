@@ -2,7 +2,7 @@ apiVersion: apps/v1beta2
 kind: Deployment
 metadata:
   annotations:
-    buildtag: 20200708043733
+    buildtag: 20200707051722
     imagetag: latest
   labels:
     app: exec-server
@@ -37,7 +37,7 @@ spec:
         envFrom:
         - configMapRef:
             name: memorystore
-        image: gcr.io/fuchsia-toolchain-images-gcr/exec-server@sha256:5479a613e0dbf35186f2093a21044dcfdaac8ebea3139e147f7fce67fc03b61c
+        image: gcr.io/fuchsia-toolchain-images-gcr/exec-server@sha256:ed8e67c98a34e3a668f18d500986c2e16b93127f8724d2107fefe7e75a0431e0
         livenessProbe:
           httpGet:
             path: /healthz

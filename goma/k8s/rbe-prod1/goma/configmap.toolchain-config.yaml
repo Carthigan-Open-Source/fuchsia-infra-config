@@ -25,23 +25,4 @@ data:
        >
      >
    >
-   runtimes <
-     name: "fuchsia_win"
-     platform_runtime_config <
-      dimensions: "os:win"
-     >
-     platform <
-       properties <
-         name: "OSFamily"
-         value: "Windows"
-       >
-       properties <
-         name: "container-image"
-         value: "docker://gcr.io/fuchsia-toolchain-images-gcr/fuchsia_win/remoteexec-platform@sha256:fe1b853cc9240f829841b3f5426f1296230b294b545e5fbf2c6a83b7ec6d2e9b"
-       >
-       properties <
-         name: "label:os"
-         value: "windows_2019"
-       >
-     >
-   >
+
