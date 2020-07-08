@@ -35,6 +35,7 @@ data:
       emails: "releases-prod-builder@fuchsia-infra.iam.gserviceaccount.com"
       emails: "releases-try-builder@fuchsia-infra.iam.gserviceaccount.com"
       emails: "tools-ci-builder@fuchsia-infra.iam.gserviceaccount.com"
+      emails: "tools-try-builder@fuchsia-infra.iam.gserviceaccount.com"
       emails: "vendor-google-ci-builder@fuchsia-infra.iam.gserviceaccount.com"
       emails: "vendor-google-try-builder@fuchsia-infra.iam.gserviceaccount.com"
 
