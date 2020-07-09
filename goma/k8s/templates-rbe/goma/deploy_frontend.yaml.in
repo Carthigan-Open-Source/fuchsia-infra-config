@@ -66,15 +66,19 @@ spec:
             path: /healthz
             port: 8081
             scheme: HTTP
-          initialDelaySeconds: 5
-          periodSeconds: 5
+          failureThreshold: 20
+          timeoutSeconds: 5
+          initialDelaySeconds: 15
+          periodSeconds: 15
         readinessProbe:
           httpGet:
             path: /healthz
             port: 8081
             scheme: HTTP
-          initialDelaySeconds: 5
-          periodSeconds: 5
+          failureThreshold: 4
+          timeoutSeconds: 5
+          initialDelaySeconds: 15
+          periodSeconds: 15
       - name: esp
         image: gcr.io/endpoints-release/endpoints-runtime:1
         args: [
