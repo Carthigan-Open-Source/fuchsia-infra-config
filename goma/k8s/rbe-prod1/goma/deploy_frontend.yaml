@@ -26,7 +26,6 @@ spec:
       - command:
         - /opt/goma/bin/frontend
         - --trace-project-id=fuchsia-infra-goma-prod
-        - --memory-margin=
         - -auth-addr=passthrough:///auth-server:5050
         - |-
           --backend-config=local <
