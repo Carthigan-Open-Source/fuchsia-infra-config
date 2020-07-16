@@ -2,7 +2,7 @@ apiVersion: apps/v1beta2
 kind: Deployment
 metadata:
   annotations:
-    buildtag: 20200707051722
+    buildtag: 20200716162030
     imagetag: latest
   labels:
     app: frontend
@@ -39,16 +39,16 @@ spec:
             >
         - --gport=5050
         - --port=80
-        image: gcr.io/fuchsia-toolchain-images-gcr/frontend@sha256:e4dc89546d2900f5fca66ea5499a6571e93f06af049ef6bf093ce0a521bc72b5
+        image: gcr.io/fuchsia-toolchain-images-gcr/frontend@sha256:3e68f2378ae9d614bf0ddbb0ad4123fbff757c2d22996b176217632f288cbace
         livenessProbe:
+          failureThreshold: 20
           httpGet:
             path: /healthz
             port: 8081
             scheme: HTTP
-          failureThreshold: 20
-          timeoutSeconds: 5
           initialDelaySeconds: 15
           periodSeconds: 15
+          timeoutSeconds: 5
         name: frontend
         ports:
         - containerPort: 5050
@@ -58,14 +58,14 @@ spec:
         - containerPort: 80
           protocol: TCP
         readinessProbe:
+          failureThreshold: 4
           httpGet:
             path: /healthz
             port: 8081
             scheme: HTTP
-          failureThreshold: 4
-          timeoutSeconds: 5
           initialDelaySeconds: 15
           periodSeconds: 15
+          timeoutSeconds: 5
         resources:
           limits:
             cpu: 800m
