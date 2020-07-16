@@ -2,7 +2,7 @@ apiVersion: apps/v1beta2
 kind: Deployment
 metadata:
   annotations:
-    buildtag: 20200707213920
+    buildtag: 20200716010143
     imagetag: latest
   labels:
     app: frontend
@@ -26,7 +26,6 @@ spec:
       - command:
         - /opt/goma/bin/frontend
         - --trace-project-id=fuchsia-infra-goma-dev
-        - --memory-margin=
         - -auth-addr=passthrough:///auth-server:5050
         - |-
           --backend-config=local <
@@ -40,14 +39,16 @@ spec:
             >
         - --gport=5050
         - --port=80
-        image: gcr.io/fuchsia-toolchain-images-gcr/frontend@sha256:c955d9d727d8cc0af4364156046e6a72b7abd1353d8b5764eb84c6eeae7b21af
+        image: gcr.io/fuchsia-toolchain-images-gcr/frontend@sha256:236601825602e7906ea3fd6424d26a04a050e7aa6740beb95cc998fccbd96b27
         livenessProbe:
+          failureThreshold: 20
           httpGet:
             path: /healthz
             port: 8081
             scheme: HTTP
-          initialDelaySeconds: 5
-          periodSeconds: 5
+          initialDelaySeconds: 15
+          periodSeconds: 15
+          timeoutSeconds: 5
         name: frontend
         ports:
         - containerPort: 5050
@@ -57,12 +58,14 @@ spec:
         - containerPort: 80
           protocol: TCP
         readinessProbe:
+          failureThreshold: 4
           httpGet:
             path: /healthz
             port: 8081
             scheme: HTTP
-          initialDelaySeconds: 5
-          periodSeconds: 5
+          initialDelaySeconds: 15
+          periodSeconds: 15
+          timeoutSeconds: 5
         resources:
           limits:
             cpu: 800m
