@@ -2,7 +2,7 @@ apiVersion: apps/v1beta2
 kind: Deployment
 metadata:
   annotations:
-    buildtag: 20200716010143
+    buildtag: 20200730171746
     imagetag: latest
   labels:
     app: frontend
@@ -39,7 +39,7 @@ spec:
             >
         - --gport=5050
         - --port=80
-        image: gcr.io/fuchsia-toolchain-images-gcr/frontend@sha256:236601825602e7906ea3fd6424d26a04a050e7aa6740beb95cc998fccbd96b27
+        image: gcr.io/fuchsia-toolchain-images-gcr/frontend@sha256:124a87722bdc12048fd4824ad14030305fd512c00be1f507a299ebf5a934a420
         livenessProbe:
           failureThreshold: 20
           httpGet:
