@@ -2,7 +2,7 @@ apiVersion: apps/v1beta2
 kind: Deployment
 metadata:
   annotations:
-    buildtag: 20200730171746
+    buildtag: 20200902175934
     imagetag: latest
   labels:
     app: execlog-server
@@ -26,7 +26,7 @@ spec:
       - command:
         - /opt/goma/bin/execlog_server
         - --project-id=fuchsia-infra-goma-dev
-        image: gcr.io/fuchsia-toolchain-images-gcr/execlog-server@sha256:8eeb9c43ee6b94cd6b05711f7160e2ab860e1a70c9b8ae069b84634e3bd5b1fe
+        image: gcr.io/fuchsia-toolchain-images-gcr/execlog-server@sha256:fbb502ed1ec82b9f301a531a8b3eaaef9ddf5dfa287f88f37f5e15bb08fedb67
         livenessProbe:
           httpGet:
             path: /healthz
