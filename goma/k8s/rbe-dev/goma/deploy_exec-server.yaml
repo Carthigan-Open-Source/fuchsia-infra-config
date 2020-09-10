@@ -2,19 +2,19 @@ apiVersion: apps/v1beta2
 kind: Deployment
 metadata:
   annotations:
-    buildtag: 20200902175934
+    buildtag: 20200910173852
     imagetag: latest
   labels:
     app: exec-server
   name: exec-server
 spec:
-  replicas: 64
+  replicas: 128
   selector:
     matchLabels:
       app: exec-server
   strategy:
     rollingUpdate:
-      maxSurge: 32
+      maxSurge: 64
       maxUnavailable: 0
     type: RollingUpdate
   template:
@@ -37,7 +37,7 @@ spec:
         envFrom:
         - configMapRef:
             name: memorystore
-        image: gcr.io/fuchsia-toolchain-images-gcr/exec-server@sha256:daddf4ada42ceca5f7860985610eb56b9aec80d2b9fdd62fea25cc62f8387d3e
+        image: gcr.io/fuchsia-toolchain-images-gcr/exec-server@sha256:344b3c699ed72b279f0a5180484db701dcfcec4b42a1fdc48d5efdf967477395
         livenessProbe:
           httpGet:
             path: /healthz
