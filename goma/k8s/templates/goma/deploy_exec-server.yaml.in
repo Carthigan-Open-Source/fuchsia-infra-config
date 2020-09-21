@@ -40,17 +40,21 @@ spec:
             memory: 1024Mi
         # following could be configured by PodPreset?
         livenessProbe:
+          failureThreshold: 20
           httpGet:
             path: /healthz
             port: 8081
             scheme: HTTP
-          initialDelaySeconds: 120
-          periodSeconds: 5
+          initialDelaySeconds: 60
+          periodSeconds: 15
+          timeoutSeconds: 5
         readinessProbe:
+          failureThreshold: 20
           httpGet:
             path: /healthz
             port: 8081
             scheme: HTTP
-          initialDelaySeconds: 120
-          periodSeconds: 5
+          initialDelaySeconds: 60
+          periodSeconds: 15
+          timeoutSeconds: 5
       terminationGracePeriodSeconds: 300
