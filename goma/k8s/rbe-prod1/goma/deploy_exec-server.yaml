@@ -2,7 +2,7 @@ apiVersion: apps/v1beta2
 kind: Deployment
 metadata:
   annotations:
-    buildtag: 20200810043737
+    buildtag: 20201014165148
     imagetag: latest
   labels:
     app: exec-server
@@ -37,14 +37,16 @@ spec:
         envFrom:
         - configMapRef:
             name: memorystore
-        image: gcr.io/fuchsia-toolchain-images-gcr/exec-server@sha256:477ee7398b85d1629e81b1b5dca03a63dbfa49d1d7e2b9d89fe3f8006b71a720
+        image: gcr.io/fuchsia-toolchain-images-gcr/exec-server@sha256:028a488dbcf2a3fdf8d0c10a787b77e537bcadc383633beb51bd1b7a9b8e29f9
         livenessProbe:
+          failureThreshold: 20
           httpGet:
             path: /healthz
             port: 8081
             scheme: HTTP
-          initialDelaySeconds: 10
-          periodSeconds: 5
+          initialDelaySeconds: 60
+          periodSeconds: 15
+          timeoutSeconds: 5
         name: exec-server
         ports:
         - containerPort: 5050
@@ -52,12 +54,14 @@ spec:
         - containerPort: 8081
           protocol: TCP
         readinessProbe:
+          failureThreshold: 20
           httpGet:
             path: /healthz
             port: 8081
             scheme: HTTP
-          initialDelaySeconds: 10
-          periodSeconds: 5
+          initialDelaySeconds: 60
+          periodSeconds: 15
+          timeoutSeconds: 5
         resources:
           limits:
             cpu: 500m
