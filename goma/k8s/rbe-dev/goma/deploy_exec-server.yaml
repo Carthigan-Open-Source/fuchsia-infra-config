@@ -28,6 +28,8 @@ spec:
         - --trace-project-id=fuchsia-infra-goma-dev
         - --pubsub-project-id=fuchsia-infra-goma-dev
         - --file-addr=passthrough:///file-server:5050
+        - --redis-max-idle-conns=16
+        - --redis-max-active-conns=32
         - --remoteexec-addr=remotebuildexecution.googleapis.com:443
         - --remote-instance-prefix=projects/fuchsia-infra-goma-dev/instances
         - --toolchain-config-bucket=fuchsia-toolchain-images-gcr-toolchain-config
