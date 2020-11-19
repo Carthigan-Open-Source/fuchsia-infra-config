@@ -29,6 +29,8 @@ spec:
         - --trace-project-id=$PROJECT_ID
         - --pubsub-project-id=$PROJECT_ID
         - --file-addr=passthrough:///file-server:5050
+        - --redis-max-idle-conns=16
+        - --redis-max-active-conns=32
         - --remoteexec-addr=remotebuildexecution.googleapis.com:443
         - --remote-instance-prefix=$RBE_INSTANCE_PREFIX
         - --toolchain-config-bucket=$TOOLCHAIN_CONFIG_BUCKET

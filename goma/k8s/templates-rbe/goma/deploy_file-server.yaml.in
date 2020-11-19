@@ -28,6 +28,8 @@ spec:
       - command:
         - /opt/goma/bin/file_server
         - --trace-project-id=$PROJECT_ID
+        - --redis-max-idle-conns=16
+        - --redis-max-active-conns=32
         - --bucket=$CACHE_BUCKET_PREFIX-file-cache
         name: file-server
         image: gcr.io/$CONTAINER_PROJECT_ID/file-server:$IMAGETAG
