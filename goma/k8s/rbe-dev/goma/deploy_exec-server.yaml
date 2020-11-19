@@ -2,7 +2,7 @@ apiVersion: apps/v1beta2
 kind: Deployment
 metadata:
   annotations:
-    buildtag: 20201112203607
+    buildtag: 20201119044847
     imagetag: latest
   labels:
     app: exec-server
@@ -37,7 +37,7 @@ spec:
         envFrom:
         - configMapRef:
             name: memorystore
-        image: gcr.io/fuchsia-toolchain-images-gcr/exec-server@sha256:be4da7f31b8649281890ffe2b1d86052da374fb8f20bec2dd4aae635f86214c0
+        image: gcr.io/fuchsia-toolchain-images-gcr/exec-server@sha256:e2b2277953f8e9241d1266977b99d000cce78014888f23a4163d4701e298deaa
         livenessProbe:
           failureThreshold: 20
           httpGet:
