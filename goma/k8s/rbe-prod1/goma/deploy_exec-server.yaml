@@ -2,7 +2,7 @@ apiVersion: apps/v1beta2
 kind: Deployment
 metadata:
   annotations:
-    buildtag: 20201016165152
+    buildtag: 20201119190624
     imagetag: latest
   labels:
     app: exec-server
@@ -28,6 +28,8 @@ spec:
         - --trace-project-id=fuchsia-infra-goma-prod
         - --pubsub-project-id=fuchsia-infra-goma-prod
         - --file-addr=passthrough:///file-server:5050
+        - --redis-max-idle-conns=16
+        - --redis-max-active-conns=32
         - --remoteexec-addr=remotebuildexecution.googleapis.com:443
         - --remote-instance-prefix=projects/fuchsia-infra-goma-prod/instances
         - --toolchain-config-bucket=fuchsia-toolchain-images-gcr-toolchain-config
@@ -37,7 +39,7 @@ spec:
         envFrom:
         - configMapRef:
             name: memorystore
-        image: gcr.io/fuchsia-toolchain-images-gcr/exec-server@sha256:5eab4e9622ed6916e0ef3bb7e1dd6fb36e2a20de7aa9dd7f277eb8f6b708ecb3
+        image: gcr.io/fuchsia-toolchain-images-gcr/exec-server@sha256:91b045a02a81127004e10e4f09527aaccf94a3db3fa8ac27699cef0d9265ab14
         livenessProbe:
           failureThreshold: 20
           httpGet:
