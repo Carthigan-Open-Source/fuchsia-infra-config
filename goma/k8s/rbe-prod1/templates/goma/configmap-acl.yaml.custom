@@ -26,6 +26,7 @@ data:
       emails: "flutter-prod-builder@chops-service-accounts.iam.gserviceaccount.com"
       emails: "flutter-try-builder@chops-service-accounts.iam.gserviceaccount.com"
       emails: "fuchsia-ci-builder@fuchsia-infra.iam.gserviceaccount.com"
+      emails: "fuchsia-internal-prod-builder@fuchsia-infra.iam.gserviceaccount.com"
       emails: "fuchsia-prod-builder@fuchsia-infra.iam.gserviceaccount.com"
       emails: "fuchsia-tricium-builder@fuchsia-infra.iam.gserviceaccount.com"
       emails: "fuchsia-try-builder@fuchsia-infra.iam.gserviceaccount.com"
