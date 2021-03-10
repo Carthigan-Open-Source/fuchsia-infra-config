@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   annotations:
-    buildtag: 20210303180344
+    buildtag: 20210310185743
     imagetag: latest
   labels:
     app: auth-server
@@ -31,7 +31,7 @@ spec:
         - --service-account-json-dir=/etc/goma/service-accounts
         - --remoteexec-addr=remotebuildexecution.googleapis.com:443
         - --remote-instance-name=projects/fuchsia-infra-goma-dev/instances/default_instance
-        image: gcr.io/fuchsia-toolchain-images-gcr/auth-server@sha256:171c02a8b1bc7f143e468084ab6d562e481504fd462ff0b61cc02821da65c367
+        image: gcr.io/fuchsia-toolchain-images-gcr/auth-server@sha256:37962be21db08f69fb45b02b1615005a0db1b340d2bddc6e777e8c85e0627195
         livenessProbe:
           httpGet:
             path: /healthz
