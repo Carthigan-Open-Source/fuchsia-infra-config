@@ -16,6 +16,8 @@ data:
     }
     groups {
       id: "service-account-fuchsia"
+      emails: "flutter-prod-builder@chops-service-accounts.iam.gserviceaccount.com"
+      emails: "flutter-try-builder@chops-service-accounts.iam.gserviceaccount.com"
       emails: "global-integration-ci-builder@fuchsia-infra.iam.gserviceaccount.com"
 
       service_account: "default"
