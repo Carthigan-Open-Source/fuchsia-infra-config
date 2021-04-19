@@ -3,6 +3,13 @@ kind: HorizontalPodAutoscaler
 metadata:
   name: exec-server
 spec:
+  behavior:
+    scaleUp:
+      policies:
+      - periodSeconds: 5
+        type: Pods
+        value: 10
+      stabilizationWindowSeconds: 300
   maxReplicas: 640
   metrics:
   - resource:
