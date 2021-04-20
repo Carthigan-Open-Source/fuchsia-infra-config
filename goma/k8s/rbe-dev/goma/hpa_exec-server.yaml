@@ -15,8 +15,8 @@ spec:
   - resource:
       name: memory
       target:
-        type: Utilization
         averageUtilization: 80
+        type: Utilization
     type: Resource
   minReplicas: 128
   scaleTargetRef:

@@ -8,14 +8,14 @@ spec:
   - resource:
       name: cpu
       target:
-        type: Utilization
         averageUtilization: 60
+        type: Utilization
     type: Resource
   - resource:
       name: memory
       target:
-        type: Utilization
         averageUtilization: 60
+        type: Utilization
     type: Resource
   minReplicas: 32
   scaleTargetRef:
