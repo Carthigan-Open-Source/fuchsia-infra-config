@@ -6,7 +6,7 @@ metadata:
     app: exec-server
   annotations:
     imagetag: $IMAGETAG
-    buildtag: $TAG
+    buildtag: "$TAG"
   name: exec-server
 spec:
   replicas: 32

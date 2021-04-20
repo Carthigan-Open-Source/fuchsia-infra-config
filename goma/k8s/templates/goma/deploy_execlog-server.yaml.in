@@ -6,7 +6,7 @@ metadata:
     app: execlog-server
   annotations:
     imagetag: $IMAGETAG
-    buildtag: $TAG
+    buildtag: "$TAG"
   name: execlog-server
 spec:
   replicas: 2

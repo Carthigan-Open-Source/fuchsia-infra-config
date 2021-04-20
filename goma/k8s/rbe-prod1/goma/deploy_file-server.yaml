@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   annotations:
-    buildtag: 20210420141048
+    buildtag: "20210420141048"
     imagetag: latest
   labels:
     app: file-server

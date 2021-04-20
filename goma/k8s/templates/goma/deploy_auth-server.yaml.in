@@ -6,7 +6,7 @@ metadata:
     app: auth-server
   annotations:
     imagetag: $IMAGETAG
-    buildtag: $TAG
+    buildtag: "$TAG"
   name: auth-server
 spec:
   replicas: 2
