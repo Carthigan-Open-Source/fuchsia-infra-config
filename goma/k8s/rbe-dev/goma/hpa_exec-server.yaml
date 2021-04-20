@@ -14,7 +14,9 @@ spec:
   metrics:
   - resource:
       name: memory
-      targetAverageUtilization: 80
+      target:
+        type: Utilization
+        averageUtilization: 80
     type: Resource
   minReplicas: 128
   scaleTargetRef:
