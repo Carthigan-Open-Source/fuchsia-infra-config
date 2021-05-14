@@ -39,8 +39,9 @@ def generate(repo, builder):
             "-function-docstring",
             "-module-docstring",
         ],
-        # Ignore all files besides Tricium configs, otherwise CQ would break.
-        tracked_files = ["tricium-prod.cfg"],
+        # Make sure to ignore commit-queue.cfg, otherwise CQ would break due to
+        # Tricium being weird.
+        tracked_files = ["project.cfg", "tricium-prod.cfg"],
     )
 
     luci.project(
@@ -51,6 +52,7 @@ def generate(repo, builder):
                 roles = [acl.CQ_COMMITTER],
                 groups = ["project-fuchsia-committers"],
             ),
+            acl.entry(roles = [acl.PROJECT_CONFIGS_READER], groups = ["all"]),
         ],
     )
 
