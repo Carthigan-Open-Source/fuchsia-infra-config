@@ -18,6 +18,9 @@ builder_var = lucicfg.var(expose_as = "builder")
 # Update this version whenever relying on new lucicfg features.
 lucicfg.check_version("1.24.4", "Please update lucicfg")
 
+# Enable LUCI Realms support.
+lucicfg.enable_experiment("crbug.com/1085650")
+
 def generate(repo, builder):
     """Generate the Tricium configs for a repo.
 
@@ -41,7 +44,7 @@ def generate(repo, builder):
         ],
         # Make sure to ignore commit-queue.cfg, otherwise CQ would break due to
         # Tricium being weird.
-        tracked_files = ["project.cfg", "tricium-prod.cfg"],
+        tracked_files = ["project.cfg", "realms.cfg", "tricium-prod.cfg"],
     )
 
     luci.project(
