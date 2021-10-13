@@ -10,7 +10,6 @@ declare -A repos_and_builders=(
     ["fuchsia"]="tricium"
     ["infra/recipes"]="tricium-recipes"
     ["tools"]="tricium-infra"
-    ["topaz"]="tricium"
 )
 
 validate=false
