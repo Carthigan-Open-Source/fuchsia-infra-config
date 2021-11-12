@@ -57,6 +57,12 @@ def generate(repo, builder):
             ),
             acl.entry(roles = [acl.PROJECT_CONFIGS_READER], groups = ["all"]),
         ],
+        bindings = [
+            luci.binding(
+                roles = "role/configs.validator",
+                groups = ["project-fuchsia-config-validation"],
+            ),
+        ],
     )
 
     luci.cq_group(
