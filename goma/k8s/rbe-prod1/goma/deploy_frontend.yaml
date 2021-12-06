@@ -8,7 +8,7 @@ metadata:
     app: frontend
   name: frontend
 spec:
-  replicas: 256
+  replicas: 1280
   selector:
     matchLabels:
       app: frontend
