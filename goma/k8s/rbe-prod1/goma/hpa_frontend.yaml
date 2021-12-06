@@ -17,7 +17,7 @@ spec:
         averageUtilization: 80
         type: Utilization
     type: Resource
-  minReplicas: 256
+  minReplicas: 1280
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
