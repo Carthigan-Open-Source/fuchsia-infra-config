@@ -16,10 +16,7 @@ repo_var = lucicfg.var(expose_as = "repo")
 builder_var = lucicfg.var(expose_as = "builder")
 
 # Update this version whenever relying on new lucicfg features.
-lucicfg.check_version("1.29.0", "Please update lucicfg")
-
-# Enable LUCI Realms support.
-lucicfg.enable_experiment("crbug.com/1085650")
+lucicfg.check_version("1.30.9", "Please update lucicfg")
 
 def generate(repo, builder):
     """Generate the Tricium configs for a repo.
