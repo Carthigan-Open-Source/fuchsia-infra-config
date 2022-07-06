@@ -8,7 +8,7 @@ metadata:
     app: exec-server
   name: exec-server
 spec:
-  replicas: 2560
+  replicas: 128
   selector:
     matchLabels:
       app: exec-server
