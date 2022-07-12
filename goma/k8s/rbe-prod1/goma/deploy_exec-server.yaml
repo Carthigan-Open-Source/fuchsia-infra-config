@@ -8,7 +8,7 @@ metadata:
     app: exec-server
   name: exec-server
 spec:
-  replicas: 2560
+  replicas: 1280
   selector:
     matchLabels:
       app: exec-server
@@ -66,11 +66,11 @@ spec:
           timeoutSeconds: 5
         resources:
           limits:
+            cpu: 1000m
+            memory: 4096Mi
+          requests:
             cpu: 500m
             memory: 2048Mi
-          requests:
-            cpu: 250m
-            memory: 1024Mi
         volumeMounts:
         - mountPath: /etc/goma/toolchain-config
           name: toolchain-config
