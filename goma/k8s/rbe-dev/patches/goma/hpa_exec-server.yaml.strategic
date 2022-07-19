@@ -1,3 +1,3 @@
 spec:
-  maxReplicas: 640
-  minReplicas: 128
+  maxReplicas: 64
+  minReplicas: 16

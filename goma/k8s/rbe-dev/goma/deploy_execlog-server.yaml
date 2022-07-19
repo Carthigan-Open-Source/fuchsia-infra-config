@@ -8,7 +8,7 @@ metadata:
     app: execlog-server
   name: execlog-server
 spec:
-  replicas: 4
+  replicas: 1
   selector:
     matchLabels:
       app: execlog-server

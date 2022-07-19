@@ -10,7 +10,7 @@ spec:
         type: Pods
         value: 10
       stabilizationWindowSeconds: 300
-  maxReplicas: 640
+  maxReplicas: 64
   metrics:
   - resource:
       name: memory
@@ -18,7 +18,7 @@ spec:
         averageUtilization: 80
         type: Utilization
     type: Resource
-  minReplicas: 128
+  minReplicas: 16
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
