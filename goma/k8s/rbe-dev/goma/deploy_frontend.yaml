@@ -39,7 +39,7 @@ spec:
             >
         - --gport=5050
         - --port=80
-        image: gcr.io/fuchsia-toolchain-images-gcr/frontend@sha256:ca883936fde730d505a03c74c22bd4d0ca0f78237ba10093f6a5c4387863a0f9
+        image: gcr.io/fuchsia-toolchain-images-gcr/frontend@sha256:240ee6ba6b509a724a5295ec1da36a3fee26cb461d1c461217ffa6380819fcd9
         livenessProbe:
           failureThreshold: 20
           httpGet:

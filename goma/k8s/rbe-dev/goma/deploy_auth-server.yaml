@@ -31,7 +31,7 @@ spec:
         - --service-account-json-dir=/etc/goma/service-accounts
         - --remoteexec-addr=remotebuildexecution.googleapis.com:443
         - --remote-instance-name=projects/fuchsia-infra-goma-dev/instances/default_instance
-        image: gcr.io/fuchsia-toolchain-images-gcr/auth-server@sha256:2393f371e2d6a709ca494814b425a27fdf33bec71b978d71950ee8dec15c1eb2
+        image: gcr.io/fuchsia-toolchain-images-gcr/auth-server@sha256:ce01d48520d041bdd9c78b8543f961d3d4df4ba4e38086089693826e2b038524
         livenessProbe:
           httpGet:
             path: /healthz

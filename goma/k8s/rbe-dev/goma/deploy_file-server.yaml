@@ -29,7 +29,7 @@ spec:
         - --redis-max-idle-conns=16
         - --redis-max-active-conns=32
         - --bucket=fuchsia-infra-goma-dev-rbe-dev-file-cache
-        image: gcr.io/fuchsia-toolchain-images-gcr/file-server@sha256:66dea40d3354f72499029ca08ffb98c4e79729ea772b0eea0088361739b61ba1
+        image: gcr.io/fuchsia-toolchain-images-gcr/file-server@sha256:03c36f1af3ecd0b5d4a9f2c5c544bdb3d8e36e72a8c7ef17877c1fe99abdcfc3
         livenessProbe:
           httpGet:
             path: /healthz

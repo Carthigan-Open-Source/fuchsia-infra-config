@@ -39,7 +39,7 @@ spec:
         envFrom:
         - configMapRef:
             name: memorystore
-        image: gcr.io/fuchsia-toolchain-images-gcr/exec-server@sha256:af3af226acb7aba8c8efc87d11403d249c5abe44a626cb3ea38e2dd82e2bd5a7
+        image: gcr.io/fuchsia-toolchain-images-gcr/exec-server@sha256:4ac412a7856cf1d41e04f55324f87a41eaca783dbc176c9ec17bb8d3a1cae649
         livenessProbe:
           failureThreshold: 20
           httpGet:
