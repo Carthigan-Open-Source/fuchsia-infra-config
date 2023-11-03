@@ -1,4 +1,4 @@
-apiVersion: autoscaling/v2beta2
+apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: exec-server
@@ -18,7 +18,7 @@ spec:
         averageUtilization: 80
         type: Utilization
     type: Resource
-  minReplicas: 64
+  minReplicas: 16
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
