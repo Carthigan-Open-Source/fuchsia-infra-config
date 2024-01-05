@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   annotations:
-    buildtag: "20231103_175458"
+    buildtag: "20240105_173459"
     imagetag: latest
   labels:
     app: file-server
@@ -29,7 +29,7 @@ spec:
         - --redis-max-idle-conns=16
         - --redis-max-active-conns=32
         - --bucket=fuchsia-infra-goma-dev-rbe-dev-file-cache
-        image: gcr.io/fuchsia-toolchain-images-gcr/file-server@sha256:0d5c8edb3657c223b92dc901ffa12eaa5b5cf8b4926529562951a85c669c8f0e
+        image: gcr.io/fuchsia-toolchain-images-gcr/file-server@sha256:9011ebd085d82d8715bb13b67fc2bedbe8dc4ae75d388c1b9221ea7f18dcb870
         livenessProbe:
           httpGet:
             path: /healthz
