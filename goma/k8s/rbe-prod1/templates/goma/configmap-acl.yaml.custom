@@ -5,6 +5,7 @@
 # Non-Fuchsia Infra SAs:
 # * 962258612125-compute@developer.gserviceaccount.com - Syzkaller (Fuchsia Security)
 # * flutter-prod-builder@chops-service-accounts.iam.gserviceaccount.com - Flutter (Flutter)
+# * flutter-staging-builder@chops-service-accounts.iam.gserviceaccount.com - Flutter (b/197566824)
 # * flutter-try-builder@chops-service-accounts.iam.gserviceaccount.com - Flutter (Flutter)
 
 apiVersion: v1
@@ -24,6 +25,7 @@ data:
       emails: "962258612125-compute@developer.gserviceaccount.com"
       emails: "firebase-hosting-deployer@fuchsia-infra.iam.gserviceaccount.com"
       emails: "flutter-prod-builder@chops-service-accounts.iam.gserviceaccount.com"
+      emails: "flutter-staging-builder@chops-service-accounts.iam.gserviceaccount.com"
       emails: "flutter-try-builder@chops-service-accounts.iam.gserviceaccount.com"
       emails: "fuchsia-ci-builder@fuchsia-infra.iam.gserviceaccount.com"
       emails: "fuchsia-internal-prod-builder@fuchsia-infra.iam.gserviceaccount.com"
@@ -32,6 +34,7 @@ data:
       emails: "fuchsia-try-builder@fuchsia-infra.iam.gserviceaccount.com"
       emails: "global-integration-ci-builder@fuchsia-infra.iam.gserviceaccount.com"
       emails: "global-integration-try-builder@fuchsia-infra.iam.gserviceaccount.com"
+      emails: "infra-try-builder@fuchsia-infra.iam.gserviceaccount.com"
       emails: "releases-ci-builder@fuchsia-infra.iam.gserviceaccount.com"
       emails: "releases-prod-builder@fuchsia-infra.iam.gserviceaccount.com"
       emails: "releases-try-builder@fuchsia-infra.iam.gserviceaccount.com"
