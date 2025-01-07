@@ -1,7 +1,0 @@
-template parameters
- PROJECT_ID: cloud project id
- CONTAINER_PROJECT_ID: cloud project id for container image
- TAG: image tag
- CACHE_BUCKET: $PROJECT_ID or $PROJECT_ID-$CLUSTER
-
-use Pod Preset ?

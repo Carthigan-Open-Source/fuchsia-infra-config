@@ -1,7 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: memorystore
-data:
-  REDISHOST: "10.178.47.20"
-  REDISPORT: "6379"

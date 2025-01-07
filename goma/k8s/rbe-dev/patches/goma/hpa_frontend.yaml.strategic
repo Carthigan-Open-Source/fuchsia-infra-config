@@ -1,3 +1,0 @@
-spec:
-  maxReplicas: 32
-  minReplicas: 4
